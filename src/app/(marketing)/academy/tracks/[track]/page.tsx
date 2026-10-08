@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
-import { ModuleIllustration } from "@/components/academy/module-illustration";
+import { CourseCover } from "@/components/academy/course-cover";
 import { getTrack } from "@/lib/academy";
 
 // Depende de la sesión (redirige a los miembros al panel): siempre dinámica.
@@ -43,7 +43,7 @@ export default async function Page({
       />
 
       <ProseSection>
-        <ModuleIllustration kind={t.illustration} className="mb-8" />
+        <CourseCover kind="track" slug={t.slug} className="mb-8" />
 
         <div className="grid gap-10 md:grid-cols-2">
           <div>

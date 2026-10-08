@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
+import { CourseCover } from "@/components/academy/course-cover";
 import { modules, tracks, certifications, totalModulePoints } from "@/lib/academy";
 
 export default function AcademyPage() {
@@ -31,22 +32,23 @@ export default function AcademyPage() {
       </ProseSection>
 
       <ProseSection title="Blockchain Fundamentals">
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {modules.map((m) => (
             <Link
               key={m.slug}
               href={`/academy/fundamentals/${m.slug}`}
-              className="group flex gap-4 rounded-xl border border-slate-200 p-5 transition hover:border-blue hover:shadow-sm"
+              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-blue hover:shadow-lg"
             >
-              <span className="font-display text-2xl font-bold text-blue">
-                {String(m.number).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="font-display text-lg text-navy group-hover:text-blue">
+              <CourseCover kind="module" slug={m.slug} rounded="rounded-none" />
+              <div className="flex flex-1 flex-col p-4">
+                <span className="font-mono text-xs text-vermilion">
+                  MÓDULO {String(m.number).padStart(2, "0")}
+                </span>
+                <h3 className="mt-1 font-display text-lg text-navy group-hover:text-blue">
                   {m.title}
                 </h3>
-                <p className="text-sm text-slate-600">{m.summary}</p>
-                <p className="mt-2 font-mono text-xs text-slate-400">
+                <p className="mt-1 flex-1 text-sm text-slate-600">{m.summary}</p>
+                <p className="mt-3 font-mono text-xs text-slate-400">
                   {m.duration} · +{m.points} pts
                 </p>
               </div>
@@ -56,18 +58,21 @@ export default function AcademyPage() {
       </ProseSection>
 
       <ProseSection title="Itinerarios especializados">
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {tracks.map((t) => (
             <Link
               key={t.slug}
               href={`/academy/tracks/${t.slug}`}
-              className="rounded-xl border border-slate-200 p-5 transition hover:border-blue hover:shadow-sm"
+              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-blue hover:shadow-lg"
             >
-              <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">
-                {t.level}
-              </span>
-              <h3 className="mt-1 font-display text-lg text-navy">{t.title}</h3>
-              <p className="text-sm text-slate-600">{t.tagline}</p>
+              <CourseCover kind="track" slug={t.slug} rounded="rounded-none" />
+              <div className="p-4">
+                <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">
+                  {t.level}
+                </span>
+                <h3 className="mt-1 font-display text-lg text-navy group-hover:text-blue">{t.title}</h3>
+                <p className="text-sm text-slate-600">{t.tagline}</p>
+              </div>
             </Link>
           ))}
         </div>

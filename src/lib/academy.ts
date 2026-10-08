@@ -51,16 +51,6 @@ export type Module = {
   summary: string;
   duration: string;
   points: number;
-  /** Ilustración representativa (clave para `ModuleIllustration`). */
-  illustration:
-    | "money"
-    | "chain"
-    | "world-computer"
-    | "contract"
-    | "defi"
-    | "tokenization"
-    | "regulation"
-    | "building";
   /** Nota de procedencia del contenido, se muestra bajo el título. */
   sources: string;
   /** Desarrollo del tema, 2-4 párrafos redactados. */
@@ -86,8 +76,6 @@ export type Track = {
   title: string;
   tagline: string;
   level: "Intro" | "Intermedio" | "Avanzado";
-  /** Reutiliza las ilustraciones de los módulos. */
-  illustration: Module["illustration"];
   /** Nota de procedencia del contenido. */
   sources: string;
   /** Desarrollo del itinerario, 3-4 párrafos. */
@@ -122,9 +110,7 @@ export const modules: Module[] = [
     summary:
       "Qué es el dinero, qué problema resolvió Bitcoin y por qué importa la escasez digital.",
     duration: "3 h",
-    points: 10,
-    illustration: "money",
-    sources:
+    points: 10,    sources:
       "A partir del whitepaper de Nakamoto (2008), «Mastering Bitcoin» de Antonopoulos, «The Bitcoin Standard» de Ammous, el curso Blockchain Basics de Cyfrin Updraft y material de Alchemy.",
     overview: [
       "El dinero cumple tres funciones: medio de intercambio, unidad de cuenta y depósito de valor. A lo largo de la historia esas funciones las han desempeñado bienes muy distintos —sal, conchas, oro, papel convertible y, hoy, anotaciones digitales en los sistemas de la banca comercial y los bancos centrales—. Cada salto ha buscado más portabilidad y divisibilidad a cambio, casi siempre, de más confianza depositada en un tercero.",
@@ -292,9 +278,7 @@ export const modules: Module[] = [
     summary:
       "La estructura de datos y los mecanismos de consenso que lo sostienen todo.",
     duration: "3 h",
-    points: 10,
-    illustration: "chain",
-    sources:
+    points: 10,    sources:
       "A partir del whitepaper de Nakamoto, el paper de Haber y Stornetta (1991), la documentación de ethereum.org sobre consenso, el Education Hub de Chainlink y el curso Blockchain Basics de Cyfrin Updraft.",
     overview: [
       "Una blockchain es una lista enlazada de bloques en la que cada bloque incluye el hash criptográfico del anterior. Como el hash depende de todo el contenido del bloque, cambiar una transacción antigua altera su hash y rompe el enlace de todos los bloques posteriores: la historia se vuelve detectablemente inconsistente. La idea de encadenar documentos con marcas de tiempo y hashes es anterior a Bitcoin —Haber y Stornetta la describieron en 1991—; Nakamoto la unió a una red pública sin permisos.",
@@ -454,9 +438,7 @@ export const modules: Module[] = [
     title: "Ethereum",
     summary: "La world computer: cuentas, gas y la máquina virtual de Ethereum.",
     duration: "3 h",
-    points: 10,
-    illustration: "world-computer",
-    sources:
+    points: 10,    sources:
       "A partir del whitepaper de Buterin (2014), el Yellow Paper de Gavin Wood, la documentación de ethereum.org, EIP-1559, datos de L2BEAT (2026) y material de Cyfrin Updraft y Alchemy.",
     overview: [
       "Bitcoin es, sobre todo, un sistema de pagos. Ethereum, propuesto por Vitalik Buterin en 2014, generaliza la idea: una máquina de estados replicada y con un lenguaje de programación completo (Turing-complete). En lugar de solo mover saldos, la red ejecuta programas —contratos inteligentes— cuyo resultado todos los nodos reproducen y acuerdan. De ahí la metáfora de la «world computer».",
@@ -617,9 +599,7 @@ export const modules: Module[] = [
     summary:
       "Programar acuerdos que se ejecutan solos, con Solidity y los estándares ERC.",
     duration: "4 h",
-    points: 15,
-    illustration: "contract",
-    sources:
+    points: 15,    sources:
       "A partir de los ensayos de Nick Szabo, la documentación de Solidity y de OpenZeppelin, los estándares EIP-20/721/1155, y los cursos de Solidity y seguridad de Cyfrin Updraft.",
     overview: [
       "El término «smart contract» lo acuñó Nick Szabo en los años 90 para describir protocolos que ejecutan las cláusulas de un acuerdo automáticamente. En una blockchain programable, un contrato inteligente es simplemente código y estado desplegados en una dirección: cualquiera puede llamarlo, todos ven su lógica y el resultado lo garantiza la red, no una autoridad.",
@@ -787,9 +767,7 @@ export const modules: Module[] = [
     summary:
       "Finanzas descentralizadas: exchanges automáticos, préstamos y stablecoins.",
     duration: "4 h",
-    points: 15,
-    illustration: "defi",
-    sources:
+    points: 15,    sources:
       "A partir del artículo de Fabian Schär (Federal Reserve Bank of St. Louis, 2021), los whitepapers de Uniswap y Aave, el Education Hub de Chainlink y datos de DefiLlama (2026).",
     overview: [
       "DeFi es un conjunto de aplicaciones financieras construidas como contratos inteligentes públicos: cualquiera puede usarlas o integrarlas sin pedir permiso y sin un intermediario que custodie los fondos. Fabian Schär, en la revista de la Reserva Federal de San Luis (2021), la describe como una infraestructura financiera abierta y componible que puede aumentar la eficiencia y la transparencia, pero que también introduce riesgos nuevos —de contrato, de oráculo y de escalabilidad.",
@@ -951,9 +929,7 @@ export const modules: Module[] = [
     title: "Tokenization",
     summary: "Llevar activos del mundo real a la cadena y qué se gana con ello.",
     duration: "3 h",
-    points: 10,
-    illustration: "tokenization",
-    sources:
+    points: 10,    sources:
       "A partir del Education Hub de Chainlink sobre RWA, el informe de McKinsey «From ripples to waves» (2024), datos de rwa.xyz (2026), el estándar EIP-3643 y publicaciones del BIS y de la MAS (Project Guardian).",
     overview: [
       "Tokenizar es representar el derecho sobre un activo —deuda, fondos, inmuebles, materias primas, arte— como un token en una blockchain, de modo que su emisión, transferencia y liquidación ocurran on-chain. La promesa: liquidación casi instantánea y atómica (entrega contra pago sin cámara de compensación), fraccionamiento, operativa 24/7, menos intermediarios y programabilidad (cupones o dividendos automáticos).",
@@ -1108,9 +1084,7 @@ export const modules: Module[] = [
     title: "Regulation",
     summary: "El marco legal europeo: MiCA, AML y clasificación de tokens.",
     duration: "3 h",
-    points: 10,
-    illustration: "regulation",
-    sources:
+    points: 10,    sources:
       "A partir del Reglamento (UE) 2023/1114 (MiCA) en EUR-Lex, las guías de ESMA y EBA, la guía del FATF sobre activos virtuales, y publicaciones de la CNMV, el Banco de España y el BCE (euro digital), actualizado a 2026.",
     overview: [
       "La Unión Europea fue la primera gran jurisdicción con un régimen integral para criptoactivos: el Reglamento (UE) 2023/1114, MiCA. Se aplica por fases —el título sobre stablecoins (ART y EMT) desde el 30 de junio de 2024 y el régimen de proveedores de servicios (CASP) desde el 30 de diciembre de 2024—, con ventanas transitorias nacionales que en varios Estados, España incluida, se cierran a lo largo de 2025-2026.",
@@ -1273,9 +1247,7 @@ export const modules: Module[] = [
     summary:
       "Tu primer proyecto de principio a fin: entorno, contrato, tests y despliegue.",
     duration: "5 h",
-    points: 20,
-    illustration: "building",
-    sources:
+    points: 20,    sources:
       "A partir del Foundry Book, los cursos Foundry Fundamentals y Blockchain Basics de Cyfrin Updraft, la documentación de Solidity, OpenZeppelin Wizard, Alchemy y SpeedRunEthereum.",
     overview: [
       "Construir cierra el círculo: los conceptos se fijan cuando despliegas algo que funciona. El flujo profesional mínimo es: entorno de desarrollo, contrato, pruebas, despliegue en una testnet y una pequeña interfaz. La cadena de herramientas más usada hoy es Foundry —forge para compilar y testear, cast para interactuar, anvil como nodo local—, por su velocidad y porque las pruebas se escriben en el propio Solidity.",
@@ -1424,9 +1396,7 @@ export const tracks: Track[] = [
     slug: "developer",
     title: "Developer",
     tagline: "De Solidity a la seguridad de contratos.",
-    level: "Avanzado",
-    illustration: "contract",
-    sources:
+    level: "Avanzado",    sources:
       "A partir de la documentación de Solidity y del Foundry Book, los cursos avanzados de Cyfrin Updraft (Advanced Foundry, Smart Contract Security, Assembly & Formal Verification), «Building Secure Contracts» de Trail of Bits, el material de Secureum y las buenas prácticas de ConsenSys Diligence.",
     overview: [
       "El itinerario Developer parte de que ya sabes leer un contrato y monta encima la práctica profesional: escribir Solidity idiomático, probarlo de forma exhaustiva y pensar como quien va a intentar romperlo. No es «aprender otro lenguaje», es adquirir el criterio de ingeniería que exige un entorno donde cada bug es dinero y el código es público e inmutable.",
@@ -1601,9 +1571,7 @@ export const tracks: Track[] = [
     slug: "defi",
     title: "DeFi",
     tagline: "Diseñar y evaluar mercados descentralizados.",
-    level: "Intermedio",
-    illustration: "defi",
-    sources:
+    level: "Intermedio",    sources:
       "A partir de la especialización «Decentralized Finance» de Campbell Harvey (Duke) y su libro «DeFi and the Future of Finance», los whitepapers de Uniswap v3 y Curve StableSwap, la documentación técnica de Aave v3, el paper «Flash Boys 2.0» sobre MEV, el Education Hub de Chainlink y datos de DefiLlama (2026).",
     overview: [
       "El itinerario DeFi profundiza en las primitivas que en Fundamentals solo se presentan. El objetivo doble: entender cómo está construido cada bloque —para poder diseñarlo o integrarlo— y saber evaluar un protocolo antes de confiarle capital o de construir encima.",
@@ -1771,9 +1739,7 @@ export const tracks: Track[] = [
     slug: "token-engineering",
     title: "Token Engineering",
     tagline: "Diseño de incentivos y economías on-chain.",
-    level: "Avanzado",
-    illustration: "tokenization",
-    sources:
+    level: "Avanzado",    sources:
       "A partir de los textos fundacionales de Trent McConaghy (BlockScience), «Foundations of Cryptoeconomic Systems» de Voshmgir y Zargham, el paper de financiación cuadrática de Buterin, Hitzig y Weyl, la documentación de cadCAD y el material de TE Academy.",
     overview: [
       "Token engineering trata los sistemas de tokens como lo que son: sistemas dinámicos con agentes que responden a incentivos. La disciplina —acuñada por Trent McConaghy y desarrollada por BlockScience y la comunidad TE— propone analizar, diseñar y verificar esos sistemas con el rigor de otras ingenierías, en lugar de improvisar la «tokenomics» en una hoja de cálculo.",
@@ -1941,9 +1907,7 @@ export const tracks: Track[] = [
     slug: "business",
     title: "Business",
     tagline: "Estrategia y modelos de negocio con blockchain.",
-    level: "Intro",
-    illustration: "money",
-    sources:
+    level: "Intro",    sources:
       "A partir de «Do you need a Blockchain?» de Wüst y Gervais, la tesis «Fat Protocols» de Joel Monegro, «Some Simple Economics of the Blockchain» de Catalini y Gans (NBER), los toolkits del World Economic Forum, el informe «From ripples to waves» de McKinsey y el State of Crypto de a16z (2025-2026).",
     overview: [
       "El itinerario Business responde a la pregunta que se hace toda dirección: ¿esto para qué me sirve y cuándo aporta valor? Se aprende a distinguir los casos en los que una blockchain resuelve un problema real —varias partes que no se fían entre sí, necesidad de un registro común y auditable, liquidación entre entidades— de los que se resuelven mejor con una base de datos normal. El árbol de decisión de Wüst y Gervais es la herramienta central.",
@@ -2106,9 +2070,7 @@ export const tracks: Track[] = [
     slug: "legal",
     title: "Legal",
     tagline: "El marco regulatorio de los activos digitales.",
-    level: "Intermedio",
-    illustration: "regulation",
-    sources:
+    level: "Intermedio",    sources:
       "A partir del Reglamento (UE) 2023/1114 (MiCA) y sus medidas de nivel 2 y 3 de ESMA y EBA, el Reglamento (UE) 2023/1113 (Travel Rule), el paquete AML de la UE y la AMLA, el Régimen Piloto DLT (UE 2022/858), DORA (UE 2022/2554) y la normativa española (CNMV, Banco de España, Agencia Tributaria).",
     overview: [
       "El itinerario Legal amplía el módulo 7 hasta un nivel operativo. MiCA se recorre título a título: obligaciones de white paper para los criptoactivos que no son ART ni EMT, régimen reforzado de los asset-referenced tokens, régimen de los e-money tokens, autorización y pasaporte europeo de los proveedores de servicios (CASP), y las normas de abuso de mercado aplicadas a los criptoactivos.",

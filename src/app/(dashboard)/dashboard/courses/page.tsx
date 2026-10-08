@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { getProgress } from "@/lib/progress";
 import { getCourses } from "@/lib/courses";
+import { CourseCover } from "@/components/academy/course-cover";
 
 export const metadata: Metadata = { title: "Mis cursos · Panel" };
 
@@ -35,30 +36,37 @@ export default async function Page() {
             <Link
               key={c.slug}
               href={c.href}
-              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue hover:shadow-sm"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-blue hover:shadow-md"
             >
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="font-display text-lg text-navy group-hover:text-blue">
-                  {c.title}
-                </h2>
-                <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-cyan-600">
-                  {c.level}
-                </span>
-              </div>
-              <p className="mt-1 flex-1 text-sm text-slate-500">{c.subtitle}</p>
-
-              <div className="mt-4">
-                <div className="flex items-center justify-between font-mono text-xs text-slate-400">
-                  <span>{complete ? "Completado ✓" : "Progreso"}</span>
-                  <span>
-                    {done}/{total}
+              <CourseCover
+                kind={c.type === "fundamentals" ? "course" : "track"}
+                slug={c.slug}
+                rounded="rounded-none"
+              />
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="font-display text-lg text-navy group-hover:text-blue">
+                    {c.title}
+                  </h2>
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-cyan-600">
+                    {c.level}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-slate-100">
-                  <div
-                    className="h-full bg-cyan-500"
-                    style={{ width: `${pct}%` }}
-                  />
+                <p className="mt-1 flex-1 text-sm text-slate-500">{c.subtitle}</p>
+
+                <div className="mt-4">
+                  <div className="flex items-center justify-between font-mono text-xs text-slate-400">
+                    <span>{complete ? "Completado ✓" : "Progreso"}</span>
+                    <span>
+                      {done}/{total}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-slate-100">
+                    <div
+                      className="h-full bg-cyan-500"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
                 </div>
               </div>
             </Link>

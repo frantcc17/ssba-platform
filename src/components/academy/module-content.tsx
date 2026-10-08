@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui";
-import { ModuleIllustration } from "@/components/academy/module-illustration";
+import { CourseCover } from "@/components/academy/course-cover";
 import { LessonVideo } from "@/components/academy/lesson-video";
 import { PerspectivesSection } from "@/components/academy/perspectives-section";
 import { Bibliography } from "@/components/academy/bibliography";
@@ -44,7 +44,7 @@ export async function ModuleContent({
         </span>
       </div>
 
-      <ModuleIllustration kind={m.illustration} className="mb-6" />
+      <CourseCover kind="module" slug={m.slug} className="mb-6" />
       <p className="mb-10 text-xs text-slate-400">{m.sources}</p>
 
       <div className="space-y-4 text-[15px] leading-relaxed text-slate-700">
