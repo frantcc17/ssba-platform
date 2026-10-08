@@ -12,7 +12,6 @@ jobs:
       AUTH_SECRET: ci-placeholder-secret-not-used-in-prod
       # Solo para que Prisma valide el esquema; el CI no se conecta a ninguna base de datos.
       DATABASE_URL: "postgresql://ci:ci@localhost:5432/ci"
-      DATABASE_URL_UNPOOLED: "postgresql://ci:ci@localhost:5432/ci"
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v4
