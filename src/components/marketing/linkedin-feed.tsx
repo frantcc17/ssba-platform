@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LINKEDIN_URL, linkedinPosts } from "@/lib/home-content";
 import { LinkedInIcon } from "@/components/icons/linkedin";
@@ -72,7 +73,7 @@ export function LinkedInFeed() {
         <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
           Para ver aquí nuestras publicaciones, LinkedIn necesita cargar su contenido
           e instalar sus cookies. Más información en la{" "}
-          <a href="/legal/cookies" className="text-blue underline">política de cookies</a>.
+          <Link href="/legal/cookies" className="text-blue underline">política de cookies</Link>.
         </p>
         <button
           type="button"
