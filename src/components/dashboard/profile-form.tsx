@@ -304,6 +304,7 @@ export function ProfileForm({ profile, email }: { profile: ProfileData; email: s
             <span className="block text-xs text-slate-500">
               Otros miembros verán tu nombre, nickname, foto, universidad, carrera,
               intereses, biografía y enlaces. Nunca tu email. Puedes desactivarlo cuando quieras.
+              Para aparecer necesitas tener el email confirmado.
             </span>
           </span>
         </label>

@@ -69,8 +69,18 @@ export default async function Page({
       <p className="mt-2 text-sm text-slate-600">
         Encuentra a gente de tu universidad o con tus mismos intereses para formar
         equipo en Labs, Research o hackathons. Solo aparecen quienes lo activan en su{" "}
-        <Link href="/dashboard/profile" className="text-blue">perfil</Link>.
+        <Link href="/dashboard/profile" className="text-blue">perfil</Link> y tienen el
+        email confirmado.
       </p>
+
+      {/* Lo ha activado, pero falta confirmar el email: decirle por qué no sale. */}
+      {me?.directoryVisible && !me.emailVerified && (
+        <p className="mt-4 rounded-xl border border-amber/40 bg-amber/10 p-4 text-sm text-navy">
+          Tienes el directorio activado, pero <strong className="font-medium">aún no apareces
+          porque tu email no está confirmado</strong>. Pulsa «Reenviar email» en el aviso amarillo
+          de arriba, abre el enlace que te llega y aparecerás aquí.
+        </p>
+      )}
 
       {me && !me.directoryVisible && (
         <p className="mt-4 rounded-xl border border-amber/40 bg-amber/10 p-4 text-sm text-navy">
