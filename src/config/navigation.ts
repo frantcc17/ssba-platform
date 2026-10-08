@@ -75,29 +75,42 @@ export const dashboardNav: NavItem[] = [
   { title: "Red de Alumni", href: "/dashboard/alumni" },
 ];
 
-/** Los tres caminos de la Home (bajo el logo). */
+/**
+ * Los tres pilares de la Home. Cada uno tiene su color de marca:
+ * `color` para fondos/acentos, `ink` para el texto encima (contraste AA) y
+ * `soft` para fondos claros.
+ */
 export const paths = [
   {
     key: "LEARN",
     title: "Aprende",
+    verb: "aprender",
     href: "/academy",
-    color: "#2fa36b",
+    color: "#cf3b1b",
+    ink: "#ffffff",
+    soft: "#fdeee9",
     blurb:
       "Cursos y certificaciones para dominar Bitcoin y blockchain desde cero, a tu ritmo.",
   },
   {
     key: "BUILD",
     title: "Construye",
+    verb: "construir",
     href: "/build",
-    color: "#c0631b",
+    color: "#7c5cff",
+    ink: "#ffffff",
+    soft: "#f0ecff",
     blurb:
       "Labs, hackathons y Demo Day para pasar de la idea a un producto real con mentores del ecosistema.",
   },
   {
     key: "RESEARCH",
     title: "Investiga",
+    verb: "investigar",
     href: "/research",
-    color: "#3b6bff",
+    color: "#57d9e0",
+    ink: "#0d1b36",
+    soft: "#e8fafb",
     blurb:
       "Divisiones y reports donde publicas análisis y contribuyes a la investigación abierta del sector.",
   },

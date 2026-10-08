@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import { mainNav, moreNav } from "@/config/navigation";
 import type { NavItem } from "@/types";
 import { Logo } from "./logo";
+import { ScrollProgress } from "./scroll-progress";
 import { Button } from "@/components/ui";
 
 function Chevron() {
@@ -91,6 +92,8 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
+      <ScrollProgress />
 
       {/* Panel del menú */}
       {open && (

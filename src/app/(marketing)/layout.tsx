@@ -1,6 +1,7 @@
 import { SessionProvider } from "@/components/providers/session-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { RevealObserver } from "@/components/layout/reveal-observer";
 
 export default function MarketingLayout({
   children,
@@ -12,6 +13,7 @@ export default function MarketingLayout({
       <SiteHeader />
       <main className="min-h-screen">{children}</main>
       <SiteFooter />
+      <RevealObserver />
     </SessionProvider>
   );
 }

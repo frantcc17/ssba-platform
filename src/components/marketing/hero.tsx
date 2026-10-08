@@ -1,30 +1,73 @@
+import Link from "next/link";
 import { paths } from "@/config/navigation";
 import { Button } from "@/components/ui";
 import { Logo } from "@/components/layout/logo";
+import { universitiesWithMembers } from "@/lib/universities";
+import { memberNodes } from "@/lib/hero-network";
+import { RotatingWord } from "./rotating-word";
+import { SpainNetwork } from "./spain-network";
+
+/** Color de la palabra rotativa de cada pilar, legible sobre navy. */
+const wordColor: Record<(typeof paths)[number]["key"], string> = {
+  LEARN: "text-vermilion-light",
+  BUILD: "text-violet-light",
+  RESEARCH: "text-cyan",
+};
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-4xl px-6 py-24 text-center">
-      <div className="flex justify-center">
-        <Logo height={72} href="" priority />
-      </div>
-      <h1 className="mt-10 font-display text-5xl font-bold leading-tight text-navy">
-        La puerta de entrada al blockchain para estudiantes universitarios en
-        España
-      </h1>
+    <section className="relative isolate overflow-hidden bg-navy text-white">
+      {/* Fondo: azulejo muy sutil + halos de color */}
+      <div aria-hidden className="azulejo-dark absolute inset-0 -z-10" />
+      <div aria-hidden className="absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-vermilion/20 blur-3xl" />
+      <div aria-hidden className="absolute -right-32 -top-24 -z-10 h-96 w-96 rounded-full bg-violet/20 blur-3xl" />
 
-      <div className="mt-10 flex flex-wrap justify-center gap-3">
-        {paths.map((p) => (
-          <Button key={p.key} href={p.href} variant="ghost">
-            {p.key} →
-          </Button>
-        ))}
-      </div>
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+        <div>
+          <Logo variant="dark" height={40} href="" priority />
 
-      <div className="mt-6">
-        <Button href="/signup" variant="amber">
-          Hazte miembro →
-        </Button>
+          <h1 className="mt-8 font-display text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
+            La puerta de entrada al blockchain para{" "}
+            <RotatingWord
+              words={paths.map((p) => ({ text: p.verb, className: wordColor[p.key] }))}
+            />
+          </h1>
+
+          <p className="mt-6 max-w-xl text-lg text-slate-300">
+            La comunidad de estudiantes universitarios de toda España que aprende,
+            construye e investiga en blockchain, sea cual sea su carrera.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/signup" variant="accent">
+              Hazte miembro →
+            </Button>
+            <Button href="/academy" variant="ghost-dark">
+              Empieza a aprender
+            </Button>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-2">
+            {paths.map((p) => (
+              <Link
+                key={p.key}
+                href={p.href}
+                className="rounded-full border border-white/15 px-3 py-1 font-mono text-xs tracking-wider transition hover:border-white/40"
+              >
+                <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} />
+                {p.key}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative">
+          <SpainNetwork className="mx-auto h-auto w-full max-w-md lg:max-w-none" />
+          <p className="mt-2 flex items-center justify-center gap-2 font-mono text-xs text-slate-400 lg:justify-end">
+            <span className="h-2 w-2 rounded-full bg-vermilion-light shadow-[0_0_8px_#ff6a45]" />
+            Presencia SSBA en {memberNodes.length} provincias · {universitiesWithMembers} universidades
+          </p>
+        </div>
       </div>
     </section>
   );

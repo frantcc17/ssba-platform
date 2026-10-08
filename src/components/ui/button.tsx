@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "amber" | "ghost";
+type Variant = "primary" | "amber" | "accent" | "ghost" | "ghost-dark";
 
 const styles: Record<Variant, string> = {
   primary: "bg-blue text-white hover:opacity-90",
   amber: "bg-amber text-navy hover:opacity-90",
+  /** CTA principal de la web pública (bermellón). */
+  accent: "bg-vermilion text-white shadow-lg shadow-vermilion/25 hover:bg-[#b8331a]",
   ghost: "border border-slate-300 text-navy hover:bg-slate-50",
+  /** Botón secundario sobre fondos oscuros. */
+  "ghost-dark": "border border-white/25 text-white hover:bg-white/10",
 };
 
 export function Button({

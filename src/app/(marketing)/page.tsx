@@ -4,25 +4,30 @@ import { Metrics } from "@/components/marketing/metrics";
 import { Paths } from "@/components/marketing/paths";
 import { ChaptersMap } from "@/components/marketing/chapters-map";
 import { Partners } from "@/components/marketing/partners";
-import { News } from "@/components/marketing/news";
+import { Timeline } from "@/components/marketing/timeline";
 import { CtaBand } from "@/components/marketing/cta";
 import { Testimonials } from "@/components/marketing/testimonials";
+import { Gallery } from "@/components/marketing/gallery";
+import { AzulejoDivider } from "@/components/marketing/azulejo-divider";
 
-// Las novedades marcan "Próximamente" según la fecha actual: se regenera una vez al día.
+// La línea de tiempo marca "Próximamente" según la fecha actual: se regenera una vez al día.
 export const revalidate = 86400;
 
 export default function HomePage() {
   return (
     <>
-      <Hero />          {/* 01 · Hero + 3 caminos */}
+      <Hero />          {/* 01 · Hero: red de nodos sobre España + palabra rotativa */}
       <AboutIntro />    {/* 02 · Qué es / Por qué unirse */}
       <Metrics />       {/* 03 · What has SSBA achieved? */}
-      <Paths />         {/* 04 · LEARN / BUILD / CONNECT */}
-      <Testimonials />  {/* 04b · Testimonios (solo si hay) */}
-      <ChaptersMap />   {/* 05 · Chapters */}
-      <Partners />      {/* 06 · Ecosistema */}
-      <News />          {/* 07 · Novedades */}
-      <CtaBand />       {/* 08 · CTA final */}
+      <Paths />         {/* 04 · LEARN / BUILD / RESEARCH */}
+      <Gallery />       {/* 05 · Fotos de comunidad (solo si hay) */}
+      <Testimonials />  {/* 06 · Testimonios (solo si hay) */}
+      <AzulejoDivider />
+      <ChaptersMap />   {/* 07 · Chapters */}
+      <Partners />      {/* 08 · Ecosistema (marquee) */}
+      <AzulejoDivider />
+      <Timeline />      {/* 09 · Hitos en línea de tiempo */}
+      <CtaBand />       {/* 10 · CTA final */}
     </>
   );
 }
