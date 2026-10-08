@@ -3,8 +3,11 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite" // cambia a "postgresql" en producción
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // Neon: conexión con pooler para la app; directa para `prisma db push`.
+  // En Vercel las dos las crea la integración de Neon.
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 model User {
