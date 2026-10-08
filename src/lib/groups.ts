@@ -1,0 +1,34 @@
+import { prisma } from "./db";
+
+/** Tamaño máximo de un grupo de trabajo, en Labs & Proyectos y en Research. */
+export const MAX_GROUP_SIZE = 5;
+
+export type GroupKind = "project" | "research";
+
+export async function getGroups(kind: GroupKind) {
+  const groups = await prisma.workGroup.findMany({
+    where: { kind },
+    orderBy: { createdAt: "desc" },
+    // Nunca seleccionar `email`: estos datos se envían al navegador de
+    // cualquier miembro (props de un Client Component).
+    include: {
+      creator: { select: { id: true, name: true } },
+      members: {
+        include: { user: { select: { id: true, name: true } } },
+      },
+    },
+  });
+
+  return groups.map((g) => ({
+    id: g.id,
+    title: g.title,
+    description: g.description,
+    category: g.category,
+    capacity: g.capacity,
+    createdAt: g.createdAt,
+    creator: g.creator,
+    members: g.members.map((m) => m.user),
+  }));
+}
+
+export type Group = Awaited<ReturnType<typeof getGroups>>[number];

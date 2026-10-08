@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // cambia a "postgresql" en producción
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String   @unique
+  university   String?
+  passwordHash String
+  /// Fecha en que el usuario confirmó su email (null = sin verificar).
+  emailVerified DateTime?
+  points       Int      @default(0)
+  level        String   @default("Member")
+  createdAt    DateTime @default(now())
+
+  // Protección contra fuerza bruta en el login.
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+
+  // Perfil (visible para la asociación y, vía Talent Network, para empresas).
+  nickname      String?  @unique
+  avatarUrl     String? // data: URL (imagen recortada/comprimida en el cliente) o enlace externo
+  bio           String?
+  career        String? // carrera / grado
+  gradYear      Int? // año de graduación estimado
+  city          String?
+  githubUrl     String?
+  linkedinUrl   String?
+  portfolioUrl  String?
+  skills        String? // temas/skills de interés, separados por comas
+
+  // Red de Alumni: quien ya no es estudiante activo puede seguir visible y
+  // conectado a la comunidad, ofreciendo mentoría, charlas o contactos.
+  isAlumni   Boolean @default(false)
+  alumniHelp String? // cómo quiere ayudar (mentoría, charlas, empleo...)
+
+  progress        LessonProgress[]
+  createdGroups   WorkGroup[]       @relation("GroupCreator")
+  groups          WorkGroupMember[]
+  createdTalks    TalkProposal[]    @relation("TalkCreator")
+  talkInterests   TalkInterest[]
+  eventRSVPs      EventRSVP[]
+  contentComments ContentComment[]
+  authTokens      AuthToken[]
+  quizAttempts    QuizAttempt[]
+}
+
+/// Token de un solo uso enviado por email (verificar email / recuperar contraseña).
+/// Solo se guarda el hash SHA-256: quien lea la base de datos no puede usarlos.
+model AuthToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  purpose   String // "verify" | "reset"
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId, purpose])
+}
+
+/// Intento de autoevaluación de un módulo, corregido en el servidor.
+model QuizAttempt {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  slug      String
+  correct   Int
+  total     Int
+  passed    Boolean
+  createdAt DateTime @default(now())
+
+  @@index([userId, slug])
+}
+
+/// Interés/asistencia de un miembro en uno de los eventos recurrentes de SSBA.
+model EventRSVP {
+  id        String   @id @default(cuid())
+  eventSlug String // slug de RecurringEvent, ver src/lib/events.ts
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  createdAt DateTime @default(now())
+
+  @@unique([eventSlug, userId])
+  @@index([eventSlug])
+}
+
+/// Dudas y feedback sobre un módulo o itinerario de Academy: a la vez canal
+/// de ayuda entre miembros/mentores y de aviso de errores de contenido.
+model ContentComment {
+  id        String   @id @default(cuid())
+  kind      String // "module" | "track"
+  slug      String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([kind, slug])
+}
+
+/// Progreso del alumno: un registro por módulo o itinerario completado.
+model LessonProgress {
+  id          String   @id @default(cuid())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  kind        String // "module" | "track"
+  slug        String
+  completedAt DateTime @default(now())
+
+  @@unique([userId, kind, slug])
+  @@index([userId])
+}
+
+/// Grupo de trabajo de hasta 5 personas, propuesto por un miembro,
+/// en Labs & Proyectos ("project") o en Research ("research").
+model WorkGroup {
+  id          String   @id @default(cuid())
+  kind        String // "project" | "research"
+  title       String
+  description String
+  /// Reto/tema libre (Labs) o slug de división (Research, ver src/lib/research.ts).
+  category    String
+  capacity    Int      @default(5)
+  createdAt   DateTime @default(now())
+
+  creator   User   @relation("GroupCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  creatorId String
+
+  members WorkGroupMember[]
+
+  @@index([kind])
+}
+
+model WorkGroupMember {
+  id       String   @id @default(cuid())
+  group    WorkGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId  String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId   String
+  joinedAt DateTime @default(now())
+
+  @@unique([groupId, userId])
+  @@index([userId])
+}
+
+/// Propuesta de charla universitaria (University Tour) para un chapter.
+/// Se acepta automáticamente al llegar a `minAttendees` apuntados.
+model TalkProposal {
+  id           String   @id @default(cuid())
+  university   String
+  title        String
+  speakers     String // ponentes propuestos
+  subjects     String // materias/temas de interés
+  description  String
+  minAttendees Int      @default(20)
+  status       String   @default("proposed") // "proposed" | "accepted"
+  createdAt    DateTime @default(now())
+
+  creator   User   @relation("TalkCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  creatorId String
+
+  interests TalkInterest[]
+
+  @@index([university])
+}
+
+model TalkInterest {
+  id       String       @id @default(cuid())
+  talk     TalkProposal @relation(fields: [talkId], references: [id], onDelete: Cascade)
+  talkId   String
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId   String
+  joinedAt DateTime     @default(now())
+
+  @@unique([talkId, userId])
+  @@index([userId])
+}

@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { auth } from "@/auth";
+import { Logo } from "@/components/layout/logo";
+import { OnboardingChecklist } from "@/components/dashboard/onboarding";
+import { QuickStart } from "@/components/dashboard/quick-start";
+import { PassportCard } from "@/components/passport/passport-card";
+import { getProgress } from "@/lib/progress";
+import { getUserByEmail } from "@/lib/users";
+import { getUserEventRSVPs } from "@/lib/event-rsvp";
+import { buildOnboardingSteps } from "@/lib/dashboard";
+import { modules } from "@/lib/academy";
+import { formatEventWhen, upcomingEvents } from "@/lib/calendar";
+import { MyEvents } from "@/components/dashboard/my-events";
+
+export default async function DashboardPage() {
+  const session = await auth();
+  const name = session?.user?.name;
+  const email = session?.user?.email;
+  const [progress, user] = await Promise.all([
+    getProgress(email),
+    email ? getUserByEmail(email) : null,
+  ]);
+  const fPct = Math.round((progress.moduleCount / modules.length) * 100);
+
+  const eventRsvps = user ? await getUserEventRSVPs(user.id) : new Set<string>();
+  const upcoming = upcomingEvents();
+  const myUpcoming = upcoming.filter((e) => eventRsvps.has(e.slug));
+  const onboardingSteps = buildOnboardingSteps({
+    profileComplete: !!(user?.nickname && user?.avatarUrl),
+    hasUniversity: !!user?.university,
+    startedFundamentals: progress.moduleCount > 0,
+    hasEventRsvp: eventRsvps.size > 0,
+    nextEvent: upcoming[0] && { title: upcoming[0].title, when: formatEventWhen(upcoming[0]) },
+  });
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-8">
+      {/* Bienvenida con el logo */}
+      <div className="overflow-hidden rounded-2xl bg-navy px-8 py-10">
+        <Logo variant="dark" height={28} href="" />
+        <h1 className="mt-5 font-display text-3xl font-bold text-white">
+          Bienvenido/a{name ? `, ${name}` : ""} 👋
+        </h1>
+        <p className="mt-2 max-w-lg text-slate-300">
+          Tu recorrido en SSBA empieza aquí. Completa los primeros pasos para ganar
+          tus primeros puntos y tu primera credencial.
+        </p>
+      </div>
+
+      <OnboardingChecklist steps={onboardingSteps} />
+
+      <MyEvents mine={myUpcoming} next={upcoming[0]} />
+
+      <PassportCard passport={progress.passport} />
+
+      {/* Acceso a Mis cursos */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-lg font-semibold text-navy">
+            Mis cursos
+          </h2>
+          <span className="font-mono text-xs text-slate-500">
+            Fundamentals {progress.moduleCount}/{modules.length}
+          </span>
+        </div>
+        <div className="mt-3 h-2 overflow-hidden rounded bg-slate-100">
+          <div className="h-full bg-cyan-500" style={{ width: `${fPct}%` }} />
+        </div>
+        <Link
+          href="/dashboard/courses"
+          className="mt-4 inline-block text-sm text-blue"
+        >
+          Elegir curso o itinerario →
+        </Link>
+      </section>
+
+      <QuickStart />
+    </div>
+  );
+}

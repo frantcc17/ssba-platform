@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Design tokens — heredados del documento de arquitectura (blueprint) */
+@theme {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-navy: #0d1b36;
+  --color-navy-2: #12233f;
+  --color-blue: #3b6bff;
+  --color-amber: #ffb020;
+  --color-cyan: #57d9e0;
+}
+
+html {
+  scroll-behavior: smooth;
+}

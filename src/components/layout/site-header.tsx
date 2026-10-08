@@ -1,0 +1,161 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useSession } from "next-auth/react";
+import { mainNav, moreNav } from "@/config/navigation";
+import type { NavItem } from "@/types";
+import { Logo } from "./logo";
+import { Button } from "@/components/ui";
+
+function Chevron() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-slate-400">
+      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  // Comprobación de sesión en cliente (no en el servidor): así el resto del
+  // layout de marketing sigue siendo estático/cacheable para cualquier visitante.
+  const { data: session } = useSession();
+  const isAuthenticated = !!session;
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-4">
+        <Logo height={30} priority />
+
+        {/* Nav principal con desplegables (desktop) */}
+        <nav className="hidden items-center gap-1 md:flex">
+          {mainNav.map((item) => (
+            <div key={item.href} className="group relative">
+              <Link
+                href={item.href}
+                className="flex items-center gap-1 rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
+              >
+                {item.title}
+                <Chevron />
+              </Link>
+              {item.children && (
+                <div className="invisible absolute left-0 top-full min-w-[220px] rounded-xl border border-slate-200 bg-white p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  {item.children.map((c) => (
+                    <Link
+                      key={c.href}
+                      href={c.href}
+                      className="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-navy"
+                    >
+                      {c.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-3">
+          {/* Sesión iniciada: acceso directo al panel. Se mantiene hasta cerrar sesión. */}
+          {isAuthenticated ? (
+            <Button href="/dashboard" variant="amber" className="hidden sm:inline-flex">
+              Ir a mi panel →
+            </Button>
+          ) : (
+            <Link
+              href="/login"
+              className="hidden text-sm font-medium text-navy hover:text-blue sm:block"
+            >
+              Iniciar sesión
+            </Link>
+          )}
+
+          {/* Botón de menú ☰ */}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menú"
+            aria-expanded={open}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-navy hover:bg-slate-50"
+          >
+            {open ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Panel del menú */}
+      {open && (
+        <div className="border-t border-slate-200 bg-white">
+          <div className="mx-auto max-w-6xl px-6 py-8">
+            <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+              {/* En móvil, también las principales */}
+              <div className="md:hidden">
+                <MenuColumns items={mainNav} onNavigate={() => setOpen(false)} />
+              </div>
+              {/* Siempre: el resto de secciones */}
+              <MenuColumns items={moreNav} onNavigate={() => setOpen(false)} />
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+              {isAuthenticated ? (
+                <Button href="/dashboard" variant="amber">Ir a mi panel →</Button>
+              ) : (
+                <>
+                  <Button href="/signup">Hazte miembro</Button>
+                  <Button href="/login" variant="ghost">Iniciar sesión</Button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function MenuColumns({
+  items,
+  onNavigate,
+}: {
+  items: NavItem[];
+  onNavigate: () => void;
+}) {
+  return (
+    <>
+      {items.map((section) => (
+        <div key={section.href} className="mb-6 sm:mb-0">
+          <Link
+            href={section.href}
+            onClick={onNavigate}
+            className="font-display text-sm font-semibold text-navy"
+          >
+            {section.title}
+          </Link>
+          {section.children && (
+            <ul className="mt-3 space-y-2">
+              {section.children.map((c) => (
+                <li key={c.href}>
+                  <Link
+                    href={c.href}
+                    onClick={onNavigate}
+                    className="text-sm text-slate-600 hover:text-blue"
+                  >
+                    {c.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}

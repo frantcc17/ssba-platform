@@ -1,0 +1,70 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { auth } from "@/auth";
+import { getProgress } from "@/lib/progress";
+import { getCourses } from "@/lib/courses";
+
+export const metadata: Metadata = { title: "Mis cursos · Panel" };
+
+export default async function Page() {
+  const session = await auth();
+  const progress = await getProgress(session?.user?.email);
+  const courses = getCourses();
+
+  const isDone = (kind: "module" | "stage", slug: string) =>
+    kind === "module"
+      ? progress.moduleSlugs.has(slug)
+      : progress.stageSlugs.has(slug);
+
+  return (
+    <div className="mx-auto max-w-4xl">
+      <h1 className="font-display text-2xl font-semibold text-navy">Mis cursos</h1>
+      <p className="mt-2 max-w-2xl text-sm text-slate-600">
+        Elige Blockchain Fundamentals o un itinerario y sigue tu progreso. Marca
+        cada tema al terminarlo: los puntos y tu Passport se actualizan solos.
+      </p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {courses.map((c) => {
+          const total = c.topics.length;
+          const done = c.topics.filter((t) => isDone(t.kind, t.slug)).length;
+          const pct = Math.round((done / total) * 100);
+          const complete = done === total;
+
+          return (
+            <Link
+              key={c.slug}
+              href={c.href}
+              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue hover:shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="font-display text-lg text-navy group-hover:text-blue">
+                  {c.title}
+                </h2>
+                <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-cyan-600">
+                  {c.level}
+                </span>
+              </div>
+              <p className="mt-1 flex-1 text-sm text-slate-500">{c.subtitle}</p>
+
+              <div className="mt-4">
+                <div className="flex items-center justify-between font-mono text-xs text-slate-400">
+                  <span>{complete ? "Completado ✓" : "Progreso"}</span>
+                  <span>
+                    {done}/{total}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-slate-100">
+                  <div
+                    className="h-full bg-cyan-500"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
