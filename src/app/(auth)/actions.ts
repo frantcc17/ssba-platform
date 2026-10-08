@@ -16,7 +16,12 @@ export async function signUp(data: {
   email: string;
   university: string;
   password: string;
+  acceptPrivacy: boolean;
 }) {
+  // Se comprueba aquí y no solo en el formulario: es la prueba del consentimiento.
+  if (data.acceptPrivacy !== true) {
+    return { error: "Debes aceptar la política de privacidad para crear tu cuenta." };
+  }
   const name = data.name.trim().slice(0, 80);
   const email = data.email.trim().toLowerCase();
   if (!name || !email) return { error: "Faltan datos obligatorios." };
@@ -29,6 +34,7 @@ export async function signUp(data: {
     email,
     university: data.university.trim().slice(0, 120),
     password: data.password,
+    privacyAcceptedAt: new Date(),
   });
 
   if ("user" in created && created.user) {

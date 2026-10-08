@@ -64,6 +64,7 @@ export const moreNav: NavItem[] = [
 export const dashboardNav: NavItem[] = [
   { title: "Perfil", href: "/dashboard/profile" },
   { title: "Passport", href: "/dashboard/passport" },
+  { title: "Miembros", href: "/dashboard/members" },
   { title: "Mis cursos", href: "/dashboard/courses" },
   { title: "Certificados", href: "/dashboard/certificates" },
   { title: "Labs & proyectos", href: "/dashboard/projects" },

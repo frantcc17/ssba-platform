@@ -30,6 +30,7 @@ export default async function DashboardPage() {
     hasUniversity: !!user?.university,
     startedFundamentals: progress.moduleCount > 0,
     hasEventRsvp: eventRsvps.size > 0,
+    joinedCommunity: !!user?.communityJoinedAt,
     nextEvent: upcoming[0] && { title: upcoming[0].title, when: formatEventWhen(upcoming[0]) },
   });
 

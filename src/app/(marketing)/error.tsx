@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { contactEmailLabel } from "@/config/site";
 
 export default function Error({
   error,
@@ -22,8 +23,8 @@ export default function Error({
         No hemos podido cargar esta página
       </h1>
       <p className="mt-3 text-sm text-slate-500">
-        Puedes reintentar o volver al inicio. Si persiste, escríbenos a
-        hola@ssba.es.
+        Puedes reintentar o volver al inicio. Si persiste, escríbenos a{" "}
+        {contactEmailLabel}.
       </p>
       <div className="mt-6 flex gap-3">
         <button

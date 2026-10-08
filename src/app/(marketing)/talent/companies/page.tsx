@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { FeatureGrid } from "@/components/marketing/feature-grid";
 import { Button } from "@/components/ui";
+import { LeadForm } from "@/components/forms/lead-form";
 
 const knowledge = [
   {
@@ -55,9 +56,12 @@ export default function Page() {
           directa de conocer a los finalistas antes que nadie.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Button href="/about/contact" variant="ghost">Hablar con SSBA →</Button>
           <Button href="/build/labs" variant="ghost">Ver SSBA Labs →</Button>
         </div>
+      </ProseSection>
+
+      <ProseSection title="Hablemos">
+        <LeadForm kind="company" />
       </ProseSection>
     </>
   );

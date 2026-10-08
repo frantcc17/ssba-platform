@@ -16,6 +16,12 @@ model User {
   passwordHash String
   /// Fecha en que el usuario confirmó su email (null = sin verificar).
   emailVerified DateTime?
+  /// Fecha en que aceptó la política de privacidad al registrarse (prueba del consentimiento, art. 7 RGPD).
+  privacyAcceptedAt DateTime?
+  /// Aparece en el directorio de miembros (opt-in, desactivado por defecto).
+  directoryVisible Boolean @default(false)
+  /// Pulsó "Unirme al grupo de WhatsApp" en el onboarding.
+  communityJoinedAt DateTime?
   points       Int      @default(0)
   level        String   @default("Member")
   createdAt    DateTime @default(now())
@@ -64,6 +70,19 @@ model AuthToken {
   createdAt DateTime @default(now())
 
   @@index([userId, purpose])
+}
+
+/// Solicitud de los formularios públicos: crear un chapter o colaborar como empresa.
+model Lead {
+  id           String   @id @default(cuid())
+  kind         String // "chapter" | "company"
+  name         String
+  email        String
+  organization String // universidad (chapter) o empresa
+  message      String
+  createdAt    DateTime @default(now())
+
+  @@index([kind, createdAt])
 }
 
 /// Intento de autoevaluación de un módulo, corregido en el servidor.

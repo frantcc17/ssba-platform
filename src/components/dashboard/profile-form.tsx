@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateProfile } from "@/app/(dashboard)/_actions/profile";
-import { universities } from "@/lib/universities";
+import { UniversitySelect } from "@/components/forms/university-select";
 
 type ProfileData = {
   nickname: string;
@@ -19,6 +19,7 @@ type ProfileData = {
   skills: string;
   isAlumni: boolean;
   alumniHelp: string;
+  directoryVisible: boolean;
 };
 
 /** Redimensiona/comprime la imagen en el cliente antes de enviarla (evita subir fotos de varios MB a la BD). */
@@ -72,6 +73,7 @@ export function ProfileForm({ profile, email }: { profile: ProfileData; email: s
   const [skills, setSkills] = useState(profile.skills);
   const [isAlumni, setIsAlumni] = useState(profile.isAlumni);
   const [alumniHelp, setAlumniHelp] = useState(profile.alumniHelp);
+  const [directoryVisible, setDirectoryVisible] = useState(profile.directoryVisible);
 
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -109,6 +111,7 @@ export function ProfileForm({ profile, email }: { profile: ProfileData; email: s
         skills,
         isAlumni,
         alumniHelp,
+        directoryVisible,
       });
       if ("error" in res && res.error) {
         setError(res.error);
@@ -182,19 +185,13 @@ export function ProfileForm({ profile, email }: { profile: ProfileData; email: s
           <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
             Universidad
           </label>
-          <input
-            value={university}
-            onChange={(e) => setUniversity(e.target.value)}
-            list="universities-list"
-            maxLength={120}
-            placeholder="Ej. Universidad de Alcalá"
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-          />
-          <datalist id="universities-list">
-            {universities.map((u) => (
-              <option key={u.short} value={u.name} />
-            ))}
-          </datalist>
+          <div className="mt-1">
+            <UniversitySelect
+              value={university}
+              onChange={setUniversity}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            />
+          </div>
         </div>
 
         <div>
@@ -290,6 +287,26 @@ export function ProfileForm({ profile, email }: { profile: ProfileData; email: s
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
+      </div>
+
+      <div className="rounded-xl border border-slate-200 p-5">
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            checked={directoryVisible}
+            onChange={(e) => setDirectoryVisible(e.target.checked)}
+            className="mt-1 h-4 w-4 rounded border-slate-300"
+          />
+          <span>
+            <span className="block text-sm font-medium text-navy">
+              Mostrar mi perfil en el directorio de miembros
+            </span>
+            <span className="block text-xs text-slate-500">
+              Otros miembros verán tu nombre, nickname, foto, universidad, carrera,
+              intereses, biografía y enlaces. Nunca tu email. Puedes desactivarlo cuando quieras.
+            </span>
+          </span>
+        </label>
       </div>
 
       <div className="rounded-xl border border-slate-200 p-5">

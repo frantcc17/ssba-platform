@@ -39,6 +39,7 @@ export default async function Page() {
           skills: user.skills ?? "",
           isAlumni: user.isAlumni,
           alumniHelp: user.alumniHelp ?? "",
+          directoryVisible: user.directoryVisible,
         }}
       />
     </div>

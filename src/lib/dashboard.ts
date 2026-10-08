@@ -4,6 +4,8 @@ export type OnboardingStep = {
   href: string;
   points: number;
   done: boolean;
+  /** Se abre en una pestaña nueva (sale de la web, p. ej. WhatsApp). */
+  external?: boolean;
 };
 
 /**
@@ -16,6 +18,7 @@ export function buildOnboardingSteps(ctx: {
   hasUniversity: boolean;
   startedFundamentals: boolean;
   hasEventRsvp: boolean;
+  joinedCommunity: boolean;
   /** Próximo evento con fecha, para concretar el paso "Apúntate a un evento". */
   nextEvent?: { title: string; when: string };
 }): OnboardingStep[] {
@@ -26,6 +29,14 @@ export function buildOnboardingSteps(ctx: {
       href: "/dashboard",
       points: 0,
       done: true, // si ves esta pantalla, ya la has creado
+    },
+    {
+      title: "Únete al grupo de WhatsApp",
+      description: "Donde se mueve la comunidad: avisos, eventos y gente de tu chapter.",
+      href: "/dashboard/join-whatsapp",
+      points: 0,
+      done: ctx.joinedCommunity,
+      external: true,
     },
     {
       title: "Completa tu perfil",

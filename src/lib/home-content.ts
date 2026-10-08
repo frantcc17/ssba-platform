@@ -2,7 +2,7 @@
 
 /** Perfil oficial de LinkedIn de SSBA. Único sitio donde se define esta URL. */
 export const LINKEDIN_URL =
-  "https://www.linkedin.com/company/spanish-students-blockchain-association/home/?viewAsMember=true";
+  "https://www.linkedin.com/company/spanish-students-blockchain-association/";
 
 export const whatIsSSBA =
   "SSBA es la asociación que conecta a los estudiantes universitarios de España interesados en blockchain. Ofrecemos formación, proyectos reales, investigación y una comunidad nacional — sea cual sea tu carrera.";
@@ -42,6 +42,23 @@ export const chapters = [
   { university: "IE", short: "IE", city: "Madrid", active: false },
   { university: "UV", short: "UV", city: "Valencia", active: false },
 ] as const;
+
+export type Testimonial = {
+  quote: string;
+  name: string;
+  /** Rol o contexto: "Estudiante de ADE · UAH", "Alumni · ahora en Bit2Me"... */
+  role: string;
+};
+
+/**
+ * Testimonios reales de miembros para la Home, con su permiso para publicar
+ * nombre y cita. Mientras la lista esté vacía, la sección no se muestra.
+ *
+ * Ejemplo de entrada:
+ * { quote: "Entré sin saber qué era una wallet y acabé en la final del hackathon.",
+ *   name: "Nombre Apellido", role: "Ingeniería Informática · UC3M" },
+ */
+export const testimonials: Testimonial[] = [];
 
 export const partnerTiers = [
   "Education",
@@ -87,29 +104,18 @@ export const news: NewsItem[] = [
 ];
 
 /**
- * Publicaciones de LinkedIn de SSBA replicadas en Blog & Noticias.
- * No hay integración automática con la API de LinkedIn (requiere una app
- * aprobada por LinkedIn), así que esta lista se mantiene a mano: cuando
- * se publique algo nuevo en LinkedIn, se copia aquí. `url` debe apuntar
- * al post concreto si se tiene el enlace; si no, se deja LINKEDIN_URL.
+ * Publicaciones de la página de SSBA en LinkedIn que se muestran (embebidas)
+ * en Blog & Noticias, de la más reciente a la más antigua.
+ *
+ * LinkedIn no permite leerlas automáticamente sin una app aprobada, así que
+ * se añaden a mano. Para cada post:
+ *   1. En LinkedIn, abre el post → menú «···» → «Insertar esta publicación».
+ *   2. Copia el código y pega aquí SOLO la URL de `src="..."`. Empieza por
+ *      https://www.linkedin.com/embed/feed/update/urn:li:...
+ *
+ * Los embeds instalan cookies de LinkedIn: solo se cargan cuando el visitante
+ * lo acepta (ver components/marketing/linkedin-feed.tsx).
  */
-export const linkedinPosts = [
-  {
-    date: "Sep 2026",
-    text:
-      "🚀 Arrancamos el curso con nuevos chapters universitarios y el itinerario de Blockchain Fundamentals actualizado. ¡Bienvenidos a toda la nueva generación SSBA!",
-    url: LINKEDIN_URL,
-  },
-  {
-    date: "Jun 2026",
-    text:
-      "Cerramos la temporada de hackathons con récord de participación. Gracias a todos los equipos, mentores y partners que lo hicieron posible 🙌",
-    url: LINKEDIN_URL,
-  },
-  {
-    date: "Abr 2026",
-    text:
-      "Arrancamos un nuevo report de Research: 'The State of Tokenization in Spain 2027'. ¿Quieres participar? Únete a la división de Tokenization.",
-    url: LINKEDIN_URL,
-  },
-] as const;
+export const linkedinPosts: string[] = [
+  // "https://www.linkedin.com/embed/feed/update/urn:li:share:0000000000000000000",
+];

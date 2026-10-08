@@ -7,12 +7,18 @@ import { siteConfig } from "@/config/site";
  * Variables de entorno:
  *  - RESEND_API_KEY: clave de API de Resend.
  *  - EMAIL_FROM: remitente, con un dominio verificado en Resend,
- *    p. ej. "SSBA <no-reply@ssba.es>".
+ *    p. ej. "SSBA <no-reply@spanish-students-blockchain-association.com>".
  *
  * Sin RESEND_API_KEY (desarrollo local) no se envía nada: el email se
  * muestra en la consola del servidor para poder seguir el enlace.
  */
-export async function sendEmail(to: string, subject: string, html: string, text: string) {
+export async function sendEmail(
+  to: string,
+  subject: string,
+  html: string,
+  text: string,
+  replyTo?: string,
+) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM ?? "SSBA <onboarding@resend.dev>";
 
@@ -27,7 +33,7 @@ export async function sendEmail(to: string, subject: string, html: string, text:
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html, text }),
+    body: JSON.stringify({ from, to: [to], subject, html, text, ...(replyTo && { reply_to: replyTo }) }),
   });
   if (!res.ok) {
     // No incluir el cuerpo de la petición en el error: lleva el enlace con el token.
@@ -77,6 +83,32 @@ export async function sendVerificationEmail(to: string, name: string | null, url
     footer: "El enlace caduca en 24 horas. Si no te has registrado en SSBA, ignora este mensaje.",
   });
   await sendEmail(to, "Confirma tu email · SSBA", html, text);
+}
+
+/** Aviso al equipo de una solicitud de los formularios (chapter / empresa). */
+export async function sendLeadNotification(
+  to: string,
+  lead: { kind: "chapter" | "company"; name: string; email: string; organization: string; message: string },
+) {
+  const label = lead.kind === "chapter" ? "Nuevo chapter" : "Empresa interesada";
+  const rows: [string, string][] = [
+    ["Nombre", lead.name],
+    ["Email", lead.email],
+    [lead.kind === "chapter" ? "Universidad" : "Empresa", lead.organization],
+    ["Mensaje", lead.message],
+  ];
+  const html = `<!doctype html><html lang="es"><body style="font-family:Arial,Helvetica,sans-serif;color:#0d1b36">
+  <h2>${escapeHtml(label)} · ${escapeHtml(lead.organization)}</h2>
+  <table cellpadding="6" style="border-collapse:collapse">${rows
+    .map(
+      ([k, v]) =>
+        `<tr><td style="color:#64748b;vertical-align:top">${k}</td><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`,
+    )
+    .join("")}</table>
+  <p style="color:#64748b;font-size:12px">Responde directamente a este email para contestar a ${escapeHtml(lead.name)}.</p>
+</body></html>`;
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
+  await sendEmail(to, `${label}: ${lead.organization}`, html, text, lead.email);
 }
 
 export async function sendPasswordResetEmail(to: string, url: string) {

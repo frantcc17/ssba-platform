@@ -1,4 +1,5 @@
 /** Textos legales (borrador). Sustituir por la versión revisada por asesoría jurídica. */
+import { contactEmailLabel } from "@/config/site";
 
 export type LegalDoc = {
   slug: string;
@@ -12,13 +13,13 @@ export const legalDocs: LegalDoc[] = [
   {
     slug: "aviso-legal",
     title: "Aviso legal",
-    updated: "2026",
+    updated: "octubre 2026",
     intro:
       "Condiciones generales de uso del sitio web de la Spanish Students Blockchain Association (SSBA).",
     sections: [
       {
         heading: "Titularidad",
-        body: "Este sitio es titularidad de la Spanish Students Blockchain Association (SSBA), asociación sin ánimo de lucro. Puedes contactar en hola@ssba.es para cualquier cuestión relativa a este aviso.",
+        body: `Este sitio es titularidad de la Spanish Students Blockchain Association (SSBA), asociación sin ánimo de lucro. Puedes contactar en ${contactEmailLabel} para cualquier cuestión relativa a este aviso.`,
       },
       {
         heading: "Objeto",
@@ -37,32 +38,44 @@ export const legalDocs: LegalDoc[] = [
   {
     slug: "privacidad",
     title: "Política de privacidad",
-    updated: "2026",
+    updated: "octubre 2026",
     intro:
       "Cómo tratamos tus datos personales conforme al RGPD (Reglamento (UE) 2016/679) y la LOPDGDD.",
     sections: [
       {
         heading: "Responsable",
-        body: "Spanish Students Blockchain Association (SSBA). Contacto: privacidad@ssba.es.",
+        body: `Spanish Students Blockchain Association (SSBA). Contacto para cualquier cuestión de privacidad: ${contactEmailLabel}.`,
       },
       {
         heading: "Datos que tratamos",
-        body: "Datos identificativos y académicos que facilitas al registrarte (nombre, correo, universidad) y datos de uso de la plataforma necesarios para tu SSBA Passport y tu progreso formativo.",
+        body: "Al registrarte: nombre, email, universidad y contraseña (guardada solo como hash cifrado). Si completas tu perfil: nickname, foto, biografía, carrera, año de graduación, ciudad, enlaces (GitHub, LinkedIn, portfolio), intereses y tu disponibilidad como alumni. Uso de la plataforma: progreso formativo, resultados de las autoevaluaciones, comentarios, grupos de trabajo, propuestas de charla e interés en eventos. Si nos escribes por los formularios de chapters o empresas: los datos que incluyas. Por seguridad, el proveedor de alojamiento registra técnicamente la dirección IP de cada petición.",
       },
       {
         heading: "Finalidad y base jurídica",
-        body: "Gestionar tu cuenta y membresía (ejecución de la relación), enviarte comunicaciones de la asociación (consentimiento) y cumplir obligaciones legales. No cedemos tus datos a terceros con fines comerciales.",
+        body: "Gestionar tu cuenta, tu membresía y tu SSBA Passport, y enviarte los emails necesarios para ello, como la confirmación de tu email o la recuperación de tu contraseña (ejecución de la relación de membresía, art. 6.1.b RGPD). Mostrar tu perfil a otros miembros en el directorio, solo si lo activas (consentimiento, art. 6.1.a). Atender las solicitudes de los formularios (tu solicitud y nuestro interés legítimo en responderte). Proteger la plataforma frente a abusos (interés legítimo, art. 6.1.f). No cedemos tus datos a terceros con fines comerciales.",
+      },
+      {
+        heading: "Encargados del tratamiento",
+        body: "Para prestar el servicio usamos proveedores que tratan datos por cuenta de SSBA y bajo contrato: Vercel Inc. (alojamiento de la web y analítica de visitas agregada y sin cookies), Neon Inc. (base de datos) y Resend (envío de emails de la plataforma). Solo acceden a los datos necesarios para su función.",
+      },
+      {
+        heading: "Transferencias internacionales",
+        body: "Estos proveedores son empresas con sede en Estados Unidos y pueden tratar los datos fuera del Espacio Económico Europeo. Las transferencias se realizan con las garantías del capítulo V del RGPD: el Marco de Privacidad de Datos UE-EE. UU. cuando el proveedor está adherido y, en todo caso, las cláusulas contractuales tipo aprobadas por la Comisión Europea.",
+      },
+      {
+        heading: "Conservación",
+        body: "Conservamos tus datos mientras mantengas tu cuenta. Si la eliminas, los borramos salvo los que debamos conservar por obligación legal. Las solicitudes de los formularios se conservan el tiempo necesario para atenderlas.",
       },
       {
         heading: "Tus derechos",
-        body: "Puedes ejercer acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a privacidad@ssba.es, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+        body: `Puedes ejercer acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar tu consentimiento en cualquier momento, escribiendo a ${contactEmailLabel}. Si no estás conforme con la respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).`,
       },
     ],
   },
   {
     slug: "cookies",
     title: "Política de cookies",
-    updated: "2026",
+    updated: "octubre 2026",
     intro: "Uso de cookies y tecnologías similares en este sitio.",
     sections: [
       {
@@ -70,8 +83,16 @@ export const legalDocs: LegalDoc[] = [
         body: "Pequeños archivos que se descargan en tu dispositivo al navegar y permiten recordar información sobre tu visita.",
       },
       {
-        heading: "Cookies que usamos",
-        body: "Técnicas necesarias para iniciar sesión y mantener tu sesión activa. Si en el futuro añadimos analítica o medición, se cargará solo tras tu consentimiento y se detallará aquí.",
+        heading: "Cookies técnicas (sin consentimiento)",
+        body: "Las necesarias para iniciar sesión y mantener tu sesión activa en el área de miembros. Sin ellas el área de miembros no funciona.",
+      },
+      {
+        heading: "Publicaciones de LinkedIn (con tu consentimiento)",
+        body: "En Blog & Noticias mostramos publicaciones de la página de SSBA en LinkedIn. LinkedIn (LinkedIn Ireland Unlimited Company) instala sus propias cookies al cargarlas, por eso no se cargan hasta que pulsas «Mostrar publicaciones de LinkedIn». Tu elección se guarda en tu navegador y puedes retirarla desde la misma sección.",
+      },
+      {
+        heading: "Analítica",
+        body: "Medimos las visitas con Vercel Web Analytics, que no usa cookies ni identifica a las personas: solo recoge datos agregados (páginas vistas, país, tipo de dispositivo y la web de procedencia).",
       },
       {
         heading: "Gestión",

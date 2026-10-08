@@ -31,6 +31,7 @@ export async function updateProfile(data: {
   skills: string;
   isAlumni: boolean;
   alumniHelp: string;
+  directoryVisible: boolean;
 }) {
   const session = await auth();
   const email = session?.user?.email;
@@ -82,10 +83,12 @@ export async function updateProfile(data: {
       skills: data.skills.trim().slice(0, 200) || null,
       isAlumni: data.isAlumni,
       alumniHelp: data.isAlumni ? data.alumniHelp.trim().slice(0, 200) || null : null,
+      directoryVisible: data.directoryVisible === true,
     },
   });
 
   revalidatePath("/dashboard/alumni");
+  revalidatePath("/dashboard/members");
 
   revalidatePath("/dashboard", "layout");
   return { ok: true as const };

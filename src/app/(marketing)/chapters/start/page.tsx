@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
-import { Button } from "@/components/ui";
+import { LeadForm } from "@/components/forms/lead-form";
 
 export default function Page() {
   return (
@@ -14,7 +14,13 @@ export default function Page() {
           <li>3 · Un grupo pequeño se anima a organizar actividades.</li>
           <li>4 · Nace el chapter oficial.</li>
         </ol>
-        <Button href="/signup" variant="amber" className="mt-6">Quiero empezar →</Button>
+      </ProseSection>
+      <ProseSection title="Empieza aquí">
+        <p className="mb-6 max-w-xl text-slate-600">
+          Déjanos tus datos y el equipo de SSBA te contactará para preparar la
+          primera charla. No hace falta tener equipo todavía.
+        </p>
+        <LeadForm kind="chapter" />
       </ProseSection>
     </>
   );

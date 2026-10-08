@@ -22,6 +22,10 @@ export function OnboardingChecklist({ steps }: { steps: OnboardingStep[] }) {
           <li key={s.title}>
             <Link
               href={s.href}
+              // Rutas que redirigen fuera (WhatsApp): sin prefetch y en pestaña nueva.
+              prefetch={s.external ? false : undefined}
+              target={s.external ? "_blank" : undefined}
+              rel={s.external ? "noopener noreferrer" : undefined}
               className="flex items-center gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-blue"
             >
               <span

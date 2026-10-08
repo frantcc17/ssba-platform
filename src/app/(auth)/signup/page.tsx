@@ -4,10 +4,15 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
+import { UniversitySelect } from "@/components/forms/university-select";
 import { signUp } from "../actions";
+
+const inputClass =
+  "w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue";
 
 export default function SignupPage() {
   const [form, setForm] = useState({ name: "", email: "", university: "", password: "" });
+  const [acceptPrivacy, setAcceptPrivacy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -21,7 +26,7 @@ export default function SignupPage() {
     setError(null);
 
     // 1 · Crear el usuario en la base de datos (server action).
-    const created = await signUp(form);
+    const created = await signUp({ ...form, acceptPrivacy });
     if ("error" in created && created.error) {
       setLoading(false);
       setError(created.error);
@@ -56,16 +61,34 @@ export default function SignupPage() {
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <input required placeholder="Nombre" value={form.name}
           onChange={(e) => set("name", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-blue" />
+          className={inputClass} />
         <input required type="email" placeholder="Email" value={form.email}
           onChange={(e) => set("email", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-blue" />
-        <input required placeholder="Universidad" value={form.university}
-          onChange={(e) => set("university", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-blue" />
-        <input required type="password" placeholder="Contraseña" value={form.password}
+          className={inputClass} />
+        <UniversitySelect required value={form.university}
+          onChange={(v) => set("university", v)}
+          className={inputClass} />
+        <input required type="password" autoComplete="new-password" placeholder="Contraseña" value={form.password}
           onChange={(e) => set("password", e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-blue" />
+          className={inputClass} />
+
+        <label className="flex items-start gap-2 text-xs text-slate-600">
+          <input
+            type="checkbox"
+            required
+            checked={acceptPrivacy}
+            onChange={(e) => setAcceptPrivacy(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300"
+          />
+          <span>
+            He leído y acepto la{" "}
+            <Link href="/legal/privacidad" target="_blank" className="text-blue underline">
+              política de privacidad
+            </Link>
+            .
+          </span>
+        </label>
+
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button type="submit" disabled={loading}
           className="w-full rounded-lg bg-amber py-2.5 text-sm font-medium text-navy disabled:opacity-60">

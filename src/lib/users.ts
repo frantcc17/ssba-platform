@@ -55,6 +55,8 @@ export async function createUser(input: {
   email: string;
   university?: string;
   password: string;
+  /** Momento en que aceptó la política de privacidad. */
+  privacyAcceptedAt: Date;
 }) {
   const existing = await getUserByEmail(input.email);
   if (existing) return { error: "Ya existe una cuenta con ese email." as const };
@@ -66,6 +68,7 @@ export async function createUser(input: {
       email: input.email,
       university: input.university,
       passwordHash,
+      privacyAcceptedAt: input.privacyAcceptedAt,
     },
   });
   return { user: { id: user.id, name: user.name, email: user.email } };

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -39,7 +40,19 @@ export default function RootLayout({
       lang="es"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body className="bg-white text-navy antialiased">{children}</body>
+      <body className="bg-white text-navy antialiased">
+        {children}
+        {/* Vercel Web Analytics: sin cookies ni datos personales (ver /legal/cookies).
+            Solo en Vercel; hay que activarlo en el proyecto (pestaña Analytics). */}
+        {process.env.VERCEL === "1" && (
+          <>
+            <Script id="vercel-analytics" strategy="afterInteractive">
+              {"window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };"}
+            </Script>
+            <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+          </>
+        )}
+      </body>
     </html>
   );
 }
