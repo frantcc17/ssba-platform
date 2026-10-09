@@ -65,6 +65,24 @@ src/
 - Los colores de marca son *design tokens* en `globals.css` → clases `bg-navy`,
   `text-blue`, `bg-amber`, `text-cyan-600`, etc.
 
+## Base de datos: migraciones (no usar `db push` en producción)
+
+La base de datos de producción (Prisma Postgres) **comparte esquema con otras
+tablas que no son de SSBA** (p. ej. `waitlist`). `prisma db push` intenta borrar
+todo lo que no está en `schema.prisma`, así que en producción **solo se usan
+migraciones**, que ejecutan exactamente el SQL de `prisma/migrations/` y nunca
+tocan tablas ajenas.
+
+- Cambiar el esquema: edita `schema.prisma` y, con `DATABASE_URL` apuntando a tu
+  base de datos **de desarrollo**, ejecuta `npm run db:migrate -- --name que_cambia`.
+  Revisa el SQL generado (que no haya `DROP` inesperados) y súbelo con el código.
+- Despliegue: Vercel ejecuta `npm run vercel-build` (ver `vercel.json`), que aplica
+  las migraciones pendientes con `prisma migrate deploy` antes de compilar.
+- `0_init` es la línea base: refleja las tablas que ya existían en producción y se
+  marca como aplicada sin ejecutarse. **Con una base de datos nueva y vacía**, quita
+  el paso `prisma migrate resolve --applied 0_init` de `vercel-build` en el primer
+  despliegue para que `0_init` sí cree las tablas.
+
 ## Pendiente (siguientes pasos)
 
 1. Autenticación real en `(auth)` + proteger `(dashboard)` con middleware.
