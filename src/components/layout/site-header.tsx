@@ -64,9 +64,10 @@ export function SiteHeader() {
               Ir a mi panel →
             </Button>
           ) : (
+            // Visible también en móvil: es la vía rápida para quien ya es miembro.
             <Link
               href="/login"
-              className="hidden text-sm font-medium text-navy hover:text-blue sm:block"
+              className="whitespace-nowrap text-sm font-medium text-navy hover:text-blue"
             >
               Iniciar sesión
             </Link>

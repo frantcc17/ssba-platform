@@ -84,11 +84,15 @@ export async function updateProfile(data: {
       isAlumni: data.isAlumni,
       alumniHelp: data.isAlumni ? data.alumniHelp.trim().slice(0, 200) || null : null,
       directoryVisible: data.directoryVisible === true,
+      // Fecha del consentimiento con el texto actual (miembros + Talento público).
+      // Se conserva la original si ya lo había aceptado; se borra al desactivarlo.
+      profilePublicAt: data.directoryVisible === true ? (me.profilePublicAt ?? new Date()) : null,
     },
   });
 
   revalidatePath("/dashboard/alumni");
   revalidatePath("/dashboard/members");
+  revalidatePath("/talent/students");
 
   revalidatePath("/dashboard", "layout");
   return { ok: true as const };

@@ -39,8 +39,10 @@ export default async function Page() {
           skills: user.skills ?? "",
           isAlumni: user.isAlumni,
           alumniHelp: user.alumniHelp ?? "",
-          directoryVisible: user.directoryVisible,
+          // Solo cuenta como activado si se aceptó con el texto actual (público).
+          directoryVisible: user.directoryVisible && !!user.profilePublicAt,
         }}
+        consentOutdated={user.directoryVisible && !user.profilePublicAt}
       />
     </div>
   );

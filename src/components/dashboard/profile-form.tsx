@@ -59,7 +59,16 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-export function ProfileForm({ profile, email }: { profile: ProfileData; email: string }) {
+export function ProfileForm({
+  profile,
+  email,
+  consentOutdated = false,
+}: {
+  profile: ProfileData;
+  email: string;
+  /** Activó el directorio con el texto anterior (solo miembros): debe volver a aceptar. */
+  consentOutdated?: boolean;
+}) {
   const [avatarUrl, setAvatarUrl] = useState(profile.avatarUrl);
   const [nickname, setNickname] = useState(profile.nickname);
   const [university, setUniversity] = useState(profile.university);
@@ -290,6 +299,12 @@ export function ProfileForm({ profile, email }: { profile: ProfileData; email: s
       </div>
 
       <div className="rounded-xl border border-slate-200 p-5">
+        {consentOutdated && (
+          <p className="mb-4 rounded-lg bg-amber/10 p-3 text-xs text-navy">
+            Hemos actualizado esta opción: ahora tu perfil también se muestra en la página pública
+            de Talento. Lee el nuevo texto y vuelve a activarla si quieres seguir apareciendo.
+          </p>
+        )}
         <label className="flex items-start gap-3">
           <input
             type="checkbox"
@@ -299,11 +314,15 @@ export function ProfileForm({ profile, email }: { profile: ProfileData; email: s
           />
           <span>
             <span className="block text-sm font-medium text-navy">
-              Mostrar mi perfil en el directorio de miembros
+              Hacer público mi perfil: directorio de miembros y Talento → Estudiantes
             </span>
             <span className="block text-xs text-slate-500">
-              Otros miembros verán tu nombre, nickname, foto, universidad, carrera,
-              intereses, biografía y enlaces. Nunca tu email. Puedes desactivarlo cuando quieras.
+              Tu perfil aparecerá en el directorio de miembros y en la página pública{" "}
+              <strong className="font-medium">Talento → Estudiantes</strong>, visible para
+              cualquier persona en internet, incluidas las empresas. Se mostrarán tu nombre,
+              nickname, foto, universidad, carrera, año de graduación, ciudad, intereses,
+              biografía, enlaces y, si eres alumni, cómo puedes ayudar. Nunca tu email.
+              Puedes desactivarlo cuando quieras y desaparecerá de ambos sitios.
               Para aparecer necesitas tener el email confirmado.
             </span>
           </span>

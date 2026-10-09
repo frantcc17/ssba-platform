@@ -6,6 +6,7 @@ import { universitiesWithMembers } from "@/lib/universities";
 import { memberNodes } from "@/lib/hero-network";
 import { RotatingWord } from "./rotating-word";
 import { SpainNetwork } from "./spain-network";
+import { HeroSessionButton } from "./hero-session-button";
 
 /** Color de la palabra rotativa de cada pilar, legible sobre navy. */
 const wordColor: Record<(typeof paths)[number]["key"], string> = {
@@ -42,9 +43,7 @@ export function Hero() {
             <Button href="/signup" variant="accent">
               Hazte miembro →
             </Button>
-            <Button href="/academy" variant="ghost-dark">
-              Empieza a aprender
-            </Button>
+            <HeroSessionButton />
           </div>
 
           <div className="mt-8 flex flex-wrap gap-2">

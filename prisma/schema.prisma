@@ -20,6 +20,10 @@ model User {
   privacyAcceptedAt DateTime?
   /// Aparece en el directorio de miembros (opt-in, desactivado por defecto).
   directoryVisible Boolean @default(false)
+  /// Cuándo aceptó que su perfil sea público (directorio + Talento → Estudiantes).
+  /// Quien activó el directorio con el texto anterior (solo miembros) lo tiene a null
+  /// y no se muestra en ningún sitio hasta que vuelva a aceptarlo.
+  profilePublicAt DateTime?
   /// Pulsó "Unirme al grupo de WhatsApp" en el onboarding.
   communityJoinedAt DateTime?
   points       Int      @default(0)

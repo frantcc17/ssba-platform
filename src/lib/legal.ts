@@ -52,7 +52,7 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: "Finalidad y base jurídica",
-        body: "Gestionar tu cuenta, tu membresía y tu SSBA Passport, y enviarte los emails necesarios para ello, como la confirmación de tu email o la recuperación de tu contraseña (ejecución de la relación de membresía, art. 6.1.b RGPD). Mostrar tu perfil a otros miembros en el directorio, solo si lo activas (consentimiento, art. 6.1.a). Atender las solicitudes de los formularios (tu solicitud y nuestro interés legítimo en responderte). Proteger la plataforma frente a abusos (interés legítimo, art. 6.1.f). No cedemos tus datos a terceros con fines comerciales.",
+        body: "Gestionar tu cuenta, tu membresía y tu SSBA Passport, y enviarte los emails necesarios para ello, como la confirmación de tu email o la recuperación de tu contraseña (ejecución de la relación de membresía, art. 6.1.b RGPD). Publicar tu perfil en el directorio de miembros y en la página pública Talento → Estudiantes, visible para cualquier persona y para las empresas, solo si lo activas en tu perfil (consentimiento, art. 6.1.a); puedes retirarlo en cualquier momento desde el mismo sitio y deja de mostrarse de inmediato. Atender las solicitudes de los formularios (tu solicitud y nuestro interés legítimo en responderte). Proteger la plataforma frente a abusos (interés legítimo, art. 6.1.f). No cedemos tus datos a terceros con fines comerciales.",
       },
       {
         heading: "Encargados del tratamiento",

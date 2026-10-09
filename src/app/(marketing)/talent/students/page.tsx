@@ -1,7 +1,10 @@
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { FeatureGrid } from "@/components/marketing/feature-grid";
+import Link from "next/link";
 import { Button } from "@/components/ui";
+import { MemberDirectory } from "@/components/members/member-directory";
+import { getPublicProfiles } from "@/lib/members";
 
 const steps = [
   {
@@ -22,7 +25,12 @@ const steps = [
   },
 ];
 
-export default function Page() {
+// Lee perfiles de la base de datos: se genera en cada visita (y nunca al compilar).
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const profiles = await getPublicProfiles();
+
   return (
     <>
       <PageHeader eyebrow="TALENT · STUDENTS" title="Para estudiantes"
@@ -57,6 +65,29 @@ export default function Page() {
           <Button href="/academy" variant="ghost">Empezar en Academy →</Button>
           <Button href="/dashboard/passport" variant="ghost">Ver mi Passport →</Button>
         </div>
+      </ProseSection>
+
+      <ProseSection title="Talent Network: nuestros estudiantes">
+        <p className="mb-6 max-w-2xl text-slate-600">
+          Miembros de SSBA que han decidido hacer público su perfil. Pulsa en
+          cualquiera para ver su ficha completa: formación, intereses y enlaces
+          a sus proyectos.
+        </p>
+        {profiles.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <p className="text-slate-600">Todavía no hay perfiles públicos.</p>
+            <p className="mt-1 text-sm text-slate-500">
+              ¿Eres miembro? Activa tu perfil público desde tu panel y aparecerás aquí.
+            </p>
+            <Button href="/dashboard/profile" variant="ghost" className="mt-5">Ir a mi perfil →</Button>
+          </div>
+        ) : (
+          <MemberDirectory members={profiles} />
+        )}
+        <p className="mt-6 text-sm text-slate-500">
+          ¿Eres una empresa y quieres contactar con alguno?{" "}
+          <Link href="/talent/companies" className="text-blue">Escríbenos</Link> y te ponemos en contacto.
+        </p>
       </ProseSection>
     </>
   );
