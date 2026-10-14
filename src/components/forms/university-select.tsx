@@ -29,7 +29,10 @@ export function UniversitySelect({
   className?: string;
 }) {
   const known = match(value);
-  const [other, setOther] = useState(!!value && !known);
+  // "Otra" se deriva del valor (no solo del estado inicial): si el valor cambia
+  // desde fuera —p. ej. al recargar el perfil— el selector lo refleja.
+  const [otherMode, setOtherMode] = useState(false);
+  const other = otherMode || (!!value && !known);
 
   return (
     <div className="space-y-2">
@@ -38,10 +41,10 @@ export function UniversitySelect({
         value={other ? OTHER : (known?.name ?? "")}
         onChange={(e) => {
           if (e.target.value === OTHER) {
-            setOther(true);
+            setOtherMode(true);
             onChange("");
           } else {
-            setOther(false);
+            setOtherMode(false);
             onChange(e.target.value);
           }
         }}
@@ -62,6 +65,14 @@ export function UniversitySelect({
           value={value}
           maxLength={120}
           onChange={(e) => onChange(e.target.value)}
+          onBlur={() => {
+            // Si lo escrito es una universidad de la lista ("UCM"), se guarda el nombre oficial.
+            const m = match(value);
+            if (m) {
+              setOtherMode(false);
+              onChange(m.name);
+            }
+          }}
           className={className}
         />
       )}

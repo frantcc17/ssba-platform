@@ -20,7 +20,7 @@ export default async function DashboardLayout({
   return (
     <div className="flex min-h-screen bg-slate-50">
       <DashboardSidebar />
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
           <Link href="/dashboard/profile" className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-mono text-[10px] text-slate-500">
