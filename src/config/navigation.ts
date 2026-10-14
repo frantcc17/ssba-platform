@@ -1,6 +1,6 @@
 import type { NavItem } from "@/types";
 
-/** Navegación principal (siempre visible arriba): Academy, Build, Research. */
+/** Navegación principal (barra superior, cada sección con su desplegable). */
 export const mainNav: NavItem[] = [
   {
     title: "Academy",
@@ -28,10 +28,6 @@ export const mainNav: NavItem[] = [
       { title: "Reports", href: "/research/reports" },
     ],
   },
-];
-
-/** Resto de secciones (dentro del menú ☰). */
-export const moreNav: NavItem[] = [
   {
     title: "Chapters",
     href: "/chapters",

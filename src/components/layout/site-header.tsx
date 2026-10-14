@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
-import { mainNav, moreNav } from "@/config/navigation";
+import { mainNav } from "@/config/navigation";
 import type { NavItem } from "@/types";
 import { Logo } from "./logo";
 import { ScrollProgress } from "./scroll-progress";
@@ -29,13 +29,13 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-4">
         <Logo height={30} priority />
 
-        {/* Nav principal con desplegables (desktop) */}
-        <nav className="hidden items-center gap-1 md:flex">
+        {/* Nav principal con desplegables (escritorio) */}
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {mainNav.map((item) => (
             <div key={item.href} className="group relative">
               <Link
                 href={item.href}
-                className="flex items-center gap-1 rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
+                className="flex items-center gap-1 rounded-md px-2.5 py-2 text-sm text-slate-600 hover:bg-slate-100"
               >
                 {item.title}
                 <Chevron />
@@ -73,13 +73,13 @@ export function SiteHeader() {
             </Link>
           )}
 
-          {/* Botón de menú ☰ */}
+          {/* Botón de menú ☰ (solo cuando la barra no cabe) */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menú"
             aria-expanded={open}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-navy hover:bg-slate-50"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-navy hover:bg-slate-50 lg:hidden"
           >
             {open ? (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -98,15 +98,10 @@ export function SiteHeader() {
 
       {/* Panel del menú */}
       {open && (
-        <div className="border-t border-slate-200 bg-white">
+        <div className="border-t border-slate-200 bg-white lg:hidden">
           <div className="mx-auto max-w-6xl px-6 py-8">
             <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
-              {/* En móvil, también las principales */}
-              <div className="md:hidden">
-                <MenuColumns items={mainNav} onNavigate={() => setOpen(false)} />
-              </div>
-              {/* Siempre: el resto de secciones */}
-              <MenuColumns items={moreNav} onNavigate={() => setOpen(false)} />
+              <MenuColumns items={mainNav} onNavigate={() => setOpen(false)} />
             </div>
             <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
               {isAuthenticated ? (

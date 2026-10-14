@@ -1,8 +1,11 @@
 import Link from "next/link";
-import { mainNav, moreNav } from "@/config/navigation";
+import { mainNav } from "@/config/navigation";
 import { LINKEDIN_URL } from "@/lib/home-content";
 import { LinkedInIcon } from "@/components/icons/linkedin";
 import { Logo } from "./logo";
+
+/** Secciones que se muestran como columnas en el pie. */
+const footerColumns = ["/academy", "/build", "/research", "/about"];
 
 const legal = [
   { title: "Aviso legal", href: "/legal/aviso-legal" },
@@ -53,7 +56,7 @@ export function SiteFooter() {
           </div>
 
           {/* Columnas de navegación */}
-          {[...mainNav, moreNav[2]].map((col) => (
+          {mainNav.filter((col) => footerColumns.includes(col.href)).map((col) => (
             <div key={col.href}>
               <Link
                 href={col.href}
