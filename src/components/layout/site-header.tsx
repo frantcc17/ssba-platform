@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { mainNav } from "@/config/navigation";
 import type { NavItem } from "@/types";
@@ -19,6 +20,23 @@ function Chevron() {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Se cierra al cambiar de página (también con el botón atrás).
+  useEffect(() => setOpen(false), [pathname]);
+
+  // Con el menú abierto, la página de fondo no hace scroll y Esc lo cierra.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   // Comprobación de sesión en cliente (no en el servidor): así el resto del
   // layout de marketing sigue siendo estático/cacheable para cualquier visitante.
   const { data: session } = useSession();
@@ -98,12 +116,14 @@ export function SiteHeader() {
 
       {/* Panel del menú */}
       {open && (
-        <div className="border-t border-slate-200 bg-white lg:hidden">
-          <div className="mx-auto max-w-6xl px-6 py-8">
-            <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+        // La cabecera es sticky: sin altura máxima y scroll propio, en móvil el
+        // panel se cortaba por abajo y no había forma de ver el resto.
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white lg:hidden">
+          <div className="mx-auto max-w-6xl px-6 py-6">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-3">
               <MenuColumns items={mainNav} onNavigate={() => setOpen(false)} />
             </div>
-            <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+            <div className="mt-7 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
               {isAuthenticated ? (
                 <Button href="/dashboard" variant="amber">Ir a mi panel →</Button>
               ) : (
@@ -130,7 +150,7 @@ function MenuColumns({
   return (
     <>
       {items.map((section) => (
-        <div key={section.href} className="mb-6 sm:mb-0">
+        <div key={section.href} className="min-w-0">
           <Link
             href={section.href}
             onClick={onNavigate}
