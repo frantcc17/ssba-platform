@@ -1,17 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { normalize, universities } from "@/lib/universities";
+import { useEffect, useState } from "react";
+import { findUniversity, universities } from "@/lib/universities";
 
 const OTHER = "__other__";
 const sorted = [...universities].sort((a, b) => a.name.localeCompare(b.name, "es"));
 
-/** Nombre oficial de la universidad que coincide con un texto libre ("UCM", "complutense"...), si la hay. */
-function match(value: string) {
-  const v = normalize(value);
-  if (!v) return null;
-  return sorted.find((u) => normalize(u.name) === v || normalize(u.short) === v) ?? null;
-}
+const match = (value: string) => findUniversity(value) ?? null;
 
 /**
  * Selector de universidad (lista oficial) con opción "Otra" en texto libre.
@@ -33,6 +28,12 @@ export function UniversitySelect({
   // desde fuera —p. ej. al recargar el perfil— el selector lo refleja.
   const [otherMode, setOtherMode] = useState(false);
   const other = otherMode || (!!value && !known);
+
+  // Un valor antiguo como "uah" se mostraba ya como "Universidad de Alcalá" pero
+  // se seguía guardando "uah": se sustituye por el nombre oficial al cargar.
+  useEffect(() => {
+    if (known && value !== known.name && !otherMode) onChange(known.name);
+  }, [known, value, otherMode, onChange]);
 
   return (
     <div className="space-y-2">

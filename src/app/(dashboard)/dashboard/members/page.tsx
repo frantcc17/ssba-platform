@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { getUserByEmail } from "@/lib/users";
-import { normalize } from "@/lib/universities";
+import { canonicalUniversity, normalize } from "@/lib/universities";
 import { getPublicProfiles, profileVisibility } from "@/lib/members";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { MemberDirectory } from "@/components/members/member-directory";
@@ -33,7 +33,7 @@ export default async function Page({
 
   const needle = normalize(q);
   const filtered = members.filter((m) => {
-    if (onlyMine && normalize(m.university ?? "") !== normalize(me!.university!)) return false;
+    if (onlyMine && m.university !== canonicalUniversity(me!.university)) return false;
     if (!needle) return true;
     return [m.name, m.nickname, m.university, m.career, m.skills, m.city]
       .some((field) => field && normalize(field).includes(needle));

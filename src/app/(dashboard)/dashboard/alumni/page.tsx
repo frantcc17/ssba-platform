@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { EmptyState } from "@/components/dashboard/empty-state";
+import { canonicalUniversity } from "@/lib/universities";
 
 export const metadata: Metadata = { title: "Red de Alumni · Panel" };
 
@@ -15,7 +16,7 @@ function initials(name: string) {
 }
 
 export default async function Page() {
-  const alumni = await prisma.user.findMany({
+  const alumni = (await prisma.user.findMany({
     where: { isAlumni: true },
     orderBy: { name: "asc" },
     select: {
@@ -28,7 +29,7 @@ export default async function Page() {
       alumniHelp: true,
       linkedinUrl: true,
     },
-  });
+  })).map((a) => ({ ...a, university: canonicalUniversity(a.university) }));
 
   return (
     <div className="mx-auto max-w-4xl">

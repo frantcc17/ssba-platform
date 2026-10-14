@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "./db";
+import { canonicalUniversity } from "./universities";
 
 /**
  * Perfiles públicos: los que se muestran en el directorio de Miembros y en
@@ -9,7 +10,7 @@ import { prisma } from "./db";
  * Nunca seleccionar `email` ni otros datos de cuenta: esto llega al navegador.
  */
 export async function getPublicProfiles() {
-  return prisma.user.findMany({
+  const users = await prisma.user.findMany({
     where: {
       directoryVisible: true,
       profilePublicAt: { not: null },
@@ -34,6 +35,8 @@ export async function getPublicProfiles() {
       portfolioUrl: true,
     },
   });
+  // Siempre el nombre oficial: un "uah" escrito al registrarse se ve como los demás.
+  return users.map((u) => ({ ...u, university: canonicalUniversity(u.university) }));
 }
 
 export type MemberProfile = Awaited<ReturnType<typeof getPublicProfiles>>[number];

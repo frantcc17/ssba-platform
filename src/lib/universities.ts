@@ -151,6 +151,24 @@ export function normalize(text: string): string {
     .replace(/^-|-$/g, "");
 }
 
+/** Universidad de la lista oficial que corresponde a un texto libre ("uah", "UCM", "complutense"...). */
+export function findUniversity(text: string | null | undefined): University | undefined {
+  const v = normalize(text ?? "");
+  if (!v) return undefined;
+  return universities.find((x) => normalize(x.name) === v || normalize(x.short) === v);
+}
+
+/**
+ * Forma única de guardar y mostrar una universidad: el nombre oficial si el
+ * texto corresponde a una de la lista ("uah" → "Universidad de Alcalá"), o el
+ * texto tal cual (recortado) si es otra. Null si está vacío.
+ */
+export function canonicalUniversity(text: string | null | undefined): string | null {
+  const v = (text ?? "").trim().slice(0, 120);
+  if (!v) return null;
+  return findUniversity(v)?.name ?? v;
+}
+
 /** Slug de la página /chapters/[slug] de una universidad (p. ej. "UPV/EHU" → "upv-ehu"). */
 export const universitySlug = (uni: University) => normalize(uni.short);
 

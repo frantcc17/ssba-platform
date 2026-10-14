@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { getUserByEmail } from "@/lib/users";
+import { canonicalUniversity } from "@/lib/universities";
 
 const NICKNAME_RE = /^[a-zA-Z0-9_.-]{3,24}$/;
 /** data:image/...;base64,... — límite generoso para un avatar ya comprimido en el cliente. */
@@ -72,7 +73,7 @@ export async function updateProfile(data: {
     data: {
       nickname,
       avatarUrl: data.avatarUrl ?? undefined,
-      university: data.university.trim().slice(0, 120) || null,
+      university: canonicalUniversity(data.university),
       bio: data.bio.trim().slice(0, 400) || null,
       career: data.career.trim().slice(0, 80) || null,
       gradYear,

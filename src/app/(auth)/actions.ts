@@ -8,6 +8,7 @@ import {
   resetPassword as doReset,
   sendEmailVerification,
 } from "@/lib/account";
+import { canonicalUniversity } from "@/lib/universities";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -32,7 +33,7 @@ export async function signUp(data: {
   const created = await createUser({
     name,
     email,
-    university: data.university.trim().slice(0, 120),
+    university: canonicalUniversity(data.university) ?? undefined,
     password: data.password,
     privacyAcceptedAt: new Date(),
   });
