@@ -1,3 +1,4 @@
+import type { SupportVideo } from "@/lib/academy";
 import { toYoutubeEmbedUrl } from "@/lib/youtube";
 
 function VideoFrame({ url, title }: { url: string; title: string }) {
@@ -17,15 +18,15 @@ function VideoFrame({ url, title }: { url: string; title: string }) {
 /**
  * Vídeos del módulo/itinerario:
  * - `url`: clase propia de SSBA. Si es null, muestra un marcador "en preparación".
- * - `urlEs`: vídeo de apoyo en español (YouTube) sobre el mismo tema, siempre que exista.
+ * - `videos`: vídeos de apoyo de empresas e instituciones del sector, con su fuente.
  */
 export function LessonVideo({
   url,
-  urlEs,
+  videos = [],
   title,
 }: {
   url: string | null;
-  urlEs?: string | null;
+  videos?: SupportVideo[];
   title: string;
 }) {
   return (
@@ -34,7 +35,7 @@ export function LessonVideo({
         Vídeos del módulo
       </h2>
 
-      <div className={urlEs ? "grid gap-6 md:grid-cols-2" : ""}>
+      <div className={videos.length > 0 ? "grid gap-6 md:grid-cols-2" : ""}>
         <div>
           {url ? (
             <VideoFrame url={url} title={`Clase SSBA · ${title}`} />
@@ -56,14 +57,14 @@ export function LessonVideo({
           </p>
         </div>
 
-        {urlEs && (
-          <div>
-            <VideoFrame url={urlEs} title={`En español · ${title}`} />
+        {videos.map((v) => (
+          <div key={v.url}>
+            <VideoFrame url={v.url} title={`${v.source} · ${title}`} />
             <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-              Recomendado · YouTube en español
+              {v.source} · {v.lang === "es" ? "en español" : "en inglés"}
             </p>
           </div>
-        )}
+        ))}
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import { CourseCover } from "@/components/academy/course-cover";
 import { LessonVideo } from "@/components/academy/lesson-video";
-import { PerspectivesSection } from "@/components/academy/perspectives-section";
+import { CourseMaterial } from "@/components/academy/course-material";
 import { Bibliography } from "@/components/academy/bibliography";
 import { Quiz } from "@/components/academy/quiz";
 import { ContentDiscussion } from "@/components/academy/content-discussion";
@@ -63,45 +63,14 @@ export async function ModuleContent({
         </blockquote>
       )}
 
-      <PerspectivesSection perspectives={m.perspectives} />
-
-      <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">
-        Conceptos clave
-      </h2>
-      <dl className="grid gap-4 sm:grid-cols-2">
-        {m.concepts.map((c) => (
-          <div key={c.term} className="rounded-xl border border-slate-200 p-4">
-            <dt className="font-display text-sm font-semibold text-navy">
-              {c.term}
-            </dt>
-            <dd className="mt-1 text-sm text-slate-600">{c.definition}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <h2 className="mb-2 mt-12 font-display text-xl font-semibold text-navy">
-        Temario desarrollado
-      </h2>
-      <p className="mb-6 text-sm text-slate-500">
-        Las {m.lessons.length} lecciones del módulo, explicadas a fondo.
-      </p>
-      <div className="space-y-10">
-        {m.lessons.map((l, i) => (
-          <article key={l.title} id={`leccion-${i + 1}`} className="scroll-mt-24">
-            <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-navy">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue/10 font-mono text-xs text-blue">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {l.title}
-            </h3>
-            <div className="mt-3 space-y-4 pl-10 text-[15px] leading-relaxed text-slate-700">
-              {l.content.map((p, j) => (
-                <p key={j}>{p}</p>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+      <CourseMaterial
+        perspectives={m.perspectives}
+        concepts={m.concepts}
+        units={m.lessons}
+        unitsTitle="Temario desarrollado"
+        unitsIntro={`Las ${m.lessons.length} lecciones del módulo, explicadas a fondo`}
+        anchorPrefix="leccion"
+      />
 
       <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">
         Al terminar sabrás
@@ -115,7 +84,7 @@ export async function ModuleContent({
         ))}
       </ul>
 
-      <LessonVideo url={m.videoUrl} urlEs={m.videoUrlEs} title={m.title} />
+      <LessonVideo url={m.videoUrl} videos={m.videos} title={m.title} />
 
       <Bibliography entries={m.bibliography} />
 

@@ -12,8 +12,11 @@
  *    ingeniería, cypherpunk, banca y finanzas), cada una con su propia cita en
  *    `bibliography`.
  *  - `videoUrl`: hueco para una clase propia de SSBA (null mientras no exista).
- *  - `videoUrlEs`: vídeo de apoyo en español (YouTube) sobre el mismo tema.
+ *  - `videos`: vídeos de apoyo de empresas e instituciones del sector (Chainlink,
+ *    Bit2Me, CNMV, Telefónica, Cyfrin...), en español siempre que existe.
  */
+
+import { moduleSubtopics, trackSubtopics } from "./academy-subtopics";
 
 export type ModuleConcept = { term: string; definition: string };
 
@@ -41,8 +44,22 @@ export type PerspectiveLens =
 
 export type Perspective = { lens: PerspectiveLens; text: string };
 
+/**
+ * Subtema de una lección o etapa. Se despliega dentro de ella y puede
+ * ramificarse en `branches` (mismo formato, anidable) para especializarse.
+ */
+export type Subtopic = { title: string; content: string[]; branches?: Subtopic[] };
+
 /** Un tema del temario desarrollado a fondo: no un título suelto, sino la clase en sí. */
-export type LessonSection = { title: string; content: string[] };
+export type LessonSection = { title: string; content: string[]; subtopics?: Subtopic[] };
+
+/** Vídeo de apoyo (YouTube, enlace normal) publicado por una empresa o institución reconocida. */
+export type SupportVideo = {
+  url: string;
+  /** Quién lo publica (canal oficial): se muestra bajo el vídeo. */
+  source: string;
+  lang: "es" | "en";
+};
 
 export type Module = {
   slug: string;
@@ -66,8 +83,8 @@ export type Module = {
   outcomes: string[];
   /** URL de vídeo (YouTube/Vimeo embed) o null mientras no exista. */
   videoUrl: string | null;
-  /** Vídeo de apoyo en español (YouTube, enlace normal) sobre el mismo tema. */
-  videoUrlEs: string | null;
+  /** Vídeos de apoyo de empresas/instituciones del sector, en español cuando existe. */
+  videos: SupportVideo[];
   bibliography: BibliographyEntry[];
 };
 
@@ -85,12 +102,12 @@ export type Track = {
   concepts: ModuleConcept[];
   quote?: ModuleQuote;
   /** Etapas del temario: `detail` es el resumen corto (checklist), `content` la clase desarrollada. */
-  stages: { title: string; detail: string; content: string[] }[];
+  stages: { title: string; detail: string; content: string[]; subtopics?: Subtopic[] }[];
   /** Al terminar el itinerario sabrás. */
   outcomes: string[];
   videoUrl: string | null;
-  /** Vídeo de apoyo en español (YouTube, enlace normal) sobre el mismo tema. */
-  videoUrlEs: string | null;
+  /** Vídeos de apoyo de empresas/instituciones del sector, en español cuando existe. */
+  videos: SupportVideo[];
   bibliography: BibliographyEntry[];
 };
 
@@ -102,7 +119,7 @@ export type Certification = {
   partner?: string;
 };
 
-export const modules: Module[] = [
+const baseModules: Module[] = [
   {
     slug: "money-bitcoin",
     number: 1,
@@ -211,7 +228,10 @@ export const modules: Module[] = [
       "Describir cómo se demuestra la propiedad con claves criptográficas",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=uOHOjgTFE8Q",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=dZW9cixBBz4", source: "Bit2Me Academy", lang: "es" },
+      { url: "https://www.youtube.com/watch?v=PRmYfgNV7q0", source: "CaixaBank", lang: "es" },
+    ],
     bibliography: [
       {
         title: "Bitcoin: A Peer-to-Peer Electronic Cash System",
@@ -379,7 +399,10 @@ export const modules: Module[] = [
       "Comparar Proof of Work y Proof of Stake",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=NrWkivh-6Hg",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=_3PCE_lkoI4", source: "Bit2Me Academy", lang: "es" },
+      { url: "https://www.youtube.com/watch?v=HYX8kPEoQic", source: "Bit2Me Academy", lang: "es" },
+    ],
     bibliography: [
       {
         title: "How to Time-Stamp a Digital Document",
@@ -539,7 +562,10 @@ export const modules: Module[] = [
       "Explicar para qué sirve el gas y cómo se calcula",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=PHy9wUf0fw4",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=Clw-qf1sUZg", source: "Ethereum", lang: "en" },
+      { url: "https://www.youtube.com/watch?v=d5Ri3uPVA5w", source: "Bit2Me Academy", lang: "es" },
+    ],
     bibliography: [
       {
         title: "Ethereum Whitepaper",
@@ -700,7 +726,9 @@ export const modules: Module[] = [
       "Identificar vulnerabilidades habituales",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=yN3zpI3sNAE",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=yN3zpI3sNAE", source: "Chainlink", lang: "es" },
+    ],
     bibliography: [
       {
         title: "Smart Contracts: Building Blocks for Digital Markets",
@@ -869,7 +897,10 @@ export const modules: Module[] = [
       "Evaluar los riesgos de una posición en DeFi",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=gUFFYPi9GjQ",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=ax8Za8qJUAg", source: "Chainlink", lang: "en" },
+      { url: "https://www.youtube.com/watch?v=mZSQ1lP1TKk", source: "Bit2Me Academy", lang: "es" },
+    ],
     bibliography: [
       {
         title:
@@ -1025,7 +1056,9 @@ export const modules: Module[] = [
       "Valorar cuándo tokenizar aporta valor y cuándo no",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=lb42eNhgU8U",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=ia1TBPFzh_M", source: "Telefónica", lang: "es" },
+    ],
     bibliography: [
       {
         title: "Real World Assets (RWAs) Explained",
@@ -1185,7 +1218,10 @@ export const modules: Module[] = [
       "Clasificar un token según su naturaleza",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=Q8UT6DaBdCg",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=PYGBInBPQPc", source: "CNMV · MERGE Madrid 2025", lang: "es" },
+      { url: "https://www.youtube.com/watch?v=yDrXq8SmyVs", source: "Criptan", lang: "es" },
+    ],
     bibliography: [
       {
         title:
@@ -1343,7 +1379,9 @@ export const modules: Module[] = [
       "Desplegar y probar un contrato en una testnet",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=syFww00o7ug",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=-1GB6m39-rM", source: "Cyfrin Updraft", lang: "en" },
+    ],
     bibliography: [
       {
         title: "Foundry Book — Documentación oficial",
@@ -1391,7 +1429,7 @@ export const modules: Module[] = [
   },
 ];
 
-export const tracks: Track[] = [
+const baseTracks: Track[] = [
   {
     slug: "developer",
     title: "Developer",
@@ -1507,7 +1545,10 @@ export const tracks: Track[] = [
       "Integrar con protocolos DeFi existentes evaluando sus dependencias",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=JWis0Ie0fw8",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=f6sKG7VpWzI", source: "Cyfrin Updraft", lang: "en" },
+      { url: "https://www.youtube.com/watch?v=ylP44hSbI1o", source: "Chainlink", lang: "en" },
+    ],
     bibliography: [
       {
         title: "Solidity — Documentación oficial",
@@ -1682,7 +1723,10 @@ export const tracks: Track[] = [
       "Diseñar sobre el papel un mercado de préstamo con sus parámetros de riesgo",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=X-nSbFMyE6U",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=YBNMh-splmU", source: "Cyfrin Updraft", lang: "en" },
+      { url: "https://www.youtube.com/watch?v=0bIQDj7S1h8", source: "Bit2Me Academy", lang: "es" },
+    ],
     bibliography: [
       {
         title: "Decentralized Finance (especialización, audit gratuito)",
@@ -1850,7 +1894,9 @@ export const tracks: Track[] = [
       "Elegir y justificar un mecanismo de gobernanza para un protocolo concreto",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=rdcPkQZ3b3U",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=45P4vsGmDk4", source: "cadCAD · BlockScience", lang: "en" },
+    ],
     bibliography: [
       {
         title: "Towards a Practice of Token Engineering",
@@ -2013,7 +2059,10 @@ export const tracks: Track[] = [
       "Comparar modelos de token y explicar cómo cada uno captura valor",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=uMz-xqOkR4M",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=XR8GzlUbyi4", source: "Telefónica Tech", lang: "es" },
+      { url: "https://www.youtube.com/watch?v=KB9Eluyqps0", source: "BBVA Spark", lang: "es" },
+    ],
     bibliography: [
       {
         title: "Do you need a Blockchain?",
@@ -2181,7 +2230,10 @@ export const tracks: Track[] = [
       "Explicar cómo se cumple la Travel Rule y las reglas AML sobre carteras autoalojadas",
     ],
     videoUrl: null,
-    videoUrlEs: "https://www.youtube.com/watch?v=o8ENz8-aMhQ",
+    videos: [
+      { url: "https://www.youtube.com/watch?v=o8ENz8-aMhQ", source: "ILP Abogados", lang: "es" },
+      { url: "https://www.youtube.com/watch?v=w9TNbB4IoBQ", source: "Universidad de Deusto", lang: "es" },
+    ],
     bibliography: [
       {
         title: "Reglamento (UE) 2023/1114 relativo a los mercados de criptoactivos (MiCA)",
@@ -2242,6 +2294,20 @@ export const tracks: Track[] = [
     ],
   },
 ];
+
+/**
+ * Subtemas y ramificaciones de cada lección/etapa (en `academy-subtopics.ts`
+ * para no hacer este archivo inmanejable), indexados por slug y posición.
+ */
+export const modules: Module[] = baseModules.map((m) => ({
+  ...m,
+  lessons: m.lessons.map((l, i) => ({ ...l, subtopics: moduleSubtopics[m.slug]?.[i] ?? l.subtopics })),
+}));
+
+export const tracks: Track[] = baseTracks.map((t) => ({
+  ...t,
+  stages: t.stages.map((st, i) => ({ ...st, subtopics: trackSubtopics[t.slug]?.[i] ?? st.subtopics })),
+}));
 
 export const certifications: Certification[] = [
   {

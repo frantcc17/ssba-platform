@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import { CourseCover } from "@/components/academy/course-cover";
 import { LessonVideo } from "@/components/academy/lesson-video";
-import { PerspectivesSection } from "@/components/academy/perspectives-section";
+import { CourseMaterial } from "@/components/academy/course-material";
 import { Bibliography } from "@/components/academy/bibliography";
 import { TopicToggle } from "@/components/academy/topic-toggle";
 import { ContentDiscussion } from "@/components/academy/content-discussion";
@@ -58,22 +58,6 @@ export async function TrackContent({
         </blockquote>
       )}
 
-      <PerspectivesSection perspectives={t.perspectives} />
-
-      <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">
-        Conceptos clave
-      </h2>
-      <dl className="grid gap-4 sm:grid-cols-2">
-        {t.concepts.map((c) => (
-          <div key={c.term} className="rounded-xl border border-slate-200 p-4">
-            <dt className="font-display text-sm font-semibold text-navy">
-              {c.term}
-            </dt>
-            <dd className="mt-1 text-sm text-slate-600">{c.definition}</dd>
-          </div>
-        ))}
-      </dl>
-
       <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">
         Temario
       </h2>
@@ -91,29 +75,14 @@ export async function TrackContent({
         ))}
       </div>
 
-      <h2 className="mb-2 mt-12 font-display text-xl font-semibold text-navy">
-        Cada etapa a fondo
-      </h2>
-      <p className="mb-6 text-sm text-slate-500">
-        El desarrollo completo de las {t.stages.length} etapas del temario.
-      </p>
-      <div className="space-y-10">
-        {t.stages.map((s, i) => (
-          <article key={s.title} id={`etapa-${i + 1}`} className="scroll-mt-24">
-            <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-navy">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue/10 font-mono text-xs text-blue">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {s.title}
-            </h3>
-            <div className="mt-3 space-y-4 pl-10 text-[15px] leading-relaxed text-slate-700">
-              {s.content.map((p, j) => (
-                <p key={j}>{p}</p>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+      <CourseMaterial
+        perspectives={t.perspectives}
+        concepts={t.concepts}
+        units={t.stages}
+        unitsTitle="Cada etapa a fondo"
+        unitsIntro={`El desarrollo completo de las ${t.stages.length} etapas del temario`}
+        anchorPrefix="etapa"
+      />
 
       <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">
         Al terminar sabrás
@@ -127,7 +96,7 @@ export async function TrackContent({
         ))}
       </ul>
 
-      <LessonVideo url={t.videoUrl} urlEs={t.videoUrlEs} title={`Itinerario ${t.title}`} />
+      <LessonVideo url={t.videoUrl} videos={t.videos} title={`Itinerario ${t.title}`} />
 
       <Bibliography entries={t.bibliography} />
 

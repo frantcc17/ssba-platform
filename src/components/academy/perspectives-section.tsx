@@ -8,14 +8,25 @@ const badge: Record<PerspectiveLens, string> = {
   "Banca y finanzas": "bg-blue/10 text-blue",
 };
 
-/** Un mismo tema visto desde 5 disciplinas distintas. Compartido por módulos e itinerarios. */
-export function PerspectivesSection({ perspectives }: { perspectives: Perspective[] }) {
+/**
+ * Un mismo tema visto desde 5 disciplinas distintas. Compartido por módulos e itinerarios.
+ * Con `bare` omite el título (cuando va dentro de un desplegable que ya lo lleva).
+ */
+export function PerspectivesSection({
+  perspectives,
+  bare = false,
+}: {
+  perspectives: Perspective[];
+  bare?: boolean;
+}) {
   if (perspectives.length === 0) return null;
   return (
-    <section className="mt-12">
-      <h2 className="mb-1 font-display text-xl font-semibold text-navy">
-        Cinco maneras de mirar esto
-      </h2>
+    <section className={bare ? "" : "mt-12"}>
+      {!bare && (
+        <h2 className="mb-1 font-display text-xl font-semibold text-navy">
+          Cinco maneras de mirar esto
+        </h2>
+      )}
       <p className="mb-5 text-sm text-slate-500">
         El mismo tema cambia según de dónde vengas: economía, derecho, ingeniería,
         banca o la cultura cypherpunk que dio origen a todo esto.
