@@ -16,8 +16,12 @@ export const statusLabel: Record<ChapterStatus, string> = {
   "sin-presencia": "Sin presencia todavía",
 };
 
-/** Universidad + su chapter oficial (si lo tiene) a partir del slug de la URL. */
-export function getChapter(slug: string) {
+/**
+ * Universidad + su chapter oficial (si lo tiene) a partir del slug de la URL.
+ * `present`: siglas con estudiantes SSBA (de `getPresence`); sin él, solo
+ * cuentan las marcadas a mano en universities.ts.
+ */
+export function getChapter(slug: string, present?: Set<string>) {
   const uni = getUniversityBySlug(slug);
   if (!uni) return null;
 
@@ -26,7 +30,7 @@ export function getChapter(slug: string) {
     ? chapter.active
       ? "activo"
       : "en-formacion"
-    : uni.members
+    : (present?.has(uni.short) ?? uni.members)
       ? "con-miembros"
       : "sin-presencia";
 
@@ -42,9 +46,11 @@ export function getChapter(slug: string) {
 export type Chapter = NonNullable<ReturnType<typeof getChapter>>;
 
 /** Otras universidades de la misma provincia, con presencia SSBA primero. */
-export function nearbyUniversities(uni: University): University[] {
+export function nearbyUniversities(uni: University, present?: Set<string>): University[] {
+  const has = (x: University) => present?.has(x.short) ?? x.members;
   return universitiesByProvince(uni.province)
     .filter((x) => x.short !== uni.short)
+    .map((x) => ({ ...x, members: has(x) }))
     .sort((a, b) => Number(b.members) - Number(a.members));
 }
 

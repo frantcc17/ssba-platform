@@ -1,12 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { heroViewBox, memberEdges, memberNodes, meshEdges, nodes } from "./hero-network";
+import { buildHeroNetwork, heroViewBox } from "./hero-network";
 import { universities } from "./universities";
+
+const expected = new Set(universities.filter((u) => u.members).map((u) => u.province));
+const { memberEdges, memberNodes, meshEdges, nodes } = buildHeroNetwork(expected);
 
 describe("hero-network", () => {
   it("enciende exactamente las provincias peninsulares/baleares con estudiantes SSBA", () => {
-    const expected = new Set(
-      universities.filter((u) => u.members).map((u) => u.province),
-    );
     for (const n of memberNodes) expect(expected.has(n.name), n.name).toBe(true);
     expect(memberNodes.length).toBeGreaterThan(0);
   });
@@ -23,6 +23,11 @@ describe("hero-network", () => {
   it("todas las provincias quedan conectadas a la malla", () => {
     const linked = new Set(meshEdges.flatMap((e) => [e.a.name, e.b.name]));
     for (const n of nodes) expect(linked.has(n.name), n.name).toBe(true);
+  });
+
+  it("una provincia sin presencia se enciende al añadirla", () => {
+    const net = buildHeroNetwork(new Set([...expected, "Soria"]));
+    expect(net.memberNodes.some((n) => n.name === "Soria")).toBe(true);
   });
 
   it("el encuadre contiene todos los nodos", () => {

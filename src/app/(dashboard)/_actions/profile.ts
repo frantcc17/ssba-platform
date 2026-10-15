@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { getUserByEmail } from "@/lib/users";
 import { canonicalUniversity } from "@/lib/universities";
+import { revalidatePresence } from "@/lib/presence";
 
 const NICKNAME_RE = /^[a-zA-Z0-9_.-]{3,24}$/;
 /** data:image/...;base64,... — límite generoso para un avatar ya comprimido en el cliente. */
@@ -94,6 +95,8 @@ export async function updateProfile(data: {
   revalidatePath("/dashboard/alumni");
   revalidatePath("/dashboard/members");
   revalidatePath("/talent/students");
+  // Una universidad nueva enciende el mapa y sube los contadores al momento.
+  if (canonicalUniversity(data.university) !== me.university) revalidatePresence();
 
   revalidatePath("/dashboard", "layout");
   return { ok: true as const };

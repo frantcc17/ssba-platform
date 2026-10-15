@@ -1,11 +1,4 @@
-import {
-  heroProvinces,
-  heroViewBox,
-  memberEdges,
-  memberNodes,
-  meshEdges,
-  nodes,
-} from "@/lib/hero-network";
+import { heroProvinces, heroViewBox, type HeroNetwork } from "@/lib/hero-network";
 
 /**
  * Silueta de España como red blockchain: provincias en contorno, malla tenue
@@ -13,7 +6,8 @@ import {
  * una tras otra y se conectan. Todo es SVG estático + CSS (sin JavaScript):
  * se pinta en el servidor y las animaciones respetan prefers-reduced-motion.
  */
-export function SpainNetwork({ className }: { className?: string }) {
+export function SpainNetwork({ net, className }: { net: HeroNetwork; className?: string }) {
+  const { nodes, memberNodes, meshEdges, memberEdges } = net;
   const step = 0.28; // segundos entre provincias encendidas
   const order = new Map(memberNodes.map((n, i) => [n.name, i]));
 

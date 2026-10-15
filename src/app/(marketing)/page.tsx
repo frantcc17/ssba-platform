@@ -9,11 +9,14 @@ import { CtaBand } from "@/components/marketing/cta";
 import { Testimonials } from "@/components/marketing/testimonials";
 import { Gallery } from "@/components/marketing/gallery";
 import { AzulejoDivider } from "@/components/marketing/azulejo-divider";
+import { getPresence } from "@/lib/presence";
 
-// La línea de tiempo marca "Próximamente" según la fecha actual: se regenera una vez al día.
-export const revalidate = 86400;
+// El mapa y los contadores siguen a los miembros reales: como mucho 5 min de
+// retraso (mismo valor que PRESENCE_REVALIDATE; Next exige un literal aquí).
+export const revalidate = 300;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const presence = await getPresence();
   return (
     <>
       <Hero />          {/* 01 · Hero: red de nodos sobre España + palabra rotativa */}
@@ -23,7 +26,7 @@ export default function HomePage() {
       <Gallery />       {/* 05 · Fotos de comunidad (solo si hay) */}
       <Testimonials />  {/* 06 · Testimonios (solo si hay) */}
       <AzulejoDivider />
-      <ChaptersMap />   {/* 07 · Chapters */}
+      <ChaptersMap present={presence.shorts} />   {/* 07 · Chapters */}
       <Partners />      {/* 08 · Ecosistema (marquee) */}
       <AzulejoDivider />
       <Timeline />      {/* 09 · Hitos en línea de tiempo */}

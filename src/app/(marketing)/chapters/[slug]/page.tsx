@@ -13,9 +13,12 @@ import {
 } from "@/lib/chapters";
 import { recurringEvents } from "@/lib/events";
 import { universitySlug } from "@/lib/universities";
+import { getPresence } from "@/lib/presence";
 
-// Las cifras salen de la base de datos: se refrescan cada hora.
-export const revalidate = 3600;
+// Cifras y estado salen de la base de datos (igual que PRESENCE_REVALIDATE).
+export const revalidate = 300;
+
+const presentSet = async () => new Set((await getPresence()).shorts);
 
 const intros: Record<ChapterStatus, (name: string) => string> = {
   activo: (n) =>
@@ -41,7 +44,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const c = getChapter(slug);
+  const c = getChapter(slug, await presentSet());
   if (!c) return { title: "Chapter" };
   return {
     title: `Chapter ${c.uni.short}`,
@@ -55,12 +58,13 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const chapter = getChapter(slug);
+  const present = await presentSet();
+  const chapter = getChapter(slug, present);
   if (!chapter) notFound();
 
   const { uni, status } = chapter;
   const stats = await getChapterStats(chapter);
-  const nearby = nearbyUniversities(uni);
+  const nearby = nearbyUniversities(uni, present);
   const hasChapter = status === "activo" || status === "en-formacion";
   const events = [...recurringEvents].sort((a, b) => a.order - b.order);
 

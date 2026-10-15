@@ -1,9 +1,11 @@
-import { achievements } from "@/lib/constants";
+import { buildAchievements } from "@/lib/constants";
+import { getPresence, presenceCount } from "@/lib/presence";
 
 /** Color de acento de cada cifra, en el orden de `achievements`. */
 const accents = ["#cf3b1b", "#7c5cff", "#0e8a96", "#3b6bff"];
 
-export function Metrics() {
+export async function Metrics() {
+  const achievements = buildAchievements(presenceCount(await getPresence()));
   return (
     <section className="mx-auto max-w-5xl px-6 py-16">
       <h2 data-reveal className="mb-8 text-center font-display text-2xl font-semibold text-navy">

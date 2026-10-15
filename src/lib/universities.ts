@@ -1,9 +1,8 @@
 /**
  * Universidades de España por provincia (públicas y privadas).
  * `province` coincide con `name` en `spain-geo.ts`.
- * `members` = hay estudiantes de SSBA en esa universidad.
- *
- * Solo hace falta poner `members: true` a medida que SSBA llega a cada campus.
+ * `members: true` marca a mano presencia SSBA. Además, cualquier universidad
+ * con un miembro de email confirmado cuenta sola (ver `getPresence` en presence.ts).
  */
 export type UniType = "publica" | "privada";
 
@@ -177,4 +176,3 @@ export function getUniversityBySlug(slug: string): University | undefined {
 }
 
 export const totalUniversities = universities.length;
-export const universitiesWithMembers = universities.filter((x) => x.members).length;

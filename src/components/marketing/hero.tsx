@@ -2,8 +2,8 @@ import Link from "next/link";
 import { paths } from "@/config/navigation";
 import { Button } from "@/components/ui";
 import { Logo } from "@/components/layout/logo";
-import { universitiesWithMembers } from "@/lib/universities";
-import { memberNodes } from "@/lib/hero-network";
+import { buildHeroNetwork } from "@/lib/hero-network";
+import { getPresence, presenceCount, presenceProvinces } from "@/lib/presence";
 import { RotatingWord } from "./rotating-word";
 import { SpainNetwork } from "./spain-network";
 import { HeroSessionButton } from "./hero-session-button";
@@ -15,7 +15,9 @@ const wordColor: Record<(typeof paths)[number]["key"], string> = {
   RESEARCH: "text-cyan",
 };
 
-export function Hero() {
+export async function Hero() {
+  const presence = await getPresence();
+  const net = buildHeroNetwork(presenceProvinces(presence));
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white">
       {/* Fondo: azulejo muy sutil + halos de color */}
@@ -61,10 +63,10 @@ export function Hero() {
         </div>
 
         <div className="relative">
-          <SpainNetwork className="mx-auto h-auto w-full max-w-md lg:max-w-none" />
+          <SpainNetwork net={net} className="mx-auto h-auto w-full max-w-md lg:max-w-none" />
           <p className="mt-2 flex items-center justify-center gap-2 font-mono text-xs text-slate-400 lg:justify-end">
             <span className="h-2 w-2 rounded-full bg-vermilion-light shadow-[0_0_8px_#ff6a45]" />
-            Presencia SSBA en {memberNodes.length} provincias · {universitiesWithMembers} universidades
+            Presencia SSBA en {net.memberNodes.length} provincias · {presenceCount(presence)} universidades
           </p>
         </div>
       </div>

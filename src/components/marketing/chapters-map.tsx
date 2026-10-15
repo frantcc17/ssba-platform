@@ -14,7 +14,6 @@ import {
   universities,
   universitiesByProvince,
   totalUniversities,
-  universitiesWithMembers,
   universitySlug,
 } from "@/lib/universities";
 
@@ -26,14 +25,21 @@ const CCAA_TINTS = [
 const ccaaFill = (ccaa: string) =>
   CCAA_TINTS[comunidades.indexOf(ccaa) % CCAA_TINTS.length];
 
-export function ChaptersMap() {
+/**
+ * `present`: siglas de las universidades con estudiantes SSBA (de `getPresence`,
+ * calculado en el servidor con los miembros reales).
+ */
+export function ChaptersMap({ present }: { present: string[] }) {
   const [selected, setSelected] = useState<Province | null>(null);
   const [hover, setHover] = useState<Province | null>(null);
 
+  const presentSet = useMemo(() => new Set(present), [present]);
+  const hasMembers = (short: string) => presentSet.has(short);
+
   /** Provincias que ya tienen estudiantes SSBA. */
   const memberProvinces = useMemo(
-    () => new Set(universities.filter((u) => u.members).map((u) => u.province)),
-    [],
+    () => new Set(universities.filter((u) => presentSet.has(u.short)).map((u) => u.province)),
+    [presentSet],
   );
 
   const list = selected ? universitiesByProvince(selected.name) : [];
@@ -47,7 +53,7 @@ export function ChaptersMap() {
         Haz clic en una provincia para ver sus universidades públicas y privadas
         y si ya hay estudiantes de SSBA en ellas.{" "}
         <span className="font-medium text-navy">
-          {universitiesWithMembers} de {totalUniversities}
+          {presentSet.size} de {totalUniversities}
         </span>{" "}
         con presencia SSBA.
       </p>
@@ -181,9 +187,9 @@ export function ChaptersMap() {
                           </span>
                         </div>
                         <p
-                          className={`mt-1 font-mono text-xs ${uni.members ? "text-cyan-600" : "text-slate-400"}`}
+                          className={`mt-1 font-mono text-xs ${hasMembers(uni.short) ? "text-cyan-600" : "text-slate-400"}`}
                         >
-                          {uni.members
+                          {hasMembers(uni.short)
                             ? "● Con estudiantes SSBA"
                             : "○ Sin estudiantes todavía"}
                         </p>
