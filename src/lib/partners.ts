@@ -68,6 +68,15 @@ export const partners: Partner[] = [
     url: "https://eblockchainconvention.com",
   },
   {
+    name: "CryptoDays",
+    label: "Evento",
+    logo: "/partners/cryptodays.png",
+    tier: "events",
+    description:
+      "Agencia Web3 que organiza meetups y eventos de blockchain en Madrid, Barcelona y el resto de España, y hace crecer comunidades del sector.",
+    url: "https://cryptodays.xyz",
+  },
+  {
     name: "Bit2Me",
     label: "Industria",
     logo: "/partners/bit2me.png",
