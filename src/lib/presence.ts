@@ -1,7 +1,7 @@
 import "server-only";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { prisma } from "./db";
-import { findUniversity, normalize, universities } from "./universities";
+import { findUniversity, universities } from "./universities";
 
 /** Segundos que puede tardar como máximo en verse un miembro nuevo en el mapa. */
 export const PRESENCE_REVALIDATE = 60;
@@ -11,8 +11,6 @@ const TAG = "presence";
 export type Presence = {
   /** Siglas (`short`) de las universidades de la lista con estudiantes SSBA. */
   shorts: string[];
-  /** Universidades fuera de la lista ("Otra universidad…") con algún miembro. */
-  others: number;
 };
 
 /** Las que se marcaron a mano en universities.ts (`members: true`). */
@@ -32,19 +30,17 @@ const cachedPresence = unstable_cache(
       distinct: ["university"],
     });
     const shorts = new Set(manual);
-    const others = new Set<string>();
     for (const { university } of rows) {
       const uni = findUniversity(university);
       if (uni) shorts.add(uni.short);
-      else if (normalize(university ?? "")) others.add(normalize(university!));
     }
-    return { shorts: [...shorts], others: others.size };
+    return { shorts: [...shorts] };
   },
   ["presence"],
   { revalidate: PRESENCE_REVALIDATE, tags: [TAG] },
 );
 
-const fallback = (): Presence => ({ shorts: manual, others: 0 });
+const fallback = (): Presence => ({ shorts: manual });
 
 /**
  * Presencia actual, también durante el build (en Vercel hay base de datos, así
@@ -69,8 +65,11 @@ export function revalidatePresence() {
   revalidateTag(TAG);
 }
 
-/** Total para los contadores: universidades de la lista + otras distintas. */
-export const presenceCount = (p: Presence) => p.shorts.length + p.others;
+/**
+ * Total para los contadores: el mismo número que se ve encendido en el mapa.
+ * Las de "Otra universidad…" no cuentan porque no se pueden situar en él.
+ */
+export const presenceCount = (p: Presence) => p.shorts.length;
 
 /** Provincias con estudiantes SSBA. */
 export const presenceProvinces = (p: Presence) => {
