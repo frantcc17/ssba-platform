@@ -5,7 +5,7 @@ import { Button } from "@/components/ui";
 import { getPresence } from "@/lib/presence";
 
 // Igual que PRESENCE_REVALIDATE: el mapa se actualiza solo con los miembros nuevos.
-export const revalidate = 300;
+export const revalidate = 60;
 
 export default async function ChaptersPage() {
   const presence = await getPresence();

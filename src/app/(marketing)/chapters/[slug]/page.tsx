@@ -16,7 +16,7 @@ import { universitySlug } from "@/lib/universities";
 import { getPresence } from "@/lib/presence";
 
 // Cifras y estado salen de la base de datos (igual que PRESENCE_REVALIDATE).
-export const revalidate = 300;
+export const revalidate = 60;
 
 const presentSet = async () => new Set((await getPresence()).shorts);
 

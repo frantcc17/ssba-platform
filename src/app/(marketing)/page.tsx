@@ -11,9 +11,9 @@ import { Gallery } from "@/components/marketing/gallery";
 import { AzulejoDivider } from "@/components/marketing/azulejo-divider";
 import { getPresence } from "@/lib/presence";
 
-// El mapa y los contadores siguen a los miembros reales: como mucho 5 min de
+// El mapa y los contadores siguen a los miembros reales: como mucho 1 min de
 // retraso (mismo valor que PRESENCE_REVALIDATE; Next exige un literal aquí).
-export const revalidate = 300;
+export const revalidate = 60;
 
 export default async function HomePage() {
   const presence = await getPresence();

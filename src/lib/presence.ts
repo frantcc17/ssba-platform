@@ -1,11 +1,10 @@
 import "server-only";
-import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { prisma } from "./db";
 import { findUniversity, normalize, universities } from "./universities";
 
 /** Segundos que puede tardar como máximo en verse un miembro nuevo en el mapa. */
-export const PRESENCE_REVALIDATE = 300;
+export const PRESENCE_REVALIDATE = 60;
 
 const TAG = "presence";
 
@@ -48,13 +47,12 @@ const cachedPresence = unstable_cache(
 const fallback = (): Presence => ({ shorts: manual, others: 0 });
 
 /**
- * Presencia actual. Durante el build no se consulta la base de datos (el build
- * no debe depender de ella): se usa la lista manual y la regeneración ISR la
- * sustituye por los datos reales en cuanto llega la primera visita. Si la base
- * de datos no responde en 5 s, también se usa la lista manual (sin cachearla).
+ * Presencia actual, también durante el build (en Vercel hay base de datos, así
+ * que las páginas salen ya con los datos reales). Si la base de datos no
+ * responde en 5 s —p. ej. un build local sin ella— se usa la lista manual sin
+ * cachearla, y el build no se queda colgado.
  */
 export async function getPresence(): Promise<Presence> {
-  if (process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD) return fallback();
   try {
     return await Promise.race([
       cachedPresence(),
