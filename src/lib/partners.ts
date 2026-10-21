@@ -24,6 +24,8 @@ export type Partner = {
   description: string;
   /** Web oficial. Sin ella, la ficha no muestra enlace. */
   url?: string;
+  /** Oculto temporalmente: no aparece en ningún sitio ni cuenta en el total. */
+  hidden?: boolean;
 };
 
 /** Divisiones del modelo de partners, en el orden en que se muestran. */
@@ -39,7 +41,7 @@ export const partnerTiers: { id: PartnerTier; title: string; text: string }[] = 
   { id: "technology", title: "Technology Partner", text: "Empresas tecnológicas." },
 ];
 
-export const partners: Partner[] = [
+const allPartners: Partner[] = [
   {
     name: "La Familia",
     label: "Comunidad",
@@ -164,5 +166,8 @@ export const partners: Partner[] = [
     description:
       "Grupo local en la UC3M de BEST (Board of European Students of Technology), la red europea que conecta a estudiantes de tecnología, empresas y universidades.",
     url: "https://best.eu.org",
+    hidden: true,
   },
 ];
+
+export const partners: Partner[] = allPartners.filter((p) => !p.hidden);
