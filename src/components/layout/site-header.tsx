@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { mainNav } from "@/config/navigation";
@@ -25,16 +25,23 @@ export function SiteHeader() {
   // Se cierra al cambiar de página (también con el botón atrás).
   useEffect(() => setOpen(false), [pathname]);
 
-  // Con el menú abierto, la página de fondo no hace scroll y Esc lo cierra.
+  // Con el menú abierto, la página de fondo no hace scroll; Esc o un toque
+  // fuera de la cabecera lo cierran.
+  const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onPointer = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
     };
   }, [open]);
   // Comprobación de sesión en cliente (no en el servidor): así el resto del
@@ -43,7 +50,7 @@ export function SiteHeader() {
   const isAuthenticated = !!session;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-4">
         <Logo height={30} priority />
 
@@ -91,37 +98,49 @@ export function SiteHeader() {
             </Link>
           )}
 
-          {/* Botón de menú ☰ (solo cuando la barra no cabe) */}
+          {/* Botón de menú (solo cuando la barra no cabe): las tres rayas se
+              transforman en una X al abrir. */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menú"
+            aria-label={open ? "Cerrar el menú" : "Abrir el menú"}
             aria-expanded={open}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-navy hover:bg-slate-50 lg:hidden"
+            aria-controls="mobile-menu"
+            className="grid h-11 w-11 place-items-center rounded-xl text-navy hover:bg-slate-100 lg:hidden"
           >
-            {open ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            )}
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              {[
+                { y: 7, to: "translateY(5px) rotate(45deg)" },
+                { y: 12, to: null },
+                { y: 17, to: "translateY(-5px) rotate(-45deg)" },
+              ].map((l) => (
+                <line
+                  key={l.y}
+                  x1="4"
+                  x2="20"
+                  y1={l.y}
+                  y2={l.y}
+                  className="origin-center transition-[transform,opacity] duration-300"
+                  style={open ? (l.to ? { transform: l.to } : { opacity: 0 }) : undefined}
+                />
+              ))}
+            </svg>
           </button>
         </div>
       </div>
 
       <ScrollProgress />
 
-      {/* Panel del menú */}
+      {/* Panel del menú: cae sobre la página desde la cabecera. Altura máxima y
+          scroll propio para que en móviles pequeños no se corte por abajo. */}
       {open && (
-        // La cabecera es sticky: sin altura máxima y scroll propio, en móvil el
-        // panel se cortaba por abajo y no había forma de ver el resto.
-        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white lg:hidden">
-          <div className="mx-auto max-w-6xl px-6 py-6">
+        <div
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] animate-menu-in overflow-y-auto overscroll-contain border-b border-slate-200 bg-white shadow-[0_30px_40px_-30px_rgba(13,27,54,0.35)] lg:hidden"
+        >
+          <div className="mx-auto max-w-6xl px-6 pb-6 pt-2">
             <MenuAccordion items={mainNav} pathname={pathname} onNavigate={() => setOpen(false)} />
-            <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+            <div className="mt-5 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
               {isAuthenticated ? (
                 <Button href="/dashboard" variant="amber">Ir a mi panel →</Button>
               ) : (
@@ -139,8 +158,9 @@ export function SiteHeader() {
 }
 
 /**
- * Menú móvil en acordeón: una sección abierta a la vez. Al abrir el menú se
- * despliega la sección de la página actual.
+ * Menú móvil: una fila por sección que se despliega al tocarla (<details>
+ * nativo, sin depender de estado). Al abrir el menú aparece desplegada la
+ * sección de la página actual.
  */
 function MenuAccordion({
   items,
@@ -151,56 +171,44 @@ function MenuAccordion({
   pathname: string;
   onNavigate: () => void;
 }) {
-  const [expanded, setExpanded] = useState<string | null>(
-    () => items.find((s) => pathname === s.href || pathname.startsWith(`${s.href}/`))?.href ?? null,
-  );
-
   return (
-    <ul className="divide-y divide-slate-100 border-y border-slate-100">
+    <ul className="divide-y divide-slate-100">
       {items.map((section) => {
-        const isOpen = expanded === section.href;
-        const panelId = `menu-${section.href.slice(1)}`;
+        const current = pathname === section.href || pathname.startsWith(`${section.href}/`);
+        const links = [{ title: `Ver todo ${section.title}`, href: section.href }, ...(section.children ?? [])];
         return (
           <li key={section.href}>
-            <button
-              type="button"
-              onClick={() => setExpanded(isOpen ? null : section.href)}
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              className="flex w-full items-center justify-between py-4 text-left font-display text-base font-semibold text-navy"
-            >
-              {section.title}
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden
-                className={`text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-              >
-                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {isOpen && (
-              <ul id={panelId} className="space-y-1 pb-4">
-                {[{ title: `Ver todo ${section.title}`, href: section.href }, ...(section.children ?? [])].map(
-                  (c) => (
-                    <li key={c.href}>
-                      <Link
-                        href={c.href}
-                        onClick={onNavigate}
-                        aria-current={pathname === c.href ? "page" : undefined}
-                        className={`block rounded-lg px-3 py-2 text-sm hover:bg-slate-50 hover:text-blue ${
-                          pathname === c.href ? "bg-slate-50 font-medium text-blue" : "text-slate-600"
-                        }`}
-                      >
-                        {c.title}
-                      </Link>
-                    </li>
-                  ),
-                )}
+            <details open={current} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 font-display text-base font-semibold text-navy [&::-webkit-details-marker]:hidden">
+                {section.title}
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden
+                  className="text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                >
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <ul className="animate-menu-in space-y-0.5 pb-3">
+                {links.map((c) => (
+                  <li key={c.href}>
+                    <Link
+                      href={c.href}
+                      onClick={onNavigate}
+                      aria-current={pathname === c.href ? "page" : undefined}
+                      className={`block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 hover:text-blue ${
+                        pathname === c.href ? "bg-slate-50 font-medium text-blue" : "text-slate-600"
+                      }`}
+                    >
+                      {c.title}
+                    </Link>
+                  </li>
+                ))}
               </ul>
-            )}
+            </details>
           </li>
         );
       })}
