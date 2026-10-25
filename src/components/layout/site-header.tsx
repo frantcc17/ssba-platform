@@ -120,10 +120,8 @@ export function SiteHeader() {
         // panel se cortaba por abajo y no había forma de ver el resto.
         <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white lg:hidden">
           <div className="mx-auto max-w-6xl px-6 py-6">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-3">
-              <MenuColumns items={mainNav} onNavigate={() => setOpen(false)} />
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+            <MenuAccordion items={mainNav} pathname={pathname} onNavigate={() => setOpen(false)} />
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
               {isAuthenticated ? (
                 <Button href="/dashboard" variant="amber">Ir a mi panel →</Button>
               ) : (
@@ -140,41 +138,72 @@ export function SiteHeader() {
   );
 }
 
-function MenuColumns({
+/**
+ * Menú móvil en acordeón: una sección abierta a la vez. Al abrir el menú se
+ * despliega la sección de la página actual.
+ */
+function MenuAccordion({
   items,
+  pathname,
   onNavigate,
 }: {
   items: NavItem[];
+  pathname: string;
   onNavigate: () => void;
 }) {
+  const [expanded, setExpanded] = useState<string | null>(
+    () => items.find((s) => pathname === s.href || pathname.startsWith(`${s.href}/`))?.href ?? null,
+  );
+
   return (
-    <>
-      {items.map((section) => (
-        <div key={section.href} className="min-w-0">
-          <Link
-            href={section.href}
-            onClick={onNavigate}
-            className="font-display text-sm font-semibold text-navy"
-          >
-            {section.title}
-          </Link>
-          {section.children && (
-            <ul className="mt-3 space-y-2">
-              {section.children.map((c) => (
-                <li key={c.href}>
-                  <Link
-                    href={c.href}
-                    onClick={onNavigate}
-                    className="text-sm text-slate-600 hover:text-blue"
-                  >
-                    {c.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
-    </>
+    <ul className="divide-y divide-slate-100 border-y border-slate-100">
+      {items.map((section) => {
+        const isOpen = expanded === section.href;
+        const panelId = `menu-${section.href.slice(1)}`;
+        return (
+          <li key={section.href}>
+            <button
+              type="button"
+              onClick={() => setExpanded(isOpen ? null : section.href)}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              className="flex w-full items-center justify-between py-4 text-left font-display text-base font-semibold text-navy"
+            >
+              {section.title}
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden
+                className={`text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+              >
+                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            {isOpen && (
+              <ul id={panelId} className="space-y-1 pb-4">
+                {[{ title: `Ver todo ${section.title}`, href: section.href }, ...(section.children ?? [])].map(
+                  (c) => (
+                    <li key={c.href}>
+                      <Link
+                        href={c.href}
+                        onClick={onNavigate}
+                        aria-current={pathname === c.href ? "page" : undefined}
+                        className={`block rounded-lg px-3 py-2 text-sm hover:bg-slate-50 hover:text-blue ${
+                          pathname === c.href ? "bg-slate-50 font-medium text-blue" : "text-slate-600"
+                        }`}
+                      >
+                        {c.title}
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

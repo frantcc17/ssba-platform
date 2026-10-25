@@ -79,6 +79,14 @@ const allPartners: Partner[] = [
     url: "https://cryptodays.xyz",
   },
   {
+    name: "Mad Bitcoin Summit",
+    label: "Evento",
+    logo: "/partners/mad-bitcoin-summit.png",
+    tier: "events",
+    description:
+      "Encuentro dedicado a Bitcoin en Madrid, con charlas, debates y networking para la comunidad bitcoiner.",
+  },
+  {
     name: "Bit2Me",
     label: "Industria",
     logo: "/partners/bit2me.png",
