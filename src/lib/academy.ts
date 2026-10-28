@@ -24,6 +24,7 @@ import { withExtraLessons } from "./academy-content/extra-lessons";
 import { newModules } from "./academy-content/modules";
 import { stageDidactics } from "./academy-content/track-didactics";
 import { extraStages } from "./academy-content/track-extra-stages";
+import { newTracks } from "./academy-content/tracks";
 
 export type ModuleConcept = { term: string; definition: string };
 
@@ -2420,7 +2421,7 @@ export const modules: Module[] = MODULE_ORDER.map((slug, i) => {
   };
 });
 
-export const tracks: Track[] = baseTracks.map((t) => ({
+export const tracks: Track[] = [...baseTracks, ...newTracks].map((t) => ({
   ...t,
   ...trackInfo[t.slug],
   // Las etapas nuevas van al final: el progreso se guarda por índice de etapa.
@@ -2472,6 +2473,30 @@ export const certifications: Certification[] = [
     title: "SSBA Crypto Law & Compliance",
     requirement: "Completa el itinerario Legal y su memo de clasificación.",
     points: 120,
+  },
+  {
+    slug: "bitcoin",
+    title: "SSBA Bitcoin Protocol",
+    requirement: "Completa el itinerario Bitcoin y monta tu nodo y tu canal de Lightning.",
+    points: 120,
+  },
+  {
+    slug: "security",
+    title: "SSBA Smart Contract Security",
+    requirement: "Completa el itinerario Security y su auditoría final.",
+    points: 150,
+  },
+  {
+    slug: "institutional",
+    title: "SSBA Digital Assets in Institutional Finance",
+    requirement: "Completa el itinerario Institutional Finance y su informe para el comité de riesgos.",
+    points: 120,
+  },
+  {
+    slug: "zero-knowledge",
+    title: "SSBA Zero-Knowledge",
+    requirement: "Completa el itinerario Zero-Knowledge y su circuito verificado en la cadena.",
+    points: 150,
   },
 ];
 

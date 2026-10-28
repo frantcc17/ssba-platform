@@ -26,6 +26,10 @@ type CoverKey =
   | "module:custody"
   | "module:scaling"
   | "module:ecosystems"
+  | "track:bitcoin"
+  | "track:security"
+  | "track:institutional"
+  | "track:zero-knowledge"
   | "course:fundamentals";
 
 const P = {
@@ -701,6 +705,102 @@ const covers: Record<CoverKey, (id: string) => React.ReactNode> = {
           <text x="48" y="13" textAnchor="middle" fontSize="10" fill={c as string} style={mono}>{t as string}</text>
         </g>
       ))}
+    </Frame>
+  ),
+
+  // Itinerario Bitcoin · Script → Taproot → nodo → Lightning → custodia.
+  "track:bitcoin": (id) => (
+    <Frame id={id} accent={P.btc} accent2={P.amber} caption="SCRIPT · TAPROOT · NODO · LIGHTNING"
+      label="Un nodo de Bitcoin con su pila de script junto a una moneda de Bitcoin y un rayo que representa la red Lightning">
+      {/* Pila de Script */}
+      <g transform="translate(40 52)">
+        {["OP_DUP", "OP_HASH160", "<hash>", "OP_EQUALVERIFY", "OP_CHECKSIG"].map((op, i) => (
+          <g key={op}>
+            <rect y={i * 30} width="150" height="24" rx="6" fill={P.white} fillOpacity={0.06 + i * 0.02} stroke={P.btc} strokeOpacity="0.5" />
+            <text x="12" y={i * 30 + 16} fontSize="11" fill={P.white} fillOpacity="0.85" style={mono}>{op}</text>
+          </g>
+        ))}
+      </g>
+      {/* Moneda */}
+      <g transform="translate(290 118)">
+        <circle r="48" fill={P.btc} />
+        <circle r="40" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="2" />
+        <text y="17" textAnchor="middle" fontSize="48" fontWeight="700" fill="#fff">₿</text>
+      </g>
+      {/* Rayo de Lightning */}
+      <path d="M420 52 L388 128 H412 L396 196 L446 110 H420 L438 52 Z" fill={P.amber} stroke={P.navy} strokeWidth="2" strokeLinejoin="round" />
+    </Frame>
+  ),
+
+  // Itinerario Security · metodología → vulnerabilidades → herramientas → DeFi → incidentes.
+  "track:security": (id) => (
+    <Frame id={id} accent={P.vermilion} accent2={P.cyan} caption="AMENAZAS · VULNERABILIDADES · AUDITORÍA"
+      label="Una lupa que examina una ventana de código en la que se ha detectado un fallo, junto a un escudo">
+      <Window x={30} y={44} w={250} h={170}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect key={i} x="48" y={82 + i * 20} width={[150, 110, 180, 90, 160, 120][i]} height="7" rx="3.5"
+            fill={i === 3 ? P.vermilion : P.white} fillOpacity={i === 3 ? 0.9 : 0.2} />
+        ))}
+      </Window>
+      {/* Lupa */}
+      <g transform="translate(250 170)">
+        <circle r="44" fill={P.white} fillOpacity="0.06" stroke={P.cyan} strokeWidth="6" />
+        <line x1="32" y1="32" x2="72" y2="72" stroke={P.cyan} strokeWidth="10" strokeLinecap="round" />
+      </g>
+      {/* Escudo */}
+      <g transform="translate(410 110)">
+        <path d="M0 -56 L44 -38 V0 C44 30 24 48 0 58 C-24 48 -44 30 -44 0 V-38 Z" fill={P.vermilion} fillOpacity="0.16" stroke={P.vermilion} strokeWidth="3" />
+        <path d="M-16 0 l11 11 l22 -24" fill="none" stroke={P.white} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </Frame>
+  ),
+
+  // Itinerario Institutional Finance · Basilea → dinero digital → euro digital → infraestructura → productos.
+  "track:institutional": (id) => (
+    <Frame id={id} accent={P.euBlue} accent2={P.gold} caption="BASILEA · EURO DIGITAL · TOKENIZACIÓN"
+      label="Un edificio bancario clásico con columnas junto a una moneda de euro digital y bloques que representan activos tokenizados">
+      {/* Banco */}
+      <g transform="translate(46 60)">
+        <polygon points="0,40 100,0 200,40" fill="#f4f1ea" />
+        <rect y="40" width="200" height="10" fill="#d9d3c6" />
+        {[16, 60, 104, 148].map((x) => (
+          <rect key={x} x={x} y="58" width="22" height="96" rx="3" fill="#f4f1ea" />
+        ))}
+        <rect y="156" width="200" height="14" fill="#d9d3c6" />
+      </g>
+      {/* Euro digital */}
+      <g transform="translate(318 104)">
+        <circle r="44" fill={P.euBlue} fillOpacity="0.85" stroke={P.gold} strokeWidth="3" />
+        <text y="16" textAnchor="middle" fontSize="44" fontWeight="700" fill={P.gold}>€</text>
+      </g>
+      <StarRing cx={318} cy={104} r={60} size={4.5} fill={P.gold} />
+      {/* Activos tokenizados */}
+      {[[396, 196], [430, 178], [430, 214]].map(([cx, cy], i) => (
+        <Cube key={i} cx={cx} cy={cy} a={18} top="#8ae6eb" left="#3fb8c0" right="#2a8d94" />
+      ))}
+    </Frame>
+  ),
+
+  // Itinerario Zero-Knowledge · definición → matemáticas → SNARK/STARK → circuitos → aplicaciones.
+  "track:zero-knowledge": (id) => (
+    <Frame id={id} accent={P.violet} accent2={P.green} caption="DEMOSTRAR SIN REVELAR"
+      label="Una caja cerrada con un secreto dentro de la que sale una prueba verificada, sobre la curva de un polinomio">
+      {/* Polinomio de fondo */}
+      <path d="M20 200 C 90 60, 150 230, 220 140 S 360 40, 460 150" fill="none" stroke={P.violet} strokeOpacity="0.35" strokeWidth="3" />
+      {/* Caja con el secreto */}
+      <g transform="translate(110 78)">
+        <rect width="120" height="110" rx="14" fill="#1b2a4a" stroke={P.violet} strokeWidth="3" />
+        <path d="M44 50 V38 A16 16 0 0 1 76 38 V50" fill="none" stroke={P.white} strokeOpacity="0.8" strokeWidth="4" />
+        <rect x="36" y="48" width="48" height="38" rx="6" fill={P.white} fillOpacity="0.85" />
+        <text x="60" y="73" textAnchor="middle" fontSize="13" fontWeight="700" fill={P.navy} style={mono}>x</text>
+      </g>
+      <Arrow id={`${id}-1`} x1={240} y1={133} x2={300} y2={133} color={P.green} />
+      {/* Prueba verificada */}
+      <g transform="translate(360 133)">
+        <circle r="38" fill={P.green} fillOpacity="0.16" stroke={P.green} strokeWidth="3" />
+        <path d="M-16 0 l11 12 l22 -26" fill="none" stroke={P.green} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <text y="60" textAnchor="middle" fontSize="11" fill={P.green} style={mono}>π ✓</text>
+      </g>
     </Frame>
   ),
 

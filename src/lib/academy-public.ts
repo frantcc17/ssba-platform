@@ -369,4 +369,68 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
       "Redactar un memo de clasificación de un token",
     ],
   },
+  bitcoin: {
+    level: "Intermedio",
+    hours: 20,
+    description:
+      "Bitcoin como lo entiende un desarrollador del protocolo: cómo se construyen y validan las transacciones, qué cambiaron SegWit y Taproot, por qué ejecutar tu propio nodo, cómo funciona Lightning y cómo se diseña una custodia multifirma con recuperación. Todo se practica en signet, la red de pruebas de Bitcoin.",
+    audience: "Perfiles técnicos y curiosos que quieren entender Bitcoin por dentro; también juristas y financieros que trabajan con custodia.",
+    prerequisites: "Money & Bitcoin, Cryptography y Wallets & Custody, de Fundamentals.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Leer y validar a mano los scripts de una transacción de Bitcoin",
+      "Explicar qué resolvieron SegWit y Taproot y cómo se activaron",
+      "Ejecutar un nodo propio y distinguir reglas de consenso de política de mempool",
+      "Abrir un canal de Lightning y explicar por qué los intermediarios no pueden robar",
+      "Diseñar una custodia multifirma con ruta de recuperación usando miniscript",
+    ],
+  },
+  security: {
+    level: "Avanzado",
+    hours: 30,
+    description:
+      "El oficio de auditor de contratos inteligentes: metodología de revisión, familias de vulnerabilidades con casos reales, análisis estático, fuzzing y verificación formal, ataques propios de DeFi y respuesta a incidentes. Termina con una auditoría completa y un informe profesional.",
+    audience: "Developers con experiencia en Solidity que quieren dedicarse a la seguridad o participar en concursos de auditoría.",
+    prerequisites: "Itinerario Developer, o experiencia equivalente con Solidity y Foundry.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Planificar una auditoría y escribir el modelo de amenazas de un protocolo",
+      "Identificar las principales familias de vulnerabilidades y demostrarlas con pruebas de concepto",
+      "Usar Slither, fuzzing de invariantes y ejecución simbólica en un flujo de trabajo real",
+      "Analizar ataques DeFi basados en flash loans, oráculos y gobernanza",
+      "Redactar un informe de auditoría con severidades justificadas",
+    ],
+  },
+  institutional: {
+    level: "Intermedio",
+    hours: 20,
+    description:
+      "Cómo están entrando los activos digitales en la banca y los bancos centrales: capital y custodia según Basilea y MiCA, el debate entre stablecoins, depósitos tokenizados y CBDC, el euro digital, la liquidación de activos tokenizados con dinero de banco central y los productos que ya se venden a clientes.",
+    audience: "Estudiantes de ADE, Economía, Finanzas y Derecho, y profesionales de banca.",
+    prerequisites: "Fundamentals, en especial Tokenization y Regulation.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Calcular el capital que exige a un banco una exposición a criptoactivos según Basilea",
+      "Evaluar stablecoins, depósitos tokenizados y CBDC con las pruebas de unicidad, elasticidad e integridad",
+      "Explicar el diseño del euro digital y en qué punto está su legislación",
+      "Describir cómo se liquidan los activos tokenizados con dinero de banco central",
+      "Preparar un informe para el comité de riesgos de un banco",
+    ],
+  },
+  "zero-knowledge": {
+    level: "Avanzado",
+    hours: 25,
+    description:
+      "Demostrar sin revelar: las pruebas de conocimiento cero, las matemáticas que las sostienen, los grandes sistemas de prueba (Groth16, PLONK, STARK), cómo se escribe y audita un circuito y sus aplicaciones en escalabilidad, identidad y privacidad, incluido su encaje con la normativa antiblanqueo.",
+    audience: "Perfiles de matemáticas, informática y telecomunicaciones, y developers con interés en criptografía.",
+    prerequisites: "Cryptography y Smart Contracts, de Fundamentals. Ayuda saber programar.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Explicar completitud, solidez y conocimiento cero con ejemplos",
+      "Operar en cuerpos finitos y entender por qué los sistemas ZK usan polinomios",
+      "Comparar Groth16, PLONK y STARK por tamaño, coste y supuestos de seguridad",
+      "Escribir un circuito en Noir y detectar restricciones insuficientes",
+      "Analizar el equilibrio entre privacidad y cumplimiento en aplicaciones reales",
+    ],
+  },
 };

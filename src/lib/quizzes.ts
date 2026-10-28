@@ -5,6 +5,7 @@
 import { extraQuizzes } from "./quizzes-bank";
 import { newQuizzes } from "./quizzes-new";
 import { stageQuizzes } from "./quizzes-stages";
+import { newStageQuizzes } from "./quizzes-stages-new";
 
 export type QuizQuestion = {
   q: string;
@@ -351,6 +352,7 @@ function shuffled(question: QuizQuestion): QuizQuestion {
  */
 export const quizzes: Record<string, QuizQuestion[]> = {
   ...stageQuizzes,
+  ...newStageQuizzes,
   ...Object.fromEntries(
     [...new Set([...Object.keys(baseQuizzes), ...Object.keys(extraQuizzes), ...Object.keys(newQuizzes)])].map(
       (slug) => [slug, [...(baseQuizzes[slug] ?? []), ...(extraQuizzes[slug] ?? []), ...(newQuizzes[slug] ?? [])]],
