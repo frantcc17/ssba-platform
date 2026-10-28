@@ -189,7 +189,7 @@ export const tokenizationDeep: Record<string, Subtopic[]> = {
     ]),
     s("Casos en España", [
       "En España ha habido emisiones de bonos digitales de bancos, pruebas de entidades financieras en los ensayos del BCE, plataformas de tokenización inmobiliaria y la certificación de títulos académicos en blockchain, como la de la UC3M con Smart Degrees en 2018.",
-      "Con MiCA y el régimen piloto DLT, el marco legal permite ya pasar de los pilotos a la operativa, y la CNMV ha publicado criterios para los proyectos que lo solicitan.",
+      "Con MiCA y el régimen piloto DLT, el marco legal permite ya pasar de los pilotos a la operativa, bajo la supervisión de la CNMV.",
     ]),
     s("Métricas para valorar un proyecto", [
       "Para valorar un proyecto de tokenización conviene mirar el valor emitido y en circulación, el número de titulares, el volumen secundario, el coste de emisión frente a la vía tradicional, el tiempo de liquidación y la calidad del marco jurídico.",

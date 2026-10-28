@@ -14,6 +14,8 @@ import { scalingDeep } from "./scaling";
 import { ecosystemsDeep } from "./ecosystems";
 import { defiDeep } from "./defi";
 import { tokenizationDeep } from "./tokenization";
+import { regulationDeep } from "./regulation";
+import { buildingDeep } from "./building";
 
 export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   "money-bitcoin": moneyBitcoinDeep,
@@ -26,4 +28,6 @@ export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   ecosystems: ecosystemsDeep,
   defi: defiDeep,
   tokenization: tokenizationDeep,
+  regulation: regulationDeep,
+  building: buildingDeep,
 };
