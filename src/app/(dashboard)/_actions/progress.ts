@@ -33,9 +33,10 @@ export async function toggleCompletion(
 }
 
 /**
- * Corrige la autoevaluación de un módulo en el servidor. Si aprueba, marca el
- * módulo como completado y devuelve las soluciones; si suspende, solo la nota
- * (las soluciones permitirían aprobar a la siguiente sin estudiar).
+ * Corrige la autoevaluación de un módulo (o la comprobación de una etapa de
+ * itinerario, slug `<itinerario>#<i>`) en el servidor. Si aprueba, marca el tema
+ * como completado y devuelve las soluciones; si suspende, solo la nota (las
+ * soluciones permitirían aprobar a la siguiente sin estudiar).
  */
 export async function submitQuiz(slug: string, answers: number[]) {
   const session = await auth();
@@ -49,7 +50,7 @@ export async function submitQuiz(slug: string, answers: number[]) {
   if (last && !last.passed) {
     const wait = RETRY_COOLDOWN_MS - (Date.now() - last.createdAt.getTime());
     if (wait > 0) {
-      return { error: `Repasa el módulo y vuelve a intentarlo en ${Math.ceil(wait / 1000)} s.` as const };
+      return { error: `Repasa el tema y vuelve a intentarlo en ${Math.ceil(wait / 1000)} s.` as const };
     }
   }
 
@@ -60,7 +61,7 @@ export async function submitQuiz(slug: string, answers: number[]) {
 
   if (!result.passed) return { ok: true as const, ...result, solutions: null };
 
-  await setCompletion(user.email, "module", slug, true);
+  await setCompletion(user.email, slug.includes("#") ? "stage" : "module", slug, true);
   revalidatePath("/dashboard", "layout");
   return {
     ok: true as const,

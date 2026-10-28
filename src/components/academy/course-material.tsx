@@ -19,6 +19,7 @@ export function CourseMaterial({
   unitsTitle,
   unitsIntro,
   anchorPrefix,
+  unitFooter,
 }: {
   perspectives: Perspective[];
   concepts: ModuleConcept[];
@@ -27,6 +28,8 @@ export function CourseMaterial({
   unitsIntro: string;
   /** Prefijo de los anclajes de cada lección/etapa ("leccion" → #leccion-1). */
   anchorPrefix: string;
+  /** Contenido extra al final de cada lección/etapa (p. ej., su comprobación). */
+  unitFooter?: (index: number) => React.ReactNode;
 }) {
   const target = `${anchorPrefix}-material`;
   const subtopicCount = units.reduce((n, u) => n + (u.subtopics?.length ?? 0), 0);
@@ -82,6 +85,7 @@ export function CourseMaterial({
               <Paragraphs items={u.content} />
               <LessonParts unit={u} />
               {u.project && <ProjectBrief project={u.project} />}
+              {unitFooter?.(i)}
               {u.subtopics && u.subtopics.length > 0 && (
                 <div className="mt-6">
                   <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">

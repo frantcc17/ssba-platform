@@ -22,6 +22,8 @@ import { caseStudies } from "./academy-content/case-studies";
 import { lessonDidactics } from "./academy-content/didactics";
 import { withExtraLessons } from "./academy-content/extra-lessons";
 import { newModules } from "./academy-content/modules";
+import { stageDidactics } from "./academy-content/track-didactics";
+import { extraStages } from "./academy-content/track-extra-stages";
 
 export type ModuleConcept = { term: string; definition: string };
 
@@ -2421,7 +2423,15 @@ export const modules: Module[] = MODULE_ORDER.map((slug, i) => {
 export const tracks: Track[] = baseTracks.map((t) => ({
   ...t,
   ...trackInfo[t.slug],
-  stages: t.stages.map((st, i) => ({ ...st, subtopics: trackSubtopics[t.slug]?.[i] ?? st.subtopics })),
+  // Las etapas nuevas van al final: el progreso se guarda por índice de etapa.
+  stages: [
+    ...t.stages.map((st, i) => ({
+      ...st,
+      ...stageDidactics[t.slug]?.[st.title],
+      subtopics: trackSubtopics[t.slug]?.[i] ?? st.subtopics,
+    })),
+    ...(extraStages[t.slug] ?? []),
+  ],
 }));
 
 export const certifications: Certification[] = [

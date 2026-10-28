@@ -5,6 +5,8 @@ import { LessonVideo } from "@/components/academy/lesson-video";
 import { CourseMaterial } from "@/components/academy/course-material";
 import { Bibliography } from "@/components/academy/bibliography";
 import { TopicToggle } from "@/components/academy/topic-toggle";
+import { Quiz } from "@/components/academy/quiz";
+import { getPublicQuiz, PASS_RATIO } from "@/lib/quizzes";
 import { ContentDiscussion } from "@/components/academy/content-discussion";
 import { stageKey } from "@/lib/progress-calc";
 import type { Track } from "@/lib/academy";
@@ -63,7 +65,9 @@ export async function TrackContent({
       <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">
         Temario
       </h2>
-      <p className="mb-3 text-xs text-slate-500">Marca cada tema al completarlo.</p>
+      <p className="mb-3 text-xs text-slate-500">
+        Marca cada etapa al completarla, o supera su comprobación (al final de cada etapa) y se marcará sola.
+      </p>
       <div className="space-y-2">
         {t.stages.map((s, i) => (
           <TopicToggle
@@ -84,6 +88,15 @@ export async function TrackContent({
         unitsTitle="Cada etapa a fondo"
         unitsIntro={`El desarrollo completo de las ${t.stages.length} etapas del temario`}
         anchorPrefix="etapa"
+        unitFooter={(i) => (
+          <Quiz
+            slug={stageKey(t.slug, i)}
+            questions={getPublicQuiz(stageKey(t.slug, i))}
+            passed={doneSet.has(i)}
+            passRatio={PASS_RATIO}
+            variant="stage"
+          />
+        )}
       />
 
       <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">

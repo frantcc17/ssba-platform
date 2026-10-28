@@ -18,12 +18,16 @@ export function Quiz({
   questions,
   passed,
   passRatio,
+  variant = "module",
 }: {
   slug: string;
   questions: PublicQuestion[];
   passed: boolean;
   passRatio: number;
+  /** "stage": comprobación corta al final de una etapa de itinerario. */
+  variant?: "module" | "stage";
 }) {
+  const unit = variant === "module" ? "el módulo" : "la etapa";
   const [answers, setAnswers] = useState<(number | null)[]>(
     () => questions.map(() => null),
   );
@@ -64,18 +68,19 @@ export function Quiz({
   }
 
   return (
-    <section className="mt-12">
+    <section className={variant === "module" ? "mt-12" : "mt-8 border-t border-slate-100 pt-6"}>
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-xl font-semibold text-navy">
-          Autoevaluación
+        <h2 className={variant === "module" ? "font-display text-xl font-semibold text-navy" : "font-display text-base font-semibold text-navy"}>
+          {variant === "module" ? "Autoevaluación" : "Comprueba lo aprendido"}
         </h2>
         {passed && (
           <span className="font-mono text-xs text-cyan-600">✓ superada</span>
         )}
       </div>
       <p className="mt-1 text-sm text-slate-500">
-        Acierta al menos {needed} de {questions.length} para completar el módulo y
-        sumar sus puntos al Passport.
+        {variant === "module"
+          ? `Acierta al menos ${needed} de ${questions.length} para completar el módulo y sumar sus puntos al Passport.`
+          : `Acierta al menos ${needed} de ${questions.length} para marcar la etapa como completada.`}
       </p>
 
       <ol className="mt-6 space-y-6">
@@ -151,7 +156,7 @@ export function Quiz({
             {!result.passed && (
               <>
                 <span className="text-sm text-slate-500">
-                  Necesitas {needed}. Repasa el módulo y vuelve a intentarlo.
+                  Necesitas {needed}. Repasa {unit} y vuelve a intentarlo.
                 </span>
                 <button
                   type="button"

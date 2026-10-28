@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { modules } from "./academy";
+import { modules, tracks } from "./academy";
+import { stageKey } from "./progress-calc";
 import { quizzes, getQuiz, getPublicQuiz, gradeQuiz, PASS_RATIO } from "./quizzes";
 
 describe("quizzes", () => {
@@ -77,5 +78,16 @@ describe("gradeQuiz", () => {
     expect(gradeQuiz(slug, right().map(() => 99))).toBeNull();
     expect(gradeQuiz(slug, right().map(() => 0.5))).toBeNull();
     expect(gradeQuiz("no-existe", [0])).toBeNull();
+  });
+});
+
+describe("comprobaciones de etapa", () => {
+  it("cada etapa de contenido de un itinerario tiene al menos 3 preguntas", () => {
+    for (const t of tracks) {
+      t.stages.forEach((st, i) => {
+        if (st.project) return;
+        expect(getQuiz(stageKey(t.slug, i)).length, `${t.slug}#${i}`).toBeGreaterThanOrEqual(3);
+      });
+    }
   });
 });

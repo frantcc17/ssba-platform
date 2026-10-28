@@ -80,3 +80,24 @@ describe("plantilla didáctica", () => {
     expect(modules).toHaveLength(12);
   });
 });
+
+describe("itinerarios", () => {
+  it("cada itinerario termina en un proyecto final con rúbrica", () => {
+    for (const t of tracks) {
+      const last = t.stages[t.stages.length - 1];
+      expect(last.project?.rubric.length, t.slug).toBeGreaterThanOrEqual(4);
+      expect(t.stages.length, t.slug).toBe(6);
+    }
+  });
+
+  it("cada etapa tiene pregunta guía, práctica y errores frecuentes", () => {
+    for (const t of tracks) {
+      for (const st of t.stages) {
+        const where = `${t.slug} · ${st.title}`;
+        expect(st.question, where).toBeTruthy();
+        expect(st.practice?.length, where).toBeGreaterThan(0);
+        expect(st.mistakes?.length, where).toBeGreaterThan(0);
+      }
+    }
+  });
+});

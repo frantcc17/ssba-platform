@@ -4,6 +4,7 @@
  */
 import { extraQuizzes } from "./quizzes-bank";
 import { newQuizzes } from "./quizzes-new";
+import { stageQuizzes } from "./quizzes-stages";
 
 export type QuizQuestion = {
   q: string;
@@ -344,13 +345,18 @@ function shuffled(question: QuizQuestion): QuizQuestion {
   };
 }
 
-/** Examen completo de cada módulo: preguntas base + banco ampliado. */
-export const quizzes: Record<string, QuizQuestion[]> = Object.fromEntries(
-  [...new Set([...Object.keys(baseQuizzes), ...Object.keys(extraQuizzes), ...Object.keys(newQuizzes)])].map((slug) => [
-    slug,
-    [...(baseQuizzes[slug] ?? []), ...(extraQuizzes[slug] ?? []), ...(newQuizzes[slug] ?? [])],
-  ]),
-);
+/**
+ * Examen completo de cada módulo (preguntas base + banco ampliado) y
+ * comprobaciones de las etapas de itinerario (clave `<itinerario>#<i>`).
+ */
+export const quizzes: Record<string, QuizQuestion[]> = {
+  ...stageQuizzes,
+  ...Object.fromEntries(
+    [...new Set([...Object.keys(baseQuizzes), ...Object.keys(extraQuizzes), ...Object.keys(newQuizzes)])].map(
+      (slug) => [slug, [...(baseQuizzes[slug] ?? []), ...(extraQuizzes[slug] ?? []), ...(newQuizzes[slug] ?? [])]],
+    ),
+  ),
+};
 
 const shuffledQuizzes: Record<string, QuizQuestion[]> = Object.fromEntries(
   Object.entries(quizzes).map(([slug, qs]) => [slug, qs.map(shuffled)]),
