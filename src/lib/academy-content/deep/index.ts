@@ -10,6 +10,8 @@ import { blockchainDeep } from "./blockchain";
 import { custodyDeep } from "./custody";
 import { ethereumDeep } from "./ethereum";
 import { smartContractsDeep } from "./smart-contracts";
+import { scalingDeep } from "./scaling";
+import { ecosystemsDeep } from "./ecosystems";
 
 export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   "money-bitcoin": moneyBitcoinDeep,
@@ -18,4 +20,6 @@ export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   custody: custodyDeep,
   ethereum: ethereumDeep,
   "smart-contracts": smartContractsDeep,
+  scaling: scalingDeep,
+  ecosystems: ecosystemsDeep,
 };
