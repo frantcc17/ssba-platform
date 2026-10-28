@@ -37,6 +37,8 @@ export async function TrackContent({
         <span className="rounded-full bg-slate-100 px-3 py-1 text-navy">
           📊 {t.level}
         </span>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-navy">⏱ {t.hours} h</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-500">Revisado: {t.reviewed}</span>
       </div>
 
       <CourseCover kind="track" slug={t.slug} className="mb-6" />

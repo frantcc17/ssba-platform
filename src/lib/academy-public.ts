@@ -58,7 +58,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Una blockchain es un registro que miles de desconocidos mantienen sin que nadie esté al mando. Aquí ves cómo se encadenan los bloques, cómo la red se pone de acuerdo aunque haya participantes deshonestos y qué significa que una transacción sea definitiva.",
     audience: "Cualquier perfil que quiera entender la tecnología por dentro.",
-    prerequisites: "Módulo 01 · Dinero y Bitcoin.",
+    prerequisites: "Money & Bitcoin y Cryptography.",
     reviewed: REVIEWED,
     outcomes: [
       "Explicar cómo el hash encadena los bloques y hace detectable cualquier cambio",
@@ -83,7 +83,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Ethereum convirtió la blockchain en un ordenador mundial programable. Este módulo explica cuentas, gas y la máquina virtual (EVM), y cómo las redes de capa 2 han llevado su capacidad a millones de usuarios.",
     audience: "Cualquier perfil; imprescindible antes de Smart Contracts o DeFi.",
-    prerequisites: "Módulo 02 · Blockchain.",
+    prerequisites: "Blockchain. Recomendado: Wallets & Custody.",
     reviewed: REVIEWED,
     outcomes: [
       "Diferenciar cuentas externas y cuentas de contrato",
@@ -108,7 +108,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Un smart contract es código que se ejecuta exactamente como se escribió, sin que nadie pueda pararlo. Aprendes los fundamentos de Solidity, los estándares de tokens y los errores que más dinero han costado al sector.",
     audience: "Perfiles técnicos y curiosos con ganas de leer código.",
-    prerequisites: "Módulo 03 · Ethereum. Ayuda saber algo de programación.",
+    prerequisites: "Ethereum. Ayuda saber algo de programación.",
     reviewed: REVIEWED,
     outcomes: [
       "Leer un contrato sencillo en Solidity e identificar su estado y sus funciones",
@@ -133,7 +133,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Las finanzas descentralizadas replican intercambio, préstamo y dinero estable con contratos públicos en lugar de entidades. Este módulo explica cómo funcionan los protocolos principales y, sobre todo, de dónde sale su rendimiento y qué riesgos asumes.",
     audience: "Perfiles de economía, finanzas e ingeniería.",
-    prerequisites: "Módulo 04 · Smart Contracts.",
+    prerequisites: "Smart Contracts. Recomendado: Scaling & Interoperability.",
     reviewed: REVIEWED,
     outcomes: [
       "Calcular el precio y el deslizamiento de un swap en un AMM de producto constante",
@@ -158,7 +158,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Bonos, fondos e inmuebles empiezan a registrarse como tokens en una blockchain. Este módulo explica qué se gana con ello (liquidación inmediata, fraccionamiento, programabilidad), qué estándares lo hacen posible y qué casos reales funcionan ya.",
     audience: "Perfiles de finanzas, derecho y empresa.",
-    prerequisites: "Módulo 03 · Ethereum.",
+    prerequisites: "Ethereum.",
     reviewed: REVIEWED,
     outcomes: [
       "Explicar qué cambia al representar un activo real como token y qué no cambia",
@@ -182,7 +182,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Desde el 1 de julio de 2026, operar con criptoactivos en la UE exige licencia MiCA. Este módulo explica el marco europeo, las obligaciones antiblanqueo, cómo se clasifica un token y qué supone el cumplimiento normativo en la práctica.",
     audience: "Perfiles de derecho, empresa y cualquiera que quiera emprender en el sector.",
-    prerequisites: "Módulo 01 · Dinero y Bitcoin.",
+    prerequisites: "Money & Bitcoin.",
     reviewed: REVIEWED,
     outcomes: [
       "Clasificar un token como ART, EMT, otro criptoactivo o instrumento financiero",
@@ -207,7 +207,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "El módulo práctico: montas un entorno profesional con Foundry, escribes y pruebas un contrato, lo despliegas en una red de pruebas y publicas una pequeña dApp. Al terminar tienes un proyecto propio que enseñar.",
     audience: "Quien quiera construir; no hace falta ser ingeniero, sí tener paciencia.",
-    prerequisites: "Módulo 04 · Smart Contracts.",
+    prerequisites: "Smart Contracts.",
     reviewed: REVIEWED,
     outcomes: [
       "Configurar un proyecto Foundry y compilarlo",
@@ -226,6 +226,67 @@ export const moduleInfo: Record<string, CourseInfo> = {
       "Publica una mini dApp":
         "Una interfaz web que cualquiera puede usar con su wallet.",
     },
+  },
+  cryptography: {
+    level: "Intro",
+    description:
+      "Toda blockchain se apoya en tres piezas criptográficas: funciones hash, firmas digitales y árboles de Merkle. En este módulo entiendes cómo funcionan, qué garantizan y qué no, y por qué los ordenadores cuánticos son una amenaza a largo plazo que ya se está preparando.",
+    audience: "Cualquier perfil; no hace falta saber matemáticas avanzadas.",
+    prerequisites: "Money & Bitcoin.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Calcular y verificar el hash de un dato y explicar el efecto avalancha",
+      "Explicar qué demuestra una firma digital y qué no",
+      "Comprobar a mano una prueba de Merkle",
+      "Comparar una multifirma con una firma umbral (MPC)",
+      "Evaluar el riesgo cuántico de una dirección según si su clave pública es visible",
+    ],
+  },
+  custody: {
+    level: "Intro",
+    description:
+      "En cripto, quien controla la clave controla el dinero. Este módulo explica los tipos de wallet, cómo funcionan y se guardan las frases semilla, cómo se monta una multifirma, qué exige MiCA a los custodios y cómo evitar el engaño que más dinero hace perder: firmar sin saber qué se firma.",
+    audience: "Cualquier perfil. Imprescindible antes de usar DeFi con dinero real.",
+    prerequisites: "Money & Bitcoin y Cryptography.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Elegir el tipo de wallet adecuado según el importe y el uso",
+      "Explicar cómo una frase semilla BIP-39 recupera todas las claves de una wallet",
+      "Configurar una multifirma 2 de 3 en una red de pruebas",
+      "Identificar las obligaciones de custodia del artículo 75 de MiCA",
+      "Detectar una solicitud de firma maliciosa antes de aprobarla",
+      "Diseñar un plan de recuperación y herencia comprensible para terceros",
+    ],
+  },
+  scaling: {
+    level: "Intermedio",
+    description:
+      "Las capas 2 han hecho que una transacción en Ethereum cueste céntimos, pero han fragmentado el ecosistema en decenas de redes conectadas por puentes. Este módulo explica los rollups, la disponibilidad de datos, cómo se clasifica el riesgo de una L2 y por qué los puentes han sufrido algunos de los mayores robos de la historia.",
+    audience: "Perfiles técnicos y de producto, y cualquiera que use varias redes.",
+    prerequisites: "Ethereum.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Comparar rollups optimistas y ZK por seguridad, coste y tiempo de retirada",
+      "Interpretar la etapa (0, 1 o 2) de una L2 en L2BEAT",
+      "Explicar por qué la disponibilidad de datos es la pieza crítica de un rollup",
+      "Evaluar el modelo de confianza de un puente antes de usarlo",
+      "Distinguir mensajería por clientes ligeros de mensajería por validadores",
+    ],
+  },
+  ecosystems: {
+    level: "Intermedio",
+    description:
+      "Bitcoin y Ethereum no son las únicas redes relevantes. Este módulo recorre Solana, Cosmos y Polkadot, las capas que se construyen sobre Bitcoin y las redes permisionadas como Hyperledger, Alastria o EBSI, y termina con un marco de diez preguntas para comparar cualquier cadena con datos.",
+    audience: "Cualquier perfil que tenga que elegir dónde construir o invertir.",
+    prerequisites: "Blockchain y Ethereum.",
+    reviewed: REVIEWED,
+    outcomes: [
+      "Explicar cómo ejecuta Solana transacciones en paralelo y qué exige a sus validadores",
+      "Comparar el modelo de appchains de Cosmos con la seguridad compartida de Polkadot",
+      "Identificar quién custodia los bitcoins en un producto de «DeFi sobre Bitcoin»",
+      "Decidir cuándo un consorcio necesita una red permisionada y cuándo basta una base de datos",
+      "Evaluar una cadena con un marco de diez preguntas y fuentes verificables",
+    ],
   },
 };
 
@@ -283,7 +344,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "Blockchain explicado para quien toma decisiones: qué problemas resuelve de verdad, qué modelos de negocio funcionan, cómo crear productos sobre activos tokenizados y cómo llevarlos al mercado dentro del marco regulatorio.",
     audience: "Perfiles de ADE, marketing, consultoría y emprendimiento. Sin requisitos técnicos.",
-    prerequisites: "Recomendado: módulos 01, 02 y 06 de Fundamentals.",
+    prerequisites: "Recomendado: Money & Bitcoin, Blockchain y Tokenization de Fundamentals.",
     reviewed: REVIEWED,
     outcomes: [
       "Decidir con un marco objetivo si un problema necesita una blockchain",
@@ -298,7 +359,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "El itinerario jurídico: MiCA título a título, el nuevo paquete antiblanqueo europeo, la clasificación de tokens y la hoja de ruta para obtener una licencia de proveedor de servicios. Con el foco puesto en España y la CNMV.",
     audience: "Estudiantes de Derecho, ADE y perfiles de compliance.",
-    prerequisites: "Módulo 07 · Regulación de Fundamentals.",
+    prerequisites: "Regulation, de Fundamentals.",
     reviewed: REVIEWED,
     outcomes: [
       "Localizar en MiCA la obligación aplicable a un caso concreto",

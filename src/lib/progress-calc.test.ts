@@ -8,6 +8,8 @@ import {
   completedTrackSlugs,
   stageKey,
   TRACK_POINTS,
+  LEGACY_FUNDAMENTALS,
+  legacyCompletions,
 } from "./progress-calc";
 
 /** Todas las claves de etapa de un itinerario. */
@@ -75,7 +77,7 @@ describe("isFundamentalsComplete", () => {
       false,
     );
   });
-  it("true con los 8 módulos", () => {
+  it("true con todos los módulos", () => {
     expect(isFundamentalsComplete(modules.map((m) => m.slug))).toBe(true);
   });
 });
@@ -85,7 +87,7 @@ describe("badgesFor", () => {
     expect(badgesFor(new Set(), new Set())).toHaveLength(0);
   });
 
-  it("badge de Fundamentals al completar los 8 módulos", () => {
+  it("badge de Fundamentals al completar todos los módulos", () => {
     const badges = badgesFor(new Set(modules.map((m) => m.slug)), new Set());
     expect(badges.some((b) => b.id === "cert-fundamentals")).toBe(true);
   });
@@ -102,5 +104,31 @@ describe("badgesFor", () => {
     const t = tracks[0];
     const partial = allStages(t.slug).slice(0, -1);
     expect(badgesFor(new Set(), new Set(partial))).toHaveLength(0);
+  });
+});
+
+describe("temario anterior a la ampliación", () => {
+  const before = new Date("2026-06-01T00:00:00Z");
+  const after = new Date("2027-01-01T00:00:00Z");
+  const rows = (slugs: string[], kind: string, at: Date) => slugs.map((slug) => ({ kind, slug, completedAt: at }));
+
+  it("conserva Fundamentals a quien completó los 8 módulos originales antes de la fecha", () => {
+    const legacy = legacyCompletions(rows(LEGACY_FUNDAMENTALS, "module", before));
+    expect(legacy.fundamentals).toBe(true);
+    expect(isFundamentalsComplete(LEGACY_FUNDAMENTALS, legacy)).toBe(true);
+  });
+
+  it("no lo concede si los completó después de la ampliación", () => {
+    const legacy = legacyCompletions(rows(LEGACY_FUNDAMENTALS, "module", after));
+    expect(legacy.fundamentals).toBe(false);
+    expect(isFundamentalsComplete(LEGACY_FUNDAMENTALS, legacy)).toBe(false);
+  });
+
+  it("conserva un itinerario completado con sus 4 etapas originales", () => {
+    const stages = [0, 1, 2, 3].map((i) => stageKey("defi", i));
+    const legacy = legacyCompletions(rows(stages, "stage", before));
+    expect(legacy.tracks).toEqual(["defi"]);
+    expect(completedTrackSlugs(stages, legacy)).toContain("defi");
+    expect(computePoints([], stages, legacy)).toBe(TRACK_POINTS);
   });
 });

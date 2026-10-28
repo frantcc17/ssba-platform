@@ -18,6 +18,10 @@
 
 import { moduleSubtopics, trackSubtopics } from "./academy-subtopics";
 import { moduleInfo, trackInfo } from "./academy-public";
+import { caseStudies } from "./academy-content/case-studies";
+import { lessonDidactics } from "./academy-content/didactics";
+import { withExtraLessons } from "./academy-content/extra-lessons";
+import { newModules } from "./academy-content/modules";
 
 export type ModuleConcept = { term: string; definition: string };
 
@@ -2358,16 +2362,59 @@ const baseTracks: BaseTrack[] = [
  * Subtemas y ramificaciones de cada lección/etapa (en `academy-subtopics.ts`
  * para no hacer este archivo inmanejable), indexados por slug y posición.
  */
-export const modules: Module[] = baseModules.map((m) => {
-  const { lessons: summaries, ...info } = moduleInfo[m.slug];
+/** Orden de los módulos de Fundamentals: de lo conceptual a lo práctico. */
+const MODULE_ORDER = [
+  "money-bitcoin",
+  "cryptography",
+  "blockchain",
+  "custody",
+  "ethereum",
+  "smart-contracts",
+  "scaling",
+  "ecosystems",
+  "defi",
+  "tokenization",
+  "regulation",
+  "building",
+];
+
+/** Duración de los módulos del currículo base tras añadir sus lecciones nuevas. */
+const DURATION: Record<string, string> = {
+  "money-bitcoin": "4 h",
+  blockchain: "4 h",
+  ethereum: "4 h",
+  "smart-contracts": "4 h",
+  defi: "5 h",
+  tokenization: "4 h",
+  regulation: "4 h",
+  building: "6 h",
+};
+
+/** Puntos de Passport de los módulos nuevos (los del currículo base no cambian). */
+const NEW_MODULE_POINTS = 10;
+
+const allModules: BaseModule[] = [
+  ...baseModules,
+  ...newModules.map((m) => ({ ...m, number: 0, points: NEW_MODULE_POINTS })),
+];
+
+export const modules: Module[] = MODULE_ORDER.map((slug, i) => {
+  const m = allModules.find((x) => x.slug === slug);
+  if (!m) throw new Error(`Módulo «${slug}» no encontrado`);
+  const { lessons: summaries, ...info } = moduleInfo[slug];
+  const lessons = m.lessons.map((l, idx) => ({
+    ...l,
+    ...lessonDidactics[slug]?.[l.title],
+    summary: l.summary ?? summaries?.[l.title],
+    subtopics: moduleSubtopics[slug]?.[idx] ?? l.subtopics,
+  }));
   return {
     ...m,
     ...info,
-    lessons: m.lessons.map((l, i) => ({
-      ...l,
-      summary: l.summary ?? summaries?.[l.title],
-      subtopics: moduleSubtopics[m.slug]?.[i] ?? l.subtopics,
-    })),
+    number: i + 1,
+    duration: DURATION[slug] ?? m.duration,
+    caseStudy: m.caseStudy ?? caseStudies[slug],
+    lessons: withExtraLessons(slug, lessons),
   };
 });
 

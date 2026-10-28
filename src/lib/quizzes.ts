@@ -3,6 +3,7 @@
  * Un aprobado (≥ 70 %) marca el módulo como completado en el Passport.
  */
 import { extraQuizzes } from "./quizzes-bank";
+import { newQuizzes } from "./quizzes-new";
 
 export type QuizQuestion = {
   q: string;
@@ -345,9 +346,9 @@ function shuffled(question: QuizQuestion): QuizQuestion {
 
 /** Examen completo de cada módulo: preguntas base + banco ampliado. */
 export const quizzes: Record<string, QuizQuestion[]> = Object.fromEntries(
-  [...new Set([...Object.keys(baseQuizzes), ...Object.keys(extraQuizzes)])].map((slug) => [
+  [...new Set([...Object.keys(baseQuizzes), ...Object.keys(extraQuizzes), ...Object.keys(newQuizzes)])].map((slug) => [
     slug,
-    [...(baseQuizzes[slug] ?? []), ...(extraQuizzes[slug] ?? [])],
+    [...(baseQuizzes[slug] ?? []), ...(extraQuizzes[slug] ?? []), ...(newQuizzes[slug] ?? [])],
   ]),
 );
 

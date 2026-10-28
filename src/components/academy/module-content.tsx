@@ -42,6 +42,8 @@ export async function ModuleContent({
         <span className="rounded-full bg-slate-100 px-3 py-1 text-navy">
           🏅 +{m.points} pts Passport
         </span>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-navy">📊 {m.level}</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-500">Revisado: {m.reviewed}</span>
       </div>
 
       <CourseCover kind="module" slug={m.slug} className="mb-6" />
@@ -83,6 +85,18 @@ export async function ModuleContent({
           </li>
         ))}
       </ul>
+
+      {m.caseStudy && (
+        <section className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-vermilion">Caso de estudio</p>
+          <h2 className="mt-1 font-display text-xl font-semibold text-navy">{m.caseStudy.title}</h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-700">
+            {m.caseStudy.content.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </section>
+      )}
 
       <LessonVideo url={m.videoUrl} videos={m.videos} title={m.title} />
 

@@ -22,13 +22,24 @@ export function Bibliography({ entries }: { entries: BibliographyEntry[] }) {
                   {e.title}
                 </a>
                 . <span className="text-slate-500">{e.publisher}.</span>
+                {e.required && (
+                  <span className="ml-2 rounded bg-amber/20 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-navy">
+                    Lectura obligatoria
+                  </span>
+                )}
+                {e.tier && (
+                  <span className="ml-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Fuente {e.tier}
+                  </span>
+                )}
+                {e.note && <span className="mt-0.5 block text-xs text-slate-500">{e.note}</span>}
               </span>
             </li>
           ))}
         </ol>
         <p className="mt-4 text-xs text-slate-400">
-          Los enlaces llevan a fuentes primarias y a material formativo de referencia
-          (Cyfrin Updraft, Chainlink, Alchemy). Contenido revisado a 2026.
+          Los enlaces llevan a fuentes primarias, normativa oficial, trabajos académicos y
+          material formativo de referencia. Las cifras de mercado indican siempre su fecha.
         </p>
       </Collapsible>
     </section>

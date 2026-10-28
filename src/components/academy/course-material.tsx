@@ -1,9 +1,10 @@
-import type { ModuleConcept, Perspective, Subtopic } from "@/lib/academy";
+import type { LessonSection, ModuleConcept, Perspective, TrackProject } from "@/lib/academy";
 import { Collapsible, Paragraphs, SubtopicTree } from "@/components/academy/collapsible";
 import { ExpandAll } from "@/components/academy/expand-all";
 import { PerspectivesSection } from "@/components/academy/perspectives-section";
+import { GuidingQuestion, LessonParts, ProjectBrief } from "@/components/academy/lesson-parts";
 
-type Unit = { title: string; content: string[]; subtopics?: Subtopic[] };
+type Unit = Omit<LessonSection, "summary"> & { project?: TrackProject };
 
 /**
  * Material de un módulo o itinerario, todo desplegable: perspectivas,
@@ -77,7 +78,10 @@ export function CourseMaterial({
               hint={u.subtopics?.length ? `${u.subtopics.length} subtemas` : undefined}
               defaultOpen={i === 0}
             >
+              {u.question && <GuidingQuestion text={u.question} />}
               <Paragraphs items={u.content} />
+              <LessonParts unit={u} />
+              {u.project && <ProjectBrief project={u.project} />}
               {u.subtopics && u.subtopics.length > 0 && (
                 <div className="mt-6">
                   <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">

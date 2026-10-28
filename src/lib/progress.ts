@@ -8,6 +8,7 @@ import {
   isFundamentalsComplete,
   badgesFor,
   completedTrackSlugs,
+  legacyCompletions,
   stageKey,
 } from "./progress-calc";
 import type { Passport } from "@/types";
@@ -23,7 +24,7 @@ export type Progress = {
   trackCount: number;
   points: number;
   passport: Passport;
-  /** Los 8 módulos de Fundamentals completados. */
+  /** Fundamentals completado (o el temario anterior, antes de la ampliación). */
   fundamentalsComplete: boolean;
 };
 
@@ -47,7 +48,7 @@ export async function getProgress(email?: string | null): Promise<Progress> {
 
   const rows = await prisma.lessonProgress.findMany({
     where: { userId: user.id },
-    select: { kind: true, slug: true },
+    select: { kind: true, slug: true, completedAt: true },
   });
 
   const moduleSlugs = new Set(
@@ -56,10 +57,11 @@ export async function getProgress(email?: string | null): Promise<Progress> {
   const stageSlugs = new Set(
     rows.filter((r) => r.kind === "stage").map((r) => r.slug),
   );
-  const trackSlugs = new Set(completedTrackSlugs(stageSlugs));
+  const legacy = legacyCompletions(rows);
+  const trackSlugs = new Set(completedTrackSlugs(stageSlugs, legacy));
 
-  const points = computePoints(moduleSlugs, stageSlugs);
-  const fundamentalsComplete = isFundamentalsComplete(moduleSlugs);
+  const points = computePoints(moduleSlugs, stageSlugs, legacy);
+  const fundamentalsComplete = isFundamentalsComplete(moduleSlugs, legacy);
 
   return {
     moduleSlugs,
@@ -73,7 +75,7 @@ export async function getProgress(email?: string | null): Promise<Progress> {
       userId: user.id,
       level: levelFor(points),
       points,
-      badges: badgesFor(moduleSlugs, stageSlugs),
+      badges: badgesFor(moduleSlugs, stageSlugs, undefined, legacy),
     },
   };
 }

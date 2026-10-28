@@ -22,6 +22,10 @@ type CoverKey =
   | "track:token-engineering"
   | "track:business"
   | "track:legal"
+  | "module:cryptography"
+  | "module:custody"
+  | "module:scaling"
+  | "module:ecosystems"
   | "course:fundamentals";
 
 const P = {
@@ -393,6 +397,166 @@ const covers: Record<CoverKey, (id: string) => React.ReactNode> = {
     </Frame>
   ),
 
+  // Cryptography · hash → firma → Merkle → poscuántica.
+  "module:cryptography": (id) => (
+    <Frame id={id} accent={P.cyan} accent2={P.violetDeep} caption="HASH · FIRMA DIGITAL · ÁRBOL DE MERKLE"
+      label="Un texto que entra en una función hash y sale como huella, junto a una llave y un candado y un árbol de Merkle">
+      {/* Entrada → hash → huella */}
+      <g transform="translate(30 62)">
+        <rect width="92" height="34" rx="8" fill={P.white} fillOpacity="0.08" stroke={P.white} strokeOpacity="0.2" />
+        <text x="46" y="22" textAnchor="middle" fontSize="13" fill={P.white} style={mono}>«SSBA»</text>
+      </g>
+      <Arrow id={`${id}-1`} x1={128} y1={79} x2={160} y2={79} color={P.cyan} />
+      <g transform="translate(166 58)">
+        <rect width="78" height="42" rx="10" fill={P.cyan} fillOpacity="0.18" stroke={P.cyan} strokeWidth="2" />
+        <text x="39" y="26" textAnchor="middle" fontSize="11" fontWeight="700" fill={P.cyan} style={mono}>SHA-256</text>
+      </g>
+      <Arrow id={`${id}-2`} x1={250} y1={79} x2={282} y2={79} color={P.cyan} />
+      <text x="290" y="84" fontSize="12" fill={P.cyan} style={mono}>3f9a…c41e</text>
+      {/* Llave y candado */}
+      <g transform="translate(70 170)">
+        <circle r="18" fill="none" stroke={P.amber} strokeWidth="5" />
+        <path d="M18 0 H74 M58 0 V14 M70 0 V10" stroke={P.amber} strokeWidth="5" strokeLinecap="round" />
+      </g>
+      <g transform="translate(190 160)">
+        <path d="M-16 -4 V-18 A16 16 0 0 1 16 -18 V-4" fill="none" stroke={P.white} strokeOpacity="0.8" strokeWidth="4" />
+        <rect x="-24" y="-6" width="48" height="40" rx="6" fill={P.white} fillOpacity="0.85" />
+        <circle cy="12" r="5" fill={P.navy} />
+      </g>
+      {/* Árbol de Merkle */}
+      <g stroke={P.violet} strokeWidth="2" strokeOpacity="0.7">
+        <line x1="380" y1="128" x2="340" y2="168" />
+        <line x1="380" y1="128" x2="420" y2="168" />
+        <line x1="340" y1="168" x2="320" y2="206" />
+        <line x1="340" y1="168" x2="360" y2="206" />
+        <line x1="420" y1="168" x2="400" y2="206" />
+        <line x1="420" y1="168" x2="440" y2="206" />
+      </g>
+      {(
+        [
+          [380, 128, P.violet],
+          [340, 168, P.violet],
+          [420, 168, P.violet],
+          [320, 206, P.cyan],
+          [360, 206, P.cyan],
+          [400, 206, P.amber],
+          [440, 206, P.cyan],
+        ] as const
+      ).map(([x, y, c], i) => (
+        <rect key={i} x={x - 11} y={y - 9} width="22" height="18" rx="4" fill={P.navy} stroke={c} strokeWidth="2" />
+      ))}
+    </Frame>
+  ),
+
+  // Wallets & Custody · tipos de wallet → semilla → multisig → custodia.
+  "module:custody": (id) => (
+    <Frame id={id} accent={P.amber} accent2={P.cyan} caption="TUS CLAVES · TU SEMILLA · TU CUSTODIA"
+      label="Una hardware wallet que pide confirmar una transacción, una tarjeta con las palabras de la frase semilla y la puerta de una cámara acorazada">
+      {/* Hardware wallet */}
+      <g transform="translate(46 60)">
+        <rect width="120" height="150" rx="18" fill="#1b2a4a" stroke={P.white} strokeOpacity="0.25" strokeWidth="2" />
+        <rect x="14" y="16" width="92" height="62" rx="6" fill="#0a1428" />
+        <text x="60" y="40" textAnchor="middle" fontSize="10" fill={P.white} fillOpacity="0.8" style={mono}>¿Enviar</text>
+        <text x="60" y="56" textAnchor="middle" fontSize="10" fill={P.amber} style={mono}>0,5 BTC?</text>
+        <circle cx="38" cy="112" r="14" fill={P.vermilion} fillOpacity="0.85" />
+        <circle cx="82" cy="112" r="14" fill={P.green} fillOpacity="0.85" />
+        <path d="M76 112 l5 5 l9 -10" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      </g>
+      {/* Frase semilla */}
+      <g transform="translate(192 70)">
+        <rect width="128" height="132" rx="8" fill="#f4f1ea" />
+        {["1 abeja", "2 rumbo", "3 tela", "4 nube", "5 ola", "6 faro"].map((w, i) => (
+          <text key={w} x={14 + (i % 2) * 58} y={30 + Math.floor(i / 2) * 34} fontSize="11" fill={P.navy} style={mono}>
+            {w}
+          </text>
+        ))}
+      </g>
+      {/* Cámara acorazada */}
+      <g transform="translate(396 134)">
+        <rect x="-52" y="-62" width="104" height="124" rx="10" fill={P.amber} fillOpacity="0.14" stroke={P.amber} strokeWidth="3" />
+        <circle r="30" fill="none" stroke={P.amber} strokeWidth="4" />
+        {[0, 90, 180, 270].map((a) => (
+          <line key={a} x1="0" y1="0" x2={26 * Math.cos((a * Math.PI) / 180)} y2={26 * Math.sin((a * Math.PI) / 180)} stroke={P.amber} strokeWidth="3" />
+        ))}
+        <circle r="7" fill={P.amber} />
+      </g>
+    </Frame>
+  ),
+
+  // Scaling & Interoperability · rollups → blobs → puentes → mensajería.
+  "module:scaling": (id) => (
+    <Frame id={id} accent={P.violet} accent2={P.cyan} caption="ROLLUPS · BLOBS · PUENTES"
+      label="Varias capas 2 apiladas sobre la capa base de Ethereum y un puente que conecta con otra cadena">
+      {/* L1 y L2 */}
+      <Slab cx={150} cy={190} w={110} d={50} t={18} top="#5a49b8" side="#3f3290" front="#34297a" />
+      <text x="150" y="196" textAnchor="middle" fontSize="11" fill={P.white} style={mono}>L1</text>
+      {(
+        [
+          [100, 140, "#8ae6eb", "#3fb8c0", "#2a8d94"],
+          [200, 140, "#c9bbff", "#a48bff", "#7c5cff"],
+          [150, 96, "#ffcf7a", "#ffb020", "#c98a12"],
+        ] as const
+      ).map(([cx, cy, top, side, front], i) => (
+        <g key={i}>
+          <Slab cx={cx} cy={cy} w={46} d={24} t={12} top={top} side={side} front={front} />
+          <text x={cx} y={cy + 4} textAnchor="middle" fontSize="9" fill={P.navy} style={mono}>L2</text>
+        </g>
+      ))}
+      {/* Blobs */}
+      {[86, 118, 150, 182, 214].map((x, i) => (
+        <circle key={x} cx={x} cy={i % 2 ? 226 : 221} r="4.5" fill={P.cyan} fillOpacity={0.4 + i * 0.1} />
+      ))}
+      {/* Puente hacia otra cadena */}
+      <path d="M270 150 Q 335 70, 400 150" fill="none" stroke={P.white} strokeOpacity="0.7" strokeWidth="4" />
+      {[290, 312, 335, 358, 380].map((x) => {
+        // Altura del arco en x (curva cuadrática con vértice en 335).
+        const t = (x - 270) / 130;
+        const y = (1 - t) * (1 - t) * 150 + 2 * (1 - t) * t * 70 + t * t * 150;
+        return <line key={x} x1={x} y1={y} x2={x} y2="150" stroke={P.white} strokeOpacity="0.35" strokeWidth="2" />;
+      })}
+      <line x1="262" y1="150" x2="410" y2="150" stroke={P.white} strokeOpacity="0.5" strokeWidth="3" />
+      <Cube cx={438} cy={150} a={26} top="#8ae6eb" left="#3fb8c0" right="#2a8d94" />
+    </Frame>
+  ),
+
+  // Beyond Ethereum · Solana → appchains → Bitcoin → permisionadas → evaluación.
+  "module:ecosystems": (id) => (
+    <Frame id={id} accent={P.green} accent2={P.violetDeep} caption="SOLANA · COSMOS · POLKADOT · BITCOIN · PERMISIONADAS"
+      label="Varias constelaciones de nodos de colores distintos, cada una un ecosistema, conectadas entre sí">
+      <g stroke={P.white} strokeOpacity="0.25" strokeWidth="2" strokeDasharray="4 5">
+        <line x1="110" y1="92" x2="250" y2="70" />
+        <line x1="250" y1="70" x2="380" y2="104" />
+        <line x1="170" y1="186" x2="250" y2="70" />
+        <line x1="330" y1="190" x2="170" y2="186" />
+        <line x1="330" y1="190" x2="380" y2="104" />
+      </g>
+      {(
+        [
+          [110, 92, P.green, 6],
+          [250, 70, P.violet, 5],
+          [380, 104, P.btc, 4],
+          [170, 186, P.cyan, 5],
+          [330, 190, P.euBlue, 4],
+        ] as const
+      ).map(([cx, cy, c, n], k) => (
+        <g key={k}>
+          {Array.from({ length: n }, (_, i) => {
+            const a = (i / n) * Math.PI * 2;
+            const x = cx + 34 * Math.cos(a);
+            const y = cy + 26 * Math.sin(a);
+            return (
+              <g key={i}>
+                <line x1={cx} y1={cy} x2={x} y2={y} stroke={c} strokeOpacity="0.45" strokeWidth="1.5" />
+                <circle cx={x} cy={y} r="4.5" fill={c} fillOpacity="0.85" />
+              </g>
+            );
+          })}
+          <circle cx={cx} cy={cy} r="11" fill={P.navy} stroke={c} strokeWidth="3" />
+        </g>
+      ))}
+    </Frame>
+  ),
+
   // Itinerario Developer · Solidity → Foundry → DeFi → Security.
   "track:developer": (id) => (
     <Frame id={id} accent={P.cyan} accent2={P.green} caption="SOLIDITY → FOUNDRY → DEFI → SECURITY"
@@ -540,18 +704,18 @@ const covers: Record<CoverKey, (id: string) => React.ReactNode> = {
     </Frame>
   ),
 
-  // Curso Blockchain Fundamentals: el recorrido de los 8 módulos.
+  // Curso Blockchain Fundamentals: el recorrido de los 12 módulos.
   "course:fundamentals": (id) => (
-    <Frame id={id} accent={P.vermilion} accent2={P.cyan} caption="8 MÓDULOS · DE CERO A CONSTRUIR"
-      label="Un camino con los ocho módulos de Blockchain Fundamentals, desde el dinero y Bitcoin hasta construir tu primera dApp">
+    <Frame id={id} accent={P.vermilion} accent2={P.cyan} caption="12 MÓDULOS · DE CERO A CONSTRUIR"
+      label="Un camino con los doce módulos de Blockchain Fundamentals, desde el dinero y Bitcoin hasta construir tu primera dApp">
       <path d="M40 200 C 110 200, 90 120, 160 120 S 230 190, 290 170 S 340 70, 440 66"
         fill="none" stroke={P.white} strokeOpacity="0.25" strokeWidth="3" strokeDasharray="2 8" strokeLinecap="round" />
-      {[[40, 200], [96, 168], [160, 120], [216, 160], [282, 172], [330, 120], [384, 80], [440, 66]].map(([x, y], i) => {
-        const c = [P.btc, P.cyan, P.violet, P.cyan, P.violet, P.vermilion, P.gold, P.green][i];
+      {[[40, 200], [76, 190], [106, 162], [138, 126], [172, 124], [204, 148], [236, 170], [270, 174], [304, 156], [334, 116], [384, 80], [440, 66]].map(([x, y], i) => {
+        const c = [P.btc, P.cyan, P.cyan, P.amber, P.violet, P.cyan, P.violet, P.green, P.violet, P.vermilion, P.gold, P.green][i];
         return (
           <g key={i}>
-            <circle cx={x} cy={y} r="17" fill={P.navy} stroke={c} strokeWidth="3" />
-            <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill={c} style={mono}>
+            <circle cx={x} cy={y} r="14" fill={P.navy} stroke={c} strokeWidth="2.5" />
+            <text x={x} y={y + 3.5} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={c} style={mono}>
               {String(i + 1).padStart(2, "0")}
             </text>
           </g>

@@ -54,3 +54,29 @@ describe("ficha pública", () => {
     }
   });
 });
+
+describe("plantilla didáctica", () => {
+  it("cada lección de Fundamentals tiene pregunta guía, práctica y errores frecuentes", () => {
+    for (const m of modules) {
+      for (const l of m.lessons) {
+        const where = `${m.slug} · ${l.title}`;
+        expect(l.question, where).toBeTruthy();
+        expect(l.practice?.length, where).toBeGreaterThan(0);
+        expect(l.mistakes?.length, where).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("cada módulo tiene caso de estudio y entre 4 y 7 lecciones", () => {
+    for (const m of modules) {
+      expect(m.caseStudy?.content.length, m.slug).toBeGreaterThan(0);
+      expect(m.lessons.length, m.slug).toBeGreaterThanOrEqual(4);
+      expect(m.lessons.length, m.slug).toBeLessThanOrEqual(7);
+    }
+  });
+
+  it("Fundamentals tiene 12 módulos numerados en orden", () => {
+    expect(modules.map((m) => m.number)).toEqual(modules.map((_, i) => i + 1));
+    expect(modules).toHaveLength(12);
+  });
+});
