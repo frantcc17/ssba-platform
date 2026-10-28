@@ -25,6 +25,11 @@ import { newModules } from "./academy-content/modules";
 import { stageDidactics } from "./academy-content/track-didactics";
 import { extraStages } from "./academy-content/track-extra-stages";
 import { newTracks } from "./academy-content/tracks";
+import { deepSubtopics } from "./academy-content/deep";
+
+/** Sustituye los subtemas de una lección o etapa por su versión desarrollada, si existe. */
+const withDeep = <T extends { title: string; subtopics?: Subtopic[] }>(slug: string, units: T[]): T[] =>
+  units.map((u) => ({ ...u, subtopics: deepSubtopics[slug]?.[u.title] ?? u.subtopics }));
 
 export type ModuleConcept = { term: string; definition: string };
 
@@ -2417,7 +2422,7 @@ export const modules: Module[] = MODULE_ORDER.map((slug, i) => {
     number: i + 1,
     duration: DURATION[slug] ?? m.duration,
     caseStudy: m.caseStudy ?? caseStudies[slug],
-    lessons: withExtraLessons(slug, lessons),
+    lessons: withDeep(slug, withExtraLessons(slug, lessons)),
   };
 });
 
@@ -2425,14 +2430,14 @@ export const tracks: Track[] = [...baseTracks, ...newTracks].map((t) => ({
   ...t,
   ...trackInfo[t.slug],
   // Las etapas nuevas van al final: el progreso se guarda por índice de etapa.
-  stages: [
+  stages: withDeep(t.slug, [
     ...t.stages.map((st, i) => ({
       ...st,
       ...stageDidactics[t.slug]?.[st.title],
       subtopics: trackSubtopics[t.slug]?.[i] ?? st.subtopics,
     })),
     ...(extraStages[t.slug] ?? []),
-  ],
+  ]),
 }));
 
 export const certifications: Certification[] = [

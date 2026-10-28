@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { modules, tracks, type Subtopic } from "./academy";
+import { deepSubtopics } from "./academy-content/deep";
 
 const titles = (items: Subtopic[]): string[] =>
   items.flatMap((s) => [s.title, ...titles(s.branches ?? [])]);
@@ -97,6 +98,27 @@ describe("itinerarios", () => {
         expect(st.question, where).toBeTruthy();
         expect(st.practice?.length, where).toBeGreaterThan(0);
         expect(st.mistakes?.length, where).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe("subtemas desarrollados", () => {
+  it("cada bloque corresponde a una lección o etapa existente", () => {
+    for (const [slug, byTitle] of Object.entries(deepSubtopics)) {
+      const units = [...modules, ...tracks].find((c) => c.slug === slug);
+      expect(units, slug).toBeTruthy();
+      const titles = "lessons" in units! ? units.lessons.map((l) => l.title) : units!.stages.map((st) => st.title);
+      for (const title of Object.keys(byTitle)) expect(titles, `${slug} · ${title}`).toContain(title);
+    }
+  });
+
+  it("los subtemas desarrollados tienen al menos 4 conceptos y 2 párrafos de media", () => {
+    for (const [slug, byTitle] of Object.entries(deepSubtopics)) {
+      for (const [title, subs] of Object.entries(byTitle)) {
+        expect(subs.length, `${slug} · ${title}`).toBeGreaterThanOrEqual(4);
+        const paragraphs = subs.reduce((n, x) => n + x.content.length, 0);
+        expect(paragraphs / subs.length, `${slug} · ${title}`).toBeGreaterThanOrEqual(2);
       }
     }
   });
