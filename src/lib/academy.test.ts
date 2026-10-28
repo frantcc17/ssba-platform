@@ -37,3 +37,20 @@ describe("temario desplegable", () => {
     }
   });
 });
+
+describe("ficha pública", () => {
+  it("cada módulo e itinerario tiene descripción, perfil, requisitos y 4+ objetivos", () => {
+    for (const c of [...modules, ...tracks]) {
+      expect(c.description.length, c.slug).toBeGreaterThan(80);
+      expect(c.audience.length, c.slug).toBeGreaterThan(0);
+      expect(c.prerequisites.length, c.slug).toBeGreaterThan(0);
+      expect(c.outcomes.length, c.slug).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it("cada lección de Fundamentals tiene su resumen de una línea", () => {
+    for (const m of modules) {
+      for (const l of m.lessons) expect(l.summary, `${m.slug} · ${l.title}`).toBeTruthy();
+    }
+  });
+});

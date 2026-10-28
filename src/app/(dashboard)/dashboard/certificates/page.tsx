@@ -1,7 +1,7 @@
 import { auth } from "@/auth";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { getProgress } from "@/lib/progress";
-import { certifications, tracks } from "@/lib/academy";
+import { certifications, modules, tracks } from "@/lib/academy";
 
 export default async function Page() {
   const session = await auth();
@@ -13,7 +13,7 @@ export default async function Page() {
     const c = certifications.find((x) => x.slug === "fundamentals");
     earned.push({
       title: c?.title ?? "SSBA Blockchain Fundamentals",
-      detail: "8/8 módulos completados",
+      detail: `${modules.length}/${modules.length} módulos completados`,
       points: c?.points ?? 80,
     });
   }

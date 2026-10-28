@@ -5,7 +5,7 @@ import { quizzes, getQuiz, getPublicQuiz, gradeQuiz, PASS_RATIO } from "./quizze
 describe("quizzes", () => {
   it("hay un test para cada módulo de Fundamentals", () => {
     for (const m of modules) {
-      expect(getQuiz(m.slug).length, `módulo ${m.slug}`).toBeGreaterThanOrEqual(3);
+      expect(getQuiz(m.slug).length, `módulo ${m.slug}`).toBeGreaterThanOrEqual(8);
     }
   });
 

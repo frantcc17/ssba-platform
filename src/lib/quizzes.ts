@@ -2,6 +2,8 @@
  * Tests de autoevaluación de Blockchain Fundamentals.
  * Un aprobado (≥ 70 %) marca el módulo como completado en el Passport.
  */
+import { extraQuizzes } from "./quizzes-bank";
+
 export type QuizQuestion = {
   q: string;
   options: string[];
@@ -13,7 +15,7 @@ export type QuizQuestion = {
 /** Nota mínima para aprobar (fracción de aciertos). */
 export const PASS_RATIO = 0.7;
 
-export const quizzes: Record<string, QuizQuestion[]> = {
+const baseQuizzes: Record<string, QuizQuestion[]> = {
   "money-bitcoin": [
     {
       q: "¿Qué problema resuelve Bitcoin que el dinero digital anterior no podía sin un intermediario?",
@@ -340,6 +342,14 @@ function shuffled(question: QuizQuestion): QuizQuestion {
     answer: order.indexOf(question.answer),
   };
 }
+
+/** Examen completo de cada módulo: preguntas base + banco ampliado. */
+export const quizzes: Record<string, QuizQuestion[]> = Object.fromEntries(
+  [...new Set([...Object.keys(baseQuizzes), ...Object.keys(extraQuizzes)])].map((slug) => [
+    slug,
+    [...(baseQuizzes[slug] ?? []), ...(extraQuizzes[slug] ?? [])],
+  ]),
+);
 
 const shuffledQuizzes: Record<string, QuizQuestion[]> = Object.fromEntries(
   Object.entries(quizzes).map(([slug, qs]) => [slug, qs.map(shuffled)]),

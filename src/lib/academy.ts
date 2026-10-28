@@ -17,10 +17,14 @@
  */
 
 import { moduleSubtopics, trackSubtopics } from "./academy-subtopics";
+import { moduleInfo, trackInfo } from "./academy-public";
 
 export type ModuleConcept = { term: string; definition: string };
 
 export type ModuleQuote = { text: string; author: string; source: string };
+
+/** Nivel de confianza de una fuente (ver política de fuentes). */
+export type SourceTier = "primaria" | "normativa" | "académica" | "industria";
 
 export type BibliographyEntry = {
   title: string;
@@ -28,7 +32,14 @@ export type BibliographyEntry = {
   year: number | string;
   publisher: string;
   url: string;
+  tier?: SourceTier;
+  /** Lectura obligatoria del módulo (el resto es ampliación). */
+  required?: boolean;
+  /** Por qué leerla, en una línea. */
+  note?: string;
 };
+
+export type Level = "Intro" | "Intermedio" | "Avanzado";
 
 /**
  * Un mismo tema visto desde una disciplina distinta. Todo módulo/itinerario
@@ -50,8 +61,46 @@ export type Perspective = { lens: PerspectiveLens; text: string };
  */
 export type Subtopic = { title: string; content: string[]; branches?: Subtopic[] };
 
-/** Un tema del temario desarrollado a fondo: no un título suelto, sino la clase en sí. */
-export type LessonSection = { title: string; content: string[]; subtopics?: Subtopic[] };
+/**
+ * Un tema del temario desarrollado a fondo, con la plantilla didáctica:
+ * pregunta guía → explicación (`content`) → práctica en la cadena → errores
+ * frecuentes. Los subtemas permiten profundizar.
+ */
+export type LessonSection = {
+  title: string;
+  /** Una línea para la ficha pública. */
+  summary?: string;
+  /** Problema real que la lección resuelve. */
+  question?: string;
+  content: string[];
+  /** Ejemplo resuelto paso a paso. */
+  example?: { title: string; steps: string[] };
+  /** Práctica de 10-15 minutos con herramientas reales. */
+  practice?: string[];
+  /** Confusiones típicas, cada una con su aclaración. */
+  mistakes?: string[];
+  subtopics?: Subtopic[];
+};
+
+/** Caso real analizado desde las cinco perspectivas. */
+export type CaseStudy = { title: string; content: string[] };
+
+/** Proyecto final de un itinerario, evaluado con rúbrica. */
+export type TrackProject = {
+  brief: string;
+  deliverable: string;
+  rubric: { criterion: string; excellent: string }[];
+};
+
+/** Datos de la ficha pública comunes a módulos e itinerarios. */
+type PublicInfo = {
+  level: Level;
+  description: string;
+  audience: string;
+  prerequisites: string;
+  /** Mes y año de la última revisión. */
+  reviewed: string;
+};
 
 /** Vídeo de apoyo (YouTube, enlace normal) publicado por una empresa o institución reconocida. */
 export type SupportVideo = {
@@ -61,7 +110,7 @@ export type SupportVideo = {
   lang: "es" | "en";
 };
 
-export type Module = {
+export type Module = PublicInfo & {
   slug: string;
   number: number;
   title: string;
@@ -86,13 +135,18 @@ export type Module = {
   /** Vídeos de apoyo de empresas/instituciones del sector, en español cuando existe. */
   videos: SupportVideo[];
   bibliography: BibliographyEntry[];
+  caseStudy?: CaseStudy;
 };
 
-export type Track = {
+/** Etapa de un itinerario: `detail` es el resumen corto, `content` la clase desarrollada. */
+export type TrackStage = Omit<LessonSection, "summary"> & { detail: string; project?: TrackProject };
+
+export type Track = PublicInfo & {
   slug: string;
   title: string;
   tagline: string;
-  level: "Intro" | "Intermedio" | "Avanzado";
+  /** Horas estimadas. */
+  hours: number;
   /** Nota de procedencia del contenido. */
   sources: string;
   /** Desarrollo del itinerario, 3-4 párrafos. */
@@ -101,8 +155,7 @@ export type Track = {
   perspectives: Perspective[];
   concepts: ModuleConcept[];
   quote?: ModuleQuote;
-  /** Etapas del temario: `detail` es el resumen corto (checklist), `content` la clase desarrollada. */
-  stages: { title: string; detail: string; content: string[]; subtopics?: Subtopic[] }[];
+  stages: TrackStage[];
   /** Al terminar el itinerario sabrás. */
   outcomes: string[];
   videoUrl: string | null;
@@ -117,9 +170,15 @@ export type Certification = {
   requirement: string;
   points: number;
   partner?: string;
+  /** Se registra en blockchain con Smart Degrees (el resto, más adelante). */
+  onChain?: boolean;
 };
 
-const baseModules: Module[] = [
+/** Lo que se escribe en el currículo base; la ficha pública vive en academy-public.ts. */
+type BaseModule = Omit<Module, keyof PublicInfo>;
+type BaseTrack = Omit<Track, keyof PublicInfo | "hours">;
+
+const baseModules: BaseModule[] = [
   {
     slug: "money-bitcoin",
     number: 1,
@@ -142,7 +201,7 @@ const baseModules: Module[] = [
       },
       {
         lens: "Legal",
-        text: "En la Unión Europea, MiCA no le da a Bitcoin un régimen propio: al no estar referenciado a ningún activo ni emitido por nadie, cae en la categoría residual de «otros criptoactivos», con obligaciones ligeras de white paper y ninguna obligada a un emisor porque, sencillamente, no lo hay. Eso simplifica su encaje legal pero también significa que nadie responde legalmente si algo falla en el protocolo. En España, comprar, vender o simplemente tener Bitcoin genera obligaciones fiscales concretas: la ganancia o pérdida patrimonial tributa en el IRPF, y los saldos en exchanges extranjeros por encima de ciertos umbrales se declaran en el modelo 721. Los exchanges que operan con Bitcoin, por su parte, son sujetos obligados bajo la normativa antiblanqueo (KYC, reporte de operaciones sospechosas), aunque la propia red Bitcoin, al no tener un operador central, queda fuera del perímetro regulatorio directo —la regulación actúa en los puntos de entrada y salida (on/off ramps), no en el protocolo.",
+        text: "En la Unión Europea, MiCA no le da a Bitcoin un régimen propio: al no estar referenciado a ningún activo ni emitido por nadie, cae en la categoría residual de «otros criptoactivos», con obligaciones ligeras de white paper y ninguna obligada a un emisor porque, sencillamente, no lo hay. Eso simplifica su encaje legal pero también significa que nadie responde legalmente si algo falla en el protocolo. En España, comprar, vender o simplemente tener Bitcoin genera obligaciones fiscales concretas: la ganancia o pérdida patrimonial tributa en el IRPF, y los saldos en exchanges extranjeros por encima de 50.000 € se declaran en el modelo 721. Desde enero de 2026, con la Directiva DAC8, los exchanges que operan en la UE informan además de las operaciones de sus clientes a la administración tributaria. Los exchanges que operan con Bitcoin, por su parte, son sujetos obligados bajo la normativa antiblanqueo (KYC, reporte de operaciones sospechosas), aunque la propia red Bitcoin, al no tener un operador central, queda fuera del perímetro regulatorio directo —la regulación actúa en los puntos de entrada y salida (on/off ramps), no en el protocolo.",
       },
       {
         lens: "Ingeniería",
@@ -241,9 +300,9 @@ const baseModules: Module[] = [
         url: "https://bitcoin.org/bitcoin.pdf",
       },
       {
-        title: "Mastering Bitcoin (2ª ed.)",
-        author: "Andreas M. Antonopoulos",
-        year: 2017,
+        title: "Mastering Bitcoin (3ª ed.)",
+        author: "Andreas M. Antonopoulos, David A. Harding",
+        year: 2023,
         publisher: "O'Reilly Media",
         url: "https://github.com/bitcoinbook/bitcoinbook",
       },
@@ -1120,7 +1179,7 @@ const baseModules: Module[] = [
     points: 10,    sources:
       "A partir del Reglamento (UE) 2023/1114 (MiCA) en EUR-Lex, las guías de ESMA y EBA, la guía del FATF sobre activos virtuales, y publicaciones de la CNMV, el Banco de España y el BCE (euro digital), actualizado a 2026.",
     overview: [
-      "La Unión Europea fue la primera gran jurisdicción con un régimen integral para criptoactivos: el Reglamento (UE) 2023/1114, MiCA. Se aplica por fases —el título sobre stablecoins (ART y EMT) desde el 30 de junio de 2024 y el régimen de proveedores de servicios (CASP) desde el 30 de diciembre de 2024—, con ventanas transitorias nacionales que en varios Estados, España incluida, se cierran a lo largo de 2025-2026.",
+      "La Unión Europea fue la primera gran jurisdicción con un régimen integral para criptoactivos: el Reglamento (UE) 2023/1114, MiCA. Se aplica por fases —el título sobre stablecoins (ART y EMT) desde el 30 de junio de 2024 y el régimen de proveedores de servicios (CASP) desde el 30 de diciembre de 2024—, con periodos transitorios nacionales de hasta 18 meses. El último plazo se cerró el 1 de julio de 2026: desde entonces, la ESMA ha dejado claro que solo puede operar en la UE quien tenga la autorización MiCA concedida, no basta con haberla solicitado.",
       "MiCA clasifica los tokens en tres cajas: e-money tokens (EMT), referenciados a una única moneda oficial; asset-referenced tokens (ART), referenciados a una cesta o a otros activos; y «otros» criptoactivos, incluidos los utility tokens. Quedan fuera los instrumentos financieros (que siguen bajo MiFID II), los NFT genuinamente únicos y las finanzas totalmente descentralizadas, que la Comisión debe estudiar aparte. Emitir stablecoins exige autorización, reservas y límites; los CASP (custodia, negociación, asesoramiento, colocación…) necesitan licencia, gobernanza, capital y normas de conducta.",
       "En paralelo corre el marco antiblanqueo. El estándar del FATF —incluida la «travel rule», que obliga a transmitir datos de ordenante y beneficiario en las transferencias— se traslada en la UE mediante el nuevo paquete AML y el Reglamento de transferencias de fondos y criptoactivos (TFR), que desde 2025 exige identificar las operaciones también con carteras autoalojadas por encima de ciertos umbrales. La supervisión se centraliza en la nueva autoridad europea AMLA.",
       "En España, la CNMV y el Banco de España asumen la supervisión bajo MiCA y mantienen los registros previos de proveedores. Y en el frente del dinero público, el BCE avanza en el euro digital: tras la fase de preparación, la decisión final depende del marco legislativo de la UE; su diseño contempla límites de tenencia y privacidad reforzada para pagos de bajo importe. Para un jurista o un emprendedor, la lectura práctica es: identifica qué tipo de token emites, si prestas un servicio regulado, y qué obligaciones AML te aplican, antes de escribir una línea de código de producto.",
@@ -1183,7 +1242,7 @@ const baseModules: Module[] = [
       {
         title: "MiCA en perspectiva",
         content: [
-          "El Reglamento (UE) 2023/1114, conocido como MiCA (Markets in Crypto-Assets), convirtió a la Unión Europea en la primera gran jurisdicción del mundo con un régimen integral y armonizado para los criptoactivos, aplicable directamente en los 27 Estados miembros sin necesidad de trasponerlo país por país. Entró en vigor por fases: el título sobre stablecoins (asset-referenced tokens y e-money tokens) se aplica desde el 30 de junio de 2024, y el régimen general de proveedores de servicios de criptoactivos (CASP) desde el 30 de diciembre de 2024, con periodos transitorios nacionales que se han ido cerrando a lo largo de 2025 y 2026.",
+          "El Reglamento (UE) 2023/1114, conocido como MiCA (Markets in Crypto-Assets), convirtió a la Unión Europea en la primera gran jurisdicción del mundo con un régimen integral y armonizado para los criptoactivos, aplicable directamente en los 27 Estados miembros sin necesidad de trasponerlo país por país. Entró en vigor por fases: el título sobre stablecoins (asset-referenced tokens y e-money tokens) se aplica desde el 30 de junio de 2024, y el régimen general de proveedores de servicios de criptoactivos (CASP) desde el 30 de diciembre de 2024, con periodos transitorios nacionales que terminaron, en todos los Estados, el 1 de julio de 2026; la ESMA confirmó que no habría prórrogas y pidió a los proveedores sin licencia un cierre ordenado de su actividad.",
           "Antes de MiCA, cada país europeo tenía su propio mosaico de normas —o ninguna norma específica—, lo que obligaba a cualquier proveedor paneuropeo a navegar 27 regímenes distintos. MiCA sustituye ese mosaico por un pasaporte único: una licencia de CASP obtenida en un Estado miembro permite operar en toda la UE, siempre que se notifique la actividad transfronteriza a los reguladores de cada país donde se preste servicio.",
           "El reglamento deja fuera, de forma expresa, tres categorías: los instrumentos financieros ya cubiertos por MiFID II, los NFT genuinamente únicos y no fungibles (con matices, si se emiten en grandes colecciones fungibles de facto), y las finanzas totalmente descentralizadas sin ningún intermediario identificable, que quedan pendientes de un informe específico de la Comisión Europea sobre cómo regularlas en el futuro.",
         ],
@@ -1209,7 +1268,7 @@ const baseModules: Module[] = [
         content: [
           "Para una empresa que quiera operar bajo MiCA, el primer paso práctico es clasificar con precisión qué emite o qué servicio presta, porque de esa clasificación depende todo lo demás: el tipo de licencia, el capital mínimo exigido, y el contenido concreto del white paper. Un white paper de criptoactivos bajo MiCA no es un documento de marketing: tiene contenido tasado por el reglamento —descripción del proyecto, derechos y obligaciones asociados al token, riesgos, y, de forma distintiva frente a cualquier folleto de valores tradicional, el impacto ambiental del mecanismo de consenso usado.",
           "La CNMV y el Banco de España se reparten la supervisión en España: la CNMV vigila a los CASP y los emisores de «otros criptoactivos» y ART; el Banco de España, a los emisores de e-money tokens, en línea con su papel tradicional sobre el dinero electrónico. Ambos mantienen registros públicos de entidades autorizadas, y ambos tienen potestad sancionadora directa —desde la multa administrativa hasta la revocación de la licencia— si un CASP incumple sus obligaciones continuadas.",
-          "Para el inversor particular en España, las obligaciones fiscales corren aparte de MiCA: las ganancias y pérdidas por operar con criptoactivos tributan en el IRPF como ganancia o pérdida patrimonial, y los saldos mantenidos en exchanges extranjeros por encima de ciertos umbrales se declaran en el modelo 721 de declaración informativa sobre monedas virtuales en el extranjero. El caso práctico con el que cierra este itinerario —trazar la hoja de ruta de licencia de un CASP y redactar el índice de un white paper conforme a MiCA— obliga a integrar estas tres piezas (clasificación, supervisión, fiscalidad) en un único plan de cumplimiento coherente.",
+          "Para el inversor particular en España, las obligaciones fiscales corren aparte de MiCA: las ganancias y pérdidas por operar con criptoactivos tributan en el IRPF como ganancia o pérdida patrimonial, y los saldos mantenidos en exchanges extranjeros por encima de ciertos umbrales se declaran en el modelo 721 de declaración informativa sobre monedas virtuales en el extranjero. Desde el 1 de enero de 2026 se aplica además la Directiva DAC8, que obliga a los proveedores de servicios de criptoactivos a informar a Hacienda de los datos y operaciones de sus clientes; su adaptación a los modelos españoles (172, 173 y el futuro 175) sigue en curso. El caso práctico con el que cierra este itinerario —trazar la hoja de ruta de licencia de un CASP y redactar el índice de un white paper conforme a MiCA— obliga a integrar estas tres piezas (clasificación, supervisión, fiscalidad) en un único plan de cumplimiento coherente.",
         ],
       },
     ],
@@ -1429,12 +1488,12 @@ const baseModules: Module[] = [
   },
 ];
 
-const baseTracks: Track[] = [
+const baseTracks: BaseTrack[] = [
   {
     slug: "developer",
     title: "Developer",
     tagline: "De Solidity a la seguridad de contratos.",
-    level: "Avanzado",    sources:
+    sources:
       "A partir de la documentación de Solidity y del Foundry Book, los cursos avanzados de Cyfrin Updraft (Advanced Foundry, Smart Contract Security, Assembly & Formal Verification), «Building Secure Contracts» de Trail of Bits, el material de Secureum y las buenas prácticas de ConsenSys Diligence.",
     overview: [
       "El itinerario Developer parte de que ya sabes leer un contrato y monta encima la práctica profesional: escribir Solidity idiomático, probarlo de forma exhaustiva y pensar como quien va a intentar romperlo. No es «aprender otro lenguaje», es adquirir el criterio de ingeniería que exige un entorno donde cada bug es dinero y el código es público e inmutable.",
@@ -1612,7 +1671,7 @@ const baseTracks: Track[] = [
     slug: "defi",
     title: "DeFi",
     tagline: "Diseñar y evaluar mercados descentralizados.",
-    level: "Intermedio",    sources:
+    sources:
       "A partir de la especialización «Decentralized Finance» de Campbell Harvey (Duke) y su libro «DeFi and the Future of Finance», los whitepapers de Uniswap v3 y Curve StableSwap, la documentación técnica de Aave v3, el paper «Flash Boys 2.0» sobre MEV, el Education Hub de Chainlink y datos de DefiLlama (2026).",
     overview: [
       "El itinerario DeFi profundiza en las primitivas que en Fundamentals solo se presentan. El objetivo doble: entender cómo está construido cada bloque —para poder diseñarlo o integrarlo— y saber evaluar un protocolo antes de confiarle capital o de construir encima.",
@@ -1783,7 +1842,7 @@ const baseTracks: Track[] = [
     slug: "token-engineering",
     title: "Token Engineering",
     tagline: "Diseño de incentivos y economías on-chain.",
-    level: "Avanzado",    sources:
+    sources:
       "A partir de los textos fundacionales de Trent McConaghy (BlockScience), «Foundations of Cryptoeconomic Systems» de Voshmgir y Zargham, el paper de financiación cuadrática de Buterin, Hitzig y Weyl, la documentación de cadCAD y el material de TE Academy.",
     overview: [
       "Token engineering trata los sistemas de tokens como lo que son: sistemas dinámicos con agentes que responden a incentivos. La disciplina —acuñada por Trent McConaghy y desarrollada por BlockScience y la comunidad TE— propone analizar, diseñar y verificar esos sistemas con el rigor de otras ingenierías, en lugar de improvisar la «tokenomics» en una hoja de cálculo.",
@@ -1953,7 +2012,7 @@ const baseTracks: Track[] = [
     slug: "business",
     title: "Business",
     tagline: "Estrategia y modelos de negocio con blockchain.",
-    level: "Intro",    sources:
+    sources:
       "A partir de «Do you need a Blockchain?» de Wüst y Gervais, la tesis «Fat Protocols» de Joel Monegro, «Some Simple Economics of the Blockchain» de Catalini y Gans (NBER), los toolkits del World Economic Forum, el informe «From ripples to waves» de McKinsey y el State of Crypto de a16z (2025-2026).",
     overview: [
       "El itinerario Business responde a la pregunta que se hace toda dirección: ¿esto para qué me sirve y cuándo aporta valor? Se aprende a distinguir los casos en los que una blockchain resuelve un problema real —varias partes que no se fían entre sí, necesidad de un registro común y auditable, liquidación entre entidades— de los que se resuelven mejor con una base de datos normal. El árbol de decisión de Wüst y Gervais es la herramienta central.",
@@ -2119,7 +2178,7 @@ const baseTracks: Track[] = [
     slug: "legal",
     title: "Legal",
     tagline: "El marco regulatorio de los activos digitales.",
-    level: "Intermedio",    sources:
+    sources:
       "A partir del Reglamento (UE) 2023/1114 (MiCA) y sus medidas de nivel 2 y 3 de ESMA y EBA, el Reglamento (UE) 2023/1113 (Travel Rule), el paquete AML de la UE y la AMLA, el Régimen Piloto DLT (UE 2022/858), DORA (UE 2022/2554) y la normativa española (CNMV, Banco de España, Agencia Tributaria).",
     overview: [
       "El itinerario Legal amplía el módulo 7 hasta un nivel operativo. MiCA se recorre título a título: obligaciones de white paper para los criptoactivos que no son ART ni EMT, régimen reforzado de los asset-referenced tokens, régimen de los e-money tokens, autorización y pasaporte europeo de los proveedores de servicios (CASP), y las normas de abuso de mercado aplicadas a los criptoactivos.",
@@ -2299,13 +2358,22 @@ const baseTracks: Track[] = [
  * Subtemas y ramificaciones de cada lección/etapa (en `academy-subtopics.ts`
  * para no hacer este archivo inmanejable), indexados por slug y posición.
  */
-export const modules: Module[] = baseModules.map((m) => ({
-  ...m,
-  lessons: m.lessons.map((l, i) => ({ ...l, subtopics: moduleSubtopics[m.slug]?.[i] ?? l.subtopics })),
-}));
+export const modules: Module[] = baseModules.map((m) => {
+  const { lessons: summaries, ...info } = moduleInfo[m.slug];
+  return {
+    ...m,
+    ...info,
+    lessons: m.lessons.map((l, i) => ({
+      ...l,
+      summary: l.summary ?? summaries?.[l.title],
+      subtopics: moduleSubtopics[m.slug]?.[i] ?? l.subtopics,
+    })),
+  };
+});
 
 export const tracks: Track[] = baseTracks.map((t) => ({
   ...t,
+  ...trackInfo[t.slug],
   stages: t.stages.map((st, i) => ({ ...st, subtopics: trackSubtopics[t.slug]?.[i] ?? st.subtopics })),
 }));
 
@@ -2313,8 +2381,10 @@ export const certifications: Certification[] = [
   {
     slug: "fundamentals",
     title: "SSBA Blockchain Fundamentals",
-    requirement: "Completa los 8 módulos de Fundamentals.",
+    requirement: "Aprueba el examen de todos los módulos de Fundamentals.",
     points: 80,
+    partner: "Smart Degrees",
+    onChain: true,
   },
   {
     slug: "defi",
@@ -2327,6 +2397,24 @@ export const certifications: Certification[] = [
     title: "SSBA Blockchain Developer",
     requirement: "Completa el itinerario Developer y despliega una dApp.",
     points: 150,
+  },
+  {
+    slug: "token-engineering",
+    title: "SSBA Token Engineering",
+    requirement: "Completa el itinerario Token Engineering y su simulación final.",
+    points: 120,
+  },
+  {
+    slug: "business",
+    title: "SSBA Blockchain for Business",
+    requirement: "Completa el itinerario Business y su caso de negocio.",
+    points: 80,
+  },
+  {
+    slug: "legal",
+    title: "SSBA Crypto Law & Compliance",
+    requirement: "Completa el itinerario Legal y su memo de clasificación.",
+    points: 120,
   },
 ];
 
