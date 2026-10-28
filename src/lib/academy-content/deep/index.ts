@@ -1,7 +1,7 @@
 /**
  * Subtemas desarrollados: un subtema por concepto de cada lección o etapa.
  * Sustituyen, lección a lección, a los subtemas breves del temario original.
- * Clave = slug del módulo o itinerario → título exacto de la lección o etapa.
+ * Clave = slug del módulo (o `track:<slug>` para un itinerario) → título exacto de la lección o etapa.
  */
 import type { Subtopic } from "../../academy";
 import { cryptographyDeep } from "./cryptography";
@@ -16,6 +16,8 @@ import { defiDeep } from "./defi";
 import { tokenizationDeep } from "./tokenization";
 import { regulationDeep } from "./regulation";
 import { buildingDeep } from "./building";
+import { trackDeveloperDeep } from "./track-developer";
+import { trackDefiDeep } from "./track-defi";
 
 export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   "money-bitcoin": moneyBitcoinDeep,
@@ -30,4 +32,6 @@ export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   tokenization: tokenizationDeep,
   regulation: regulationDeep,
   building: buildingDeep,
+  "track:developer": trackDeveloperDeep,
+  "track:defi": trackDefiDeep,
 };

@@ -106,9 +106,10 @@ describe("itinerarios", () => {
 describe("subtemas desarrollados", () => {
   it("cada bloque corresponde a una lección o etapa existente", () => {
     for (const [slug, byTitle] of Object.entries(deepSubtopics)) {
-      const units = [...modules, ...tracks].find((c) => c.slug === slug);
-      expect(units, slug).toBeTruthy();
-      const titles = "lessons" in units! ? units.lessons.map((l) => l.title) : units!.stages.map((st) => st.title);
+      const track = slug.startsWith("track:") ? tracks.find((t) => `track:${t.slug}` === slug) : undefined;
+      const mod = modules.find((m) => m.slug === slug);
+      expect(track ?? mod, slug).toBeTruthy();
+      const titles = track ? track.stages.map((st) => st.title) : mod!.lessons.map((l) => l.title);
       for (const title of Object.keys(byTitle)) expect(titles, `${slug} · ${title}`).toContain(title);
     }
   });

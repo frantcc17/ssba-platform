@@ -2430,7 +2430,7 @@ export const tracks: Track[] = [...baseTracks, ...newTracks].map((t) => ({
   ...t,
   ...trackInfo[t.slug],
   // Las etapas nuevas van al final: el progreso se guarda por índice de etapa.
-  stages: withDeep(t.slug, [
+  stages: withDeep(`track:${t.slug}`, [
     ...t.stages.map((st, i) => ({
       ...st,
       ...stageDidactics[t.slug]?.[st.title],
