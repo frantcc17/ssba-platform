@@ -7,9 +7,15 @@ import type { Subtopic } from "../../academy";
 import { cryptographyDeep } from "./cryptography";
 import { moneyBitcoinDeep } from "./money-bitcoin";
 import { blockchainDeep } from "./blockchain";
+import { custodyDeep } from "./custody";
+import { ethereumDeep } from "./ethereum";
+import { smartContractsDeep } from "./smart-contracts";
 
 export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   "money-bitcoin": moneyBitcoinDeep,
   cryptography: cryptographyDeep,
   blockchain: blockchainDeep,
+  custody: custodyDeep,
+  ethereum: ethereumDeep,
+  "smart-contracts": smartContractsDeep,
 };
