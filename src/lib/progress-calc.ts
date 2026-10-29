@@ -21,7 +21,7 @@ export const stageKey = (trackSlug: string, i: number) => `${trackSlug}#${i}`;
  * y los itinerarios de 4 a 6 etapas. Quien completó el temario anterior antes
  * de esa fecha conserva su certificado y sus puntos.
  */
-export const CURRICULUM_V2_DATE = new Date("2026-10-29T00:00:00Z");
+export const CURRICULUM_V2_DATE = new Date("2026-10-30T00:00:00Z");
 
 /** Los 8 módulos de Fundamentals antes de la ampliación. */
 export const LEGACY_FUNDAMENTALS = [
