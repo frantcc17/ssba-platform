@@ -22,6 +22,8 @@ import { trackTokenEngineeringDeep } from "./track-token-engineering";
 import { trackBusinessDeep } from "./track-business";
 import { trackLegalDeep } from "./track-legal";
 import { trackBitcoinDeep } from "./track-bitcoin";
+import { trackSecurityDeep } from "./track-security";
+import { trackInstitutionalProjectDeep, trackZkProjectDeep } from "./track-projects";
 
 export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   "money-bitcoin": moneyBitcoinDeep,
@@ -42,4 +44,7 @@ export const deepSubtopics: Record<string, Record<string, Subtopic[]>> = {
   "track:business": trackBusinessDeep,
   "track:legal": trackLegalDeep,
   "track:bitcoin": trackBitcoinDeep,
+  "track:security": trackSecurityDeep,
+  "track:institutional": trackInstitutionalProjectDeep,
+  "track:zero-knowledge": trackZkProjectDeep,
 };

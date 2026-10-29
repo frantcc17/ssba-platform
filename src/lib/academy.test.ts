@@ -124,3 +124,10 @@ describe("subtemas desarrollados", () => {
     }
   });
 });
+
+describe("densidad del temario", () => {
+  it("cada lección y cada etapa tiene al menos 4 subtemas", () => {
+    for (const m of modules) for (const l of m.lessons) expect(l.subtopics?.length, `${m.slug} · ${l.title}`).toBeGreaterThanOrEqual(4);
+    for (const t of tracks) for (const st of t.stages) expect(st.subtopics?.length, `${t.slug} · ${st.title}`).toBeGreaterThanOrEqual(4);
+  });
+});
