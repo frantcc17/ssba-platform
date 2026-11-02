@@ -142,6 +142,14 @@ const allPartners: Partner[] = [
     url: "https://x.com/esbcoalition",
   },
   {
+    name: "SBAN · Student Blockchain Association Netherlands",
+    label: "Comunidad",
+    logo: "/partners/sban.png",
+    tier: "community",
+    description:
+      "La federación de las asociaciones universitarias de blockchain de Países Bajos, con grupos en Ámsterdam, Rotterdam, Delft, Eindhoven o Twente, impulsada por Bitvavo.",
+  },
+  {
     name: "Bitvavo",
     label: "Industria",
     logo: "/partners/bitvavo.png",

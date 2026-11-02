@@ -25,6 +25,8 @@ export async function getTalks() {
     description: t.description,
     minAttendees: t.minAttendees,
     status: t.status as "proposed" | "accepted",
+    scheduledAt: t.scheduledAt,
+    link: t.link,
     createdAt: t.createdAt,
     creator: t.creator,
     interested: t.interests.map((i) => i.user),
@@ -32,3 +34,24 @@ export async function getTalks() {
 }
 
 export type Talk = Awaited<ReturnType<typeof getTalks>>[number];
+
+/**
+ * Charlas para las páginas públicas: sin apuntados ni datos de personas, solo
+ * lo necesario para mostrar si están en proceso o finalizadas.
+ */
+export async function getPublicTalks(limit = 12) {
+  return prisma.talkProposal.findMany({
+    orderBy: [{ scheduledAt: { sort: "desc", nulls: "first" } }, { createdAt: "desc" }],
+    take: limit,
+    select: {
+      id: true,
+      university: true,
+      title: true,
+      subjects: true,
+      scheduledAt: true,
+      link: true,
+    },
+  });
+}
+
+export type PublicTalk = Awaited<ReturnType<typeof getPublicTalks>>[number];

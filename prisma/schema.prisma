@@ -185,6 +185,10 @@ model TalkProposal {
   description  String
   minAttendees Int      @default(20)
   status       String   @default("proposed") // "proposed" | "accepted"
+  /// Día de la charla (lo fija quien la propone). Pasado ese día, se considera finalizada.
+  scheduledAt  DateTime?
+  /// Enlace a la charla: inscripción, retransmisión o grabación.
+  link         String?
   createdAt    DateTime @default(now())
 
   creator   User   @relation("TalkCreator", fields: [creatorId], references: [id], onDelete: Cascade)

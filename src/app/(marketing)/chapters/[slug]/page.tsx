@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
+import { PublicTalkCard } from "@/components/marketing/public-talk-card";
 import {
   getChapter,
   getChapterStats,
@@ -117,7 +118,7 @@ export default async function Page({
 
       <ProseSection title="Charlas del University Tour">
         {stats.talks.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+          <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center sm:p-8">
             <p className="text-slate-600">
               Todavía no hay charlas propuestas para {uni.short}.
             </p>
@@ -131,30 +132,9 @@ export default async function Page({
         ) : (
           <>
             <div className="grid gap-4 md:grid-cols-2">
-              {stats.talks.map((t) => {
-                const pct = Math.min(100, Math.round((t.interested / t.minAttendees) * 100));
-                return (
-                  <article key={t.id} className="rounded-xl border border-slate-200 p-5">
-                    <span
-                      className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase ${
-                        t.status === "accepted"
-                          ? "bg-cyan-500 text-white"
-                          : "bg-slate-100 text-slate-500"
-                      }`}
-                    >
-                      {t.status === "accepted" ? "Confirmada" : "Propuesta"}
-                    </span>
-                    <h3 className="mt-3 font-display text-lg text-navy">{t.title}</h3>
-                    <p className="mt-1 text-sm text-slate-500">{t.subjects}</p>
-                    <div className="mt-4 h-2 overflow-hidden rounded bg-slate-100">
-                      <div className="h-full bg-cyan-500" style={{ width: `${pct}%` }} />
-                    </div>
-                    <p className="mt-2 font-mono text-xs text-slate-500">
-                      {t.interested}/{t.minAttendees} apuntados
-                    </p>
-                  </article>
-                );
-              })}
+              {stats.talks.map((t) => (
+                <PublicTalkCard key={t.id} talk={t} />
+              ))}
             </div>
             <Button href="/dashboard/chapters" variant="ghost" className="mt-6">
               Apuntarme o proponer otra →

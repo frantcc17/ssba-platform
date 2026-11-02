@@ -1,24 +1,40 @@
 /** Datos de gobernanza de SSBA. */
 
+/** Un puesto de gobernanza; `name`, `photo` y `linkedin` cuando ya se ha anunciado. */
+export type Seat = {
+  role: string;
+  scope: string;
+  name?: string;
+  /** Ruta en /public. */
+  photo?: string;
+  linkedin?: string;
+};
+
 /**
- * Equipo fundador. Nombres pendientes de confirmar/anunciar; la estructura
- * ya está fijada: quien fundó la asociación más 4 puestos del equipo inicial.
+ * Equipo fundador: quien fundó la asociación más 4 puestos del equipo inicial.
+ * Los puestos sin nombre se muestran como «Por anunciar».
  */
-export const foundingTeam = [
+export const foundingTeam: Seat[] = [
   { role: "Fundador·a", scope: "Nacional" },
+  {
+    role: "Equipo fundador",
+    scope: "Nacional",
+    name: "Bersaitz Alegre",
+    photo: "/team/bersaitz-alegre.jpg",
+    linkedin: "https://www.linkedin.com/in/bersaitz-alegre-099561146/",
+  },
   { role: "Equipo fundador", scope: "Nacional" },
   { role: "Equipo fundador", scope: "Nacional" },
   { role: "Equipo fundador", scope: "Nacional" },
-  { role: "Equipo fundador", scope: "Nacional" },
-] as const;
+];
 
 /**
  * Junta 2026/2027. Nombres pendientes de confirmar/anunciar; la estructura
  * de roles ya está fijada: presidencia, 2 vicepresidencias y una lead en Madrid.
  */
-export const board20262027 = [
+export const board20262027: Seat[] = [
   { role: "Presidente·a", scope: "Nacional" },
   { role: "Vicepresidente·a", scope: "Nacional" },
   { role: "Vicepresidente·a", scope: "Nacional" },
   { role: "Lead", scope: "Madrid" },
-] as const;
+];

@@ -1,20 +1,60 @@
+import Image from "next/image";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Badge, Card } from "@/components/ui";
-import { foundingTeam, board20262027 } from "@/lib/governance";
+import { foundingTeam, board20262027, type Seat } from "@/lib/governance";
 
-function SeatGrid({ seats }: { seats: readonly { role: string; scope: string }[] }) {
+function SeatCard({ seat }: { seat: Seat }) {
+  const body = (
+    <>
+      {seat.photo ? (
+        <Image
+          src={seat.photo}
+          alt={seat.name ?? seat.role}
+          width={112}
+          height={112}
+          className="mx-auto h-20 w-20 rounded-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
+        />
+      ) : (
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 font-display text-xl text-slate-400">
+          ?
+        </div>
+      )}
+      <h3 className="mt-3 font-display text-base text-navy group-hover:text-blue">
+        {seat.name ?? seat.role}
+      </h3>
+      <p className={`mt-1 font-mono text-xs text-slate-400 ${seat.name ? "" : "italic"}`}>
+        {seat.name ? seat.role : "Por anunciar"}
+      </p>
+      <Badge className="mt-3">{seat.scope}</Badge>
+      {seat.linkedin && (
+        <span className="mt-3 flex items-center justify-center gap-1 text-xs font-medium text-blue">
+          LinkedIn <span aria-hidden>↗</span>
+        </span>
+      )}
+    </>
+  );
+
+  return seat.linkedin ? (
+    <a
+      href={seat.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${seat.name} en LinkedIn`}
+      className="group block rounded-xl transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
+    >
+      <Card className="h-full text-center">{body}</Card>
+    </a>
+  ) : (
+    <Card className="text-center">{body}</Card>
+  );
+}
+
+function SeatGrid({ seats }: { seats: Seat[] }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       {seats.map((seat, i) => (
-        <Card key={i} className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 font-display text-lg text-slate-400">
-            ?
-          </div>
-          <h3 className="mt-3 font-display text-base text-navy">{seat.role}</h3>
-          <p className="mt-1 font-mono text-xs italic text-slate-400">Por anunciar</p>
-          <Badge className="mt-3">{seat.scope}</Badge>
-        </Card>
+        <SeatCard key={i} seat={seat} />
       ))}
     </div>
   );
