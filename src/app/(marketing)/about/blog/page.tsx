@@ -9,7 +9,7 @@ export const revalidate = 86400;
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="ABOUT · BLOG" title="Blog & Noticias"
+      <PageHeader eyebrow="SOBRE SSBA · BLOG" title="Blog & Noticias"
         intro="Novedades, eventos y publicaciones de la comunidad." />
       <ProseSection>
         <NewsGrid />

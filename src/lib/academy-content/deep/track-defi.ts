@@ -34,7 +34,7 @@ export const trackDefiDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Lending: [
+  Préstamos: [
     s("La curva de tipos por tramos", [
       "Los mercados de préstamo usan una curva de tipos con dos tramos. Por debajo de una utilización óptima, por ejemplo del 80 %, el tipo sube suavemente; por encima, sube con mucha más pendiente.",
       "Si el tipo base es del 0 %, la pendiente del primer tramo del 4 % y la del segundo del 75 %, a una utilización del 80 % se paga un 4 % y al 95 % se paga un 4 % + 75 % × (15 / 20) = 60,25 %. El salto empuja a devolver préstamos y atrae depósitos.",
@@ -92,7 +92,7 @@ export const trackDefiDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Risk: [
+  Riesgos: [
     s("Riesgo de contrato", [
       "Es el riesgo de que un fallo en el código permita robar o bloquear los fondos. Se evalúa con las auditorías (cuántas, de quién, sobre qué versión), los programas de bug bounty, la antigüedad del código, el valor que ha custodiado sin incidentes y la complejidad.",
       "Un código nuevo, complejo y con mucho dinero es el perfil de mayor riesgo; uno sencillo, antiguo y probado, el de menor.",

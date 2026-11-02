@@ -12,7 +12,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    title: "Build",
+    title: "Construye",
     href: "/build",
     children: [
       { title: "SSBA Labs", href: "/build/labs" },
@@ -21,11 +21,11 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    title: "Research",
+    title: "Investiga",
     href: "/research",
     children: [
       { title: "Divisiones", href: "/research/divisions" },
-      { title: "Reports", href: "/research/reports" },
+      { title: "Informes", href: "/research/reports" },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    title: "Talent",
+    title: "Talento",
     href: "/talent",
     children: [
       { title: "Para estudiantes", href: "/talent/students" },
@@ -45,7 +45,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    title: "About",
+    title: "Sobre SSBA",
     href: "/about",
     children: [
       { title: "Gobernanza", href: "/about/governance" },

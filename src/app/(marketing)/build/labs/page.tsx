@@ -3,7 +3,7 @@ import { ProseSection } from "@/components/marketing/prose-section";
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="BUILD · LABS" title="SSBA Labs"
+      <PageHeader eyebrow="CONSTRUYE · LABS" title="SSBA Labs"
         intro="El puente entre Academy y los hackathons: equipos que construyen un proyecto real durante 6–12 semanas con mentoría." />
       <ProseSection title="Cómo funciona">
         <ol className="space-y-3 text-slate-600">

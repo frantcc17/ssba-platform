@@ -75,7 +75,7 @@ export function Paths() {
                   className="mt-6 w-fit rounded px-2 py-1 font-mono text-xs font-medium"
                   style={{ backgroundColor: p.color, color: p.ink }}
                 >
-                  {p.key}
+                  {p.title.toUpperCase()}
                 </span>
                 <h3 className="mt-3 font-display text-xl font-semibold text-navy">{p.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{p.blurb}</p>

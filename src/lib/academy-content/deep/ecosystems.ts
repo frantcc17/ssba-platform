@@ -1,4 +1,4 @@
-/** Subtemas desarrollados de Beyond Ethereum: un subtema por concepto. */
+/** Subtemas desarrollados de Más allá de Ethereum: un subtema por concepto. */
 import type { Subtopic } from "../../academy";
 import { s } from "../../academy-subtopics/helpers";
 

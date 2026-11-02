@@ -1,4 +1,4 @@
-/** Subtemas desarrollados del itinerario Developer: un subtema por concepto. */
+/** Subtemas desarrollados del itinerario Desarrollo: un subtema por concepto. */
 import type { Subtopic } from "../../academy";
 import { s } from "../../academy-subtopics/helpers";
 
@@ -100,14 +100,14 @@ export const trackDeveloperDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Security: [
+  Seguridad: [
     s("Cómo es una auditoría profesional", [
       "Una auditoría empieza por fijar el alcance y entender el protocolo con su documentación y el equipo. Siguen varias pasadas de revisión manual, el uso de herramientas, pruebas de concepto para cada hipótesis y un informe con hallazgos clasificados por severidad.",
       "Después, el equipo corrige y el auditor revisa las correcciones. El informe final describe qué se revisó, qué se encontró y qué se corrigió.",
     ]),
     s("Las familias de vulnerabilidades", [
       "Las más frecuentes son el control de acceso deficiente, la reentrancy, los errores de validación de entradas, los de redondeo y precisión, la manipulación de oráculos, los fallos de inicialización y de proxies y los errores de lógica de negocio.",
-      "Para cada función, el auditor se pregunta qué familia podría aplicarse y lo comprueba. El itinerario Security las estudia una a una.",
+      "Para cada función, el auditor se pregunta qué familia podría aplicarse y lo comprueba. El itinerario Seguridad las estudia una a una.",
     ]),
     s("Análisis estático con Slither", [
       "Slither, de Trail of Bits, analiza el código en segundos y detecta decenas de patrones conocidos: reentrancy, variables no inicializadas, llamadas peligrosas o comparaciones con tx.origin. Genera además gráficos de herencia y de llamadas.",

@@ -33,7 +33,7 @@ export default async function Page({
   return (
     <>
       <PageHeader
-        eyebrow={`REPORT · ${r.division.toUpperCase()}`}
+        eyebrow={`INFORME · ${r.division.toUpperCase()}`}
         title={r.title}
         intro={r.abstract}
       />

@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHeader
-        eyebrow="ACADEMY · CERTIFICATES"
+        eyebrow="ACADEMY · CERTIFICACIONES"
         title="Certificaciones"
         intro="No es 'asistí a una charla'. Son credenciales verificables, con puntos que suman a tu Passport."
       />

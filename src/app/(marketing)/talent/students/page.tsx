@@ -33,7 +33,7 @@ export default async function Page() {
 
   return (
     <>
-      <PageHeader eyebrow="TALENT · STUDENTS" title="Para estudiantes"
+      <PageHeader eyebrow="TALENTO · ESTUDIANTES" title="Para estudiantes"
         intro="Tu recorrido en SSBA se convierte en un perfil que las empresas quieren ver." />
 
       <ProseSection title="Cómo te ayudamos a entrar en el sector">

@@ -3,7 +3,7 @@ import type { NewTrack } from "./types";
 
 export const institutionalTrack: NewTrack = {
   slug: "institutional",
-  title: "Institutional Finance",
+  title: "Finanzas institucionales",
   tagline: "Banca, bancos centrales y mercados ante los activos digitales: capital, custodia, euro digital y tokenización.",
   sources:
     "A partir del estándar prudencial de Basilea para criptoactivos (SCO60), los informes económicos anuales del BIS de 2023 y 2025, la propuesta de Reglamento del euro digital, el Reglamento del régimen piloto DLT, la documentación del BCE sobre Pontes y Appia, el Proyecto Agorá y el curso 15.S12 del MIT.",

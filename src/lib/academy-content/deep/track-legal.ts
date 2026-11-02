@@ -69,7 +69,7 @@ export const trackLegalDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  "Token classification": [
+  "Clasificación de tokens": [
     s("Las directrices de la ESMA", [
       "En diciembre de 2024, la ESMA publicó directrices sobre la calificación de los criptoactivos como instrumentos financieros. Establecen que la clasificación depende de la sustancia económica y de los derechos del token, no de su nombre ni de la tecnología.",
       "Son la referencia obligada para cualquier análisis en la UE, junto con las preguntas y respuestas que la ESMA va actualizando.",
@@ -100,7 +100,7 @@ export const trackLegalDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Compliance: [
+  "Cumplimiento normativo": [
     s("La estructura de la función de cumplimiento", [
       "Un CASP necesita una función de cumplimiento independiente, con un responsable que informe al consejo, y una función antiblanqueo con un representante ante el SEPBLAC. Según su tamaño, también gestión de riesgos y auditoría interna.",
       "Las tres líneas de defensa (negocio, cumplimiento y riesgos, auditoría interna) son el modelo habitual del sector financiero.",

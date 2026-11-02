@@ -3,7 +3,7 @@ import type { Subtopic } from "../../academy";
 import { s } from "../../academy-subtopics/helpers";
 
 export const trackTokenEngineeringDeep: Record<string, Subtopic[]> = {
-  "Mechanism design": [
+  "Diseño de mecanismos": [
     s("Qué es el diseño de mecanismos", [
       "El diseño de mecanismos es la «teoría de juegos al revés»: en lugar de predecir qué harán los jugadores con unas reglas dadas, se diseñan las reglas para que, actuando cada uno en su propio interés, el resultado sea el deseado.",
       "Leonid Hurwicz, Eric Maskin y Roger Myerson recibieron el Nobel de Economía en 2007 por fundar esta disciplina. En cripto es la base de cualquier protocolo: el consenso, las subastas de liquidaciones o la distribución de un token son mecanismos.",
@@ -69,7 +69,7 @@ export const trackTokenEngineeringDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Simulation: [
+  Simulación: [
     s("Por qué simular una economía", [
       "Una economía de token es un sistema complejo: muchos agentes con objetivos distintos, retroalimentaciones y efectos no lineales. Las intuiciones fallan, y los errores se descubren con dinero real en juego.",
       "La simulación permite probar el diseño antes del lanzamiento: ver cómo responde a distintos comportamientos, a caídas del mercado o a cambios de parámetros.",
@@ -104,7 +104,7 @@ export const trackTokenEngineeringDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Governance: [
+  Gobernanza: [
     s("Qué se gobierna", [
       "La gobernanza decide los parámetros del protocolo (comisiones, colaterales, emisiones), las actualizaciones de los contratos, el uso de la tesorería y, a veces, la incorporación de nuevos mercados o cadenas.",
       "Cuanto más se puede cambiar por votación, más poder tiene quien controla los votos y más superficie de ataque tiene el protocolo.",

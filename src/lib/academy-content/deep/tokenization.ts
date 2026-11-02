@@ -158,7 +158,7 @@ export const tokenizationDeep: Record<string, Subtopic[]> = {
     ]),
     s("El efectivo en la cadena", [
       "Para liquidar en la cadena hace falta efectivo en la cadena. El régimen permite usar dinero de banco comercial o tokens de dinero electrónico, pero el ideal para operaciones mayoristas es el dinero de banco central.",
-      "El BCE realizó pruebas en 2024 y anunció en 2025 Pontes, una solución para liquidar operaciones de plataformas DLT contra dinero de banco central, como se estudia en el itinerario Institutional Finance.",
+      "El BCE realizó pruebas en 2024 y anunció en 2025 Pontes, una solución para liquidar operaciones de plataformas DLT contra dinero de banco central, como se estudia en el itinerario Finanzas institucionales.",
     ]),
     s("Comparación con otras jurisdicciones", [
       "Suiza aprobó en 2021 una ley DLT que creó la figura del valor registrado en cadena y un tipo de infraestructura de negociación DLT. Reino Unido lanzó su propio sandbox de mercados digitales.",

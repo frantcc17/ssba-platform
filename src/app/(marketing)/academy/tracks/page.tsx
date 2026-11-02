@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <>
       <PageHeader
-        eyebrow="ACADEMY · TRACKS"
+        eyebrow="ACADEMY · ITINERARIOS"
         title="Itinerarios"
         intro="Tras los fundamentos, elige un camino según tu perfil y hacia dónde quieres ir."
       />

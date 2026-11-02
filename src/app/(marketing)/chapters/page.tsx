@@ -16,7 +16,7 @@ export default async function ChaptersPage() {
   return (
     <>
       <PageHeader
-        eyebrow="CONNECT"
+        eyebrow="CONECTA"
         title="Chapters"
         intro="Una red nacional de chapters universitarios. Cada charla del University Tour se convierte en infraestructura local."
       />

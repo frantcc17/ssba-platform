@@ -194,7 +194,7 @@ const baseModules: BaseModule[] = [
   {
     slug: "money-bitcoin",
     number: 1,
-    title: "Money & Bitcoin",
+    title: "Dinero y Bitcoin",
     summary:
       "Qué es el dinero, qué problema resolvió Bitcoin y por qué importa la escasez digital.",
     duration: "3 h",
@@ -692,7 +692,7 @@ const baseModules: BaseModule[] = [
   {
     slug: "smart-contracts",
     number: 4,
-    title: "Smart Contracts",
+    title: "Smart contracts",
     summary:
       "Programar acuerdos que se ejecutan solos, con Solidity y los estándares ERC.",
     duration: "4 h",
@@ -764,7 +764,7 @@ const baseModules: BaseModule[] = [
         content: [
           "Nick Szabo acuñó el término «smart contract» en 1994, mucho antes de que existiera una blockchain donde ejecutarlo, para describir protocolos informáticos que ejecutan por sí mismos las cláusulas de un acuerdo. Su analogía favorita era la máquina expendedora: introduces la moneda correcta, el mecanismo entrega el producto, sin que haga falta confiar en la buena fe de un vendedor humano. En una blockchain programable, esa idea se vuelve literal: un smart contract es código y estado almacenados en una dirección de la red, que cualquiera puede llamar y cuyo comportamiento garantiza el propio protocolo, no una empresa ni un notario.",
           "Un contrato define variables de estado (datos que persisten entre llamadas, almacenados de forma permanente en la blockchain), funciones (que leen ese estado o lo modifican) y eventos (registros que quedan grabados en el log de la transacción y que las aplicaciones externas pueden escuchar para reaccionar sin tener que consultar el estado completo constantemente). Tres propiedades lo distinguen de un programa normal: la ejecución es determinista y verificable por cualquier nodo, el almacenamiento es caro (cada byte que persiste en el estado global cuesta gas, así que el buen diseño minimiza lo que se guarda on-chain), y el código, una vez desplegado, es —por defecto— inmutable.",
-          "Esa inmutabilidad por defecto es, a la vez, la mayor garantía y el mayor riesgo del modelo: nadie puede cambiar unilateralmente las reglas después de que hayas confiado en ellas, pero tampoco hay forma sencilla de corregir un error una vez el contrato está en producción salvo que se haya diseñado explícitamente para poder actualizarse (con los patrones de proxy que se ven más adelante en el itinerario Developer). Por eso escribir un smart contract no se parece tanto a escribir software convencional como a redactar un contrato legal: cada palabra —cada línea— tiene que estar bien pensada porque corregirla después no siempre es una opción.",
+          "Esa inmutabilidad por defecto es, a la vez, la mayor garantía y el mayor riesgo del modelo: nadie puede cambiar unilateralmente las reglas después de que hayas confiado en ellas, pero tampoco hay forma sencilla de corregir un error una vez el contrato está en producción salvo que se haya diseñado explícitamente para poder actualizarse (con los patrones de proxy que se ven más adelante en el itinerario Desarrollo). Por eso escribir un smart contract no se parece tanto a escribir software convencional como a redactar un contrato legal: cada palabra —cada línea— tiene que estar bien pensada porque corregirla después no siempre es una opción.",
         ],
       },
       {
@@ -788,7 +788,7 @@ const baseModules: BaseModule[] = [
         content: [
           "El patrón de diseño más importante en Solidity es checks-effects-interactions: primero validar las condiciones (checks), después actualizar el estado propio del contrato (effects), y solo al final llamar a un contrato externo (interactions). Invertir ese orden es la causa directa del ataque de reentrancy que permitió el hackeo de The DAO en 2016: un contrato llamaba a una dirección externa para enviarle fondos antes de actualizar su propio registro de saldos, y esa dirección externa, maliciosa, volvía a llamar a la función original —que todavía veía el saldo antiguo— repitiendo el retiro varias veces antes de que la primera llamada terminara de ejecutarse.",
           "Otras familias de errores clásicas incluyen los fallos de control de acceso (una función sensible, como retirar fondos o cambiar un parámetro crítico, sin ninguna comprobación de quién la llama), los desbordamientos aritméticos (mitigados de forma automática desde Solidity 0.8.0, que revierte por defecto si una operación se sale del rango del tipo), y la dependencia de oráculos de precio manipulables, donde un atacante infla o desinfla artificialmente el precio que un contrato usa como referencia —normalmente mediante un préstamo relámpago— para forzar una liquidación o una operación ventajosa antes de que el precio vuelva a la normalidad.",
-          "La respuesta profesional a este historial de incidentes —que acumula miles de millones de dólares perdidos desde 2016— combina varias capas: reutilizar librerías auditadas y ampliamente probadas (OpenZeppelin Contracts, en vez de reescribir lógica de token o de control de acceso desde cero), escribir pruebas exhaustivas incluyendo fuzzing (módulo 8 y itinerario Developer), y pasar por una auditoría externa antes de manejar fondos reales de terceros. Ninguna capa por sí sola es suficiente; es la combinación de las tres lo que reduce el riesgo a un nivel razonable.",
+          "La respuesta profesional a este historial de incidentes —que acumula miles de millones de dólares perdidos desde 2016— combina varias capas: reutilizar librerías auditadas y ampliamente probadas (OpenZeppelin Contracts, en vez de reescribir lógica de token o de control de acceso desde cero), escribir pruebas exhaustivas incluyendo fuzzing (módulo 8 y itinerario Desarrollo), y pasar por una auditoría externa antes de manejar fondos reales de terceros. Ninguna capa por sí sola es suficiente; es la combinación de las tres lo que reduce el riesgo a un nivel razonable.",
         ],
       },
     ],
@@ -1028,7 +1028,7 @@ const baseModules: BaseModule[] = [
   {
     slug: "tokenization",
     number: 6,
-    title: "Tokenization",
+    title: "Tokenización",
     summary: "Llevar activos del mundo real a la cadena y qué se gana con ello.",
     duration: "3 h",
     points: 10,    sources:
@@ -1118,7 +1118,7 @@ const baseModules: BaseModule[] = [
         content: [
           "La deuda pública tokenizada es, hoy, el caso de uso con más volumen real: fondos que invierten en letras del Tesoro estadounidense a corto plazo y emiten participaciones on-chain, dando a instituciones acceso a un activo de bajísimo riesgo con liquidación casi instantánea entre wallets, en vez de los circuitos tradicionales de custodia y compensación. El crédito privado tokenizado —préstamos directos a empresas, gestionados y distribuidos como tokens— es la segunda categoría en crecimiento, aunque con mucha menos liquidez secundaria que la deuda pública.",
           "Los repos (operaciones de recompra) intradía entre bancos son otro caso consolidado: JPMorgan liquida por su plataforma Onyx (hoy integrada en Kinexys) miles de millones en repos entre grandes clientes institucionales, aprovechando la liquidación atómica para reducir el riesgo de contraparte de operaciones que tradicionalmente exigían coordinación manual entre las tesorerías de ambos bancos.",
-          "No todo caso de uso tiene el mismo encaje: tokenizar aporta valor claro cuando la liquidación es hoy lenta y cara, cuando el fraccionamiento abre el activo a inversores que antes no podían acceder al ticket mínimo, o cuando la programabilidad automatiza tareas hoy manuales (pago de cupones, por ejemplo). Aporta poco cuando solo se añade una capa técnica sobre un proceso que ya funciona bien, o cuando la liquidez on-chain real es insuficiente para que la promesa de negociabilidad continua signifique algo en la práctica —la pregunta que cierra este módulo y que se retoma, con más profundidad de negocio, en el itinerario Business.",
+          "No todo caso de uso tiene el mismo encaje: tokenizar aporta valor claro cuando la liquidación es hoy lenta y cara, cuando el fraccionamiento abre el activo a inversores que antes no podían acceder al ticket mínimo, o cuando la programabilidad automatiza tareas hoy manuales (pago de cupones, por ejemplo). Aporta poco cuando solo se añade una capa técnica sobre un proceso que ya funciona bien, o cuando la liquidez on-chain real es insuficiente para que la promesa de negociabilidad continua signifique algo en la práctica —la pregunta que cierra este módulo y que se retoma, con más profundidad de negocio, en el itinerario Negocio.",
         ],
       },
     ],
@@ -1185,7 +1185,7 @@ const baseModules: BaseModule[] = [
   {
     slug: "regulation",
     number: 7,
-    title: "Regulation",
+    title: "Regulación",
     summary: "El marco legal europeo: MiCA, AML y clasificación de tokens.",
     duration: "3 h",
     points: 10,    sources:
@@ -1350,7 +1350,7 @@ const baseModules: BaseModule[] = [
   {
     slug: "building",
     number: 8,
-    title: "Building",
+    title: "Construye tu dApp",
     summary:
       "Tu primer proyecto de principio a fin: entorno, contrato, tests y despliegue.",
     duration: "5 h",
@@ -1503,12 +1503,12 @@ const baseModules: BaseModule[] = [
 const baseTracks: BaseTrack[] = [
   {
     slug: "developer",
-    title: "Developer",
+    title: "Desarrollo",
     tagline: "De Solidity a la seguridad de contratos.",
     sources:
       "A partir de la documentación de Solidity y del Foundry Book, los cursos avanzados de Cyfrin Updraft (Advanced Foundry, Smart Contract Security, Assembly & Formal Verification), «Building Secure Contracts» de Trail of Bits, el material de Secureum y las buenas prácticas de ConsenSys Diligence.",
     overview: [
-      "El itinerario Developer parte de que ya sabes leer un contrato y monta encima la práctica profesional: escribir Solidity idiomático, probarlo de forma exhaustiva y pensar como quien va a intentar romperlo. No es «aprender otro lenguaje», es adquirir el criterio de ingeniería que exige un entorno donde cada bug es dinero y el código es público e inmutable.",
+      "El itinerario Desarrollo parte de que ya sabes leer un contrato y monta encima la práctica profesional: escribir Solidity idiomático, probarlo de forma exhaustiva y pensar como quien va a intentar romperlo. No es «aprender otro lenguaje», es adquirir el criterio de ingeniería que exige un entorno donde cada bug es dinero y el código es público e inmutable.",
       "En Solidity se trabaja el modelo de almacenamiento (slots, packing, mappings), el control de acceso, los patrones de actualización con proxies, el manejo de errores con custom errors y la optimización de gas cuando de verdad importa. La cadena de herramientas es Foundry: pruebas unitarias y de fork en el propio Solidity, fuzzing para bombardear las funciones con entradas aleatorias y, sobre todo, pruebas de invariante que verifican propiedades que deben cumplirse en cualquier estado del sistema.",
       "La parte de DeFi es de integración: componer con protocolos existentes (swaps, préstamos, oráculos), entender sus supuestos y no romperlos. Aquí se aprende a leer el código de terceros, a modelar cómo interactúan varios contratos y a detectar dependencias peligrosas —un oráculo manipulable, un token con hooks, una función de rescate con permisos amplios.",
       "Security es el hilo que recorre todo el itinerario. Se estudian las familias de vulnerabilidades (reentrancy, errores de control de acceso, manipulación de precio, ataques de préstamo relámpago, problemas de redondeo), el análisis estático con Slither, las nociones de verificación formal y una metodología de revisión. Los retos prácticos —Ethernaut, Damn Vulnerable DeFi— y las competiciones de auditoría (CodeHawks) convierten la teoría en reflejo.",
@@ -1601,7 +1601,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Security",
+        title: "Seguridad",
         detail: "Familias de vulnerabilidades, Slither, verificación formal y metodología de revisión.",
         content: [
           "Una metodología de revisión seria empieza por entender la superficie de ataque completa antes de mirar una sola línea de código: qué activos gestiona el contrato, quién puede llamar a qué funciones, qué dependencias externas tiene. A partir de ahí se revisan sistemáticamente las familias de vulnerabilidades conocidas —reentrancy, control de acceso, manipulación de oráculos, problemas de redondeo en operaciones aritméticas, ataques de préstamo relámpago— contrastando cada una contra el código real, no de memoria.",
@@ -1761,7 +1761,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Lending",
+        title: "Préstamos",
         detail: "Curvas de tipo por utilización, health factor y liquidaciones.",
         content: [
           "El modelo de tipo de interés por utilización en Aave o Compound suele tener forma de «codo» (kinked): por debajo de un umbral óptimo de utilización, el tipo sube suavemente con la demanda de préstamo; por encima de ese umbral, sube de forma mucho más pronunciada, para desincentivar con fuerza que el pool se quede sin liquidez disponible para quien quiera retirar sus depósitos. Diseñar bien ese umbral y esas pendientes es un ejercicio de calibración entre atraer suficiente liquidez y no penalizar en exceso a los prestatarios en condiciones normales.",
@@ -1779,7 +1779,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Risk",
+        title: "Riesgos",
         detail: "Oráculos, flash loans, MEV, puentes y un marco de evaluación de protocolos.",
         content: [
           "Defender un oráculo de manipulación combina varias técnicas: usar el precio promedio ponderado en el tiempo (TWAP) en vez del precio instantáneo, que es mucho más caro de manipular porque exige sostener el precio manipulado durante toda la ventana de tiempo, no solo durante una transacción; y agregar múltiples fuentes independientes (como hace Chainlink) para que manipular el precio final exija corromper varias de ellas a la vez, no solo el mercado más pequeño o menos líquido.",
@@ -1852,7 +1852,7 @@ const baseTracks: BaseTrack[] = [
   },
   {
     slug: "token-engineering",
-    title: "Token Engineering",
+    title: "Ingeniería de tokens",
     tagline: "Diseño de incentivos y economías on-chain.",
     sources:
       "A partir de los textos fundacionales de Trent McConaghy (BlockScience), «Foundations of Cryptoeconomic Systems» de Voshmgir y Zargham, el paper de financiación cuadrática de Buterin, Hitzig y Weyl, la documentación de cadCAD y el material de TE Academy.",
@@ -1923,7 +1923,7 @@ const baseTracks: BaseTrack[] = [
     },
     stages: [
       {
-        title: "Mechanism design",
+        title: "Diseño de mecanismos",
         detail: "Incentivos, teoría de juegos y resistencia a Sybil.",
         content: [
           "El mechanism design parte de una pregunta inversa a la de la teoría de juegos clásica: en vez de analizar qué pasa dado un juego fijo, se diseña el juego (las reglas, los pagos, la información disponible) para que el resultado deseado emerja del comportamiento egoísta y racional de los participantes, sin necesitar que nadie actúe altruistamente. Un mecanismo es compatible con incentivos cuando a cada participante le conviene revelar su información real o actuar honestamente, precisamente porque cualquier otra estrategia le sale peor.",
@@ -1941,7 +1941,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Simulation",
+        title: "Simulación",
         detail: "Modelos basados en agentes con cadCAD y barrido de parámetros.",
         content: [
           "Un modelo basado en agentes en cadCAD se construye separando tres piezas: el estado del sistema (qué variables lo describen en un momento dado —precio, oferta circulante, número de holders...), las políticas (funciones que, dado el estado actual, deciden qué acción toma cada tipo de agente: un holder, un validador, un arbitrajista) y los mecanismos (funciones que actualizan el estado según las acciones decididas). Esa separación permite razonar sobre cada pieza por separado y sustituir un supuesto de comportamiento de agente sin tener que rehacer todo el modelo.",
@@ -1950,7 +1950,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Governance",
+        title: "Gobernanza",
         detail: "Mecanismos de voto, tesorería, quadratic funding y minimización de gobernanza.",
         content: [
           "El voto ponderado por tokens (token-weighted voting) es el mecanismo más simple y el más usado, pero reproduce directamente la desigualdad de capital en poder de decisión —quien tiene más tokens decide más—, lo que en la práctica concentra el control en unos pocos holders grandes (ballenas) o en los fondos de capital riesgo que invirtieron temprano. El voto cuadrático intenta corregirlo: el coste de emitir n votos sobre una misma propuesta crece con el cuadrado de n, así que concentrar mucho poder de voto en una sola decisión sale desproporcionadamente caro, dando más peso relativo a que mucha gente distinta opine un poco que a que una persona opine mucho.",
@@ -2022,12 +2022,12 @@ const baseTracks: BaseTrack[] = [
   },
   {
     slug: "business",
-    title: "Business",
+    title: "Negocio",
     tagline: "Estrategia y modelos de negocio con blockchain.",
     sources:
       "A partir de «Do you need a Blockchain?» de Wüst y Gervais, la tesis «Fat Protocols» de Joel Monegro, «Some Simple Economics of the Blockchain» de Catalini y Gans (NBER), los toolkits del World Economic Forum, el informe «From ripples to waves» de McKinsey y el State of Crypto de a16z (2025-2026).",
     overview: [
-      "El itinerario Business responde a la pregunta que se hace toda dirección: ¿esto para qué me sirve y cuándo aporta valor? Se aprende a distinguir los casos en los que una blockchain resuelve un problema real —varias partes que no se fían entre sí, necesidad de un registro común y auditable, liquidación entre entidades— de los que se resuelven mejor con una base de datos normal. El árbol de decisión de Wüst y Gervais es la herramienta central.",
+      "El itinerario Negocio responde a la pregunta que se hace toda dirección: ¿esto para qué me sirve y cuándo aporta valor? Se aprende a distinguir los casos en los que una blockchain resuelve un problema real —varias partes que no se fían entre sí, necesidad de un registro común y auditable, liquidación entre entidades— de los que se resuelven mejor con una base de datos normal. El árbol de decisión de Wüst y Gervais es la herramienta central.",
       "A partir de ahí se estudian los modelos de negocio: la tesis de los «fat protocols» y su matiz posterior, el uso de tokens para arrancar redes y resolver el problema del arranque en frío, los modelos B2B de liquidación y conciliación, y la tokenización de activos como palanca de nuevos productos (enlaza con el módulo 6 de Fundamentals). Se analiza también el problema de la velocidad del token y por qué muchos diseños de utilidad no capturan valor.",
       "La estrategia incluye el go-to-market y la adopción: infraestructura permisionada frente a pública, integración con sistemas existentes, y la regulación como restricción de diseño —en Europa, MiCA marca qué se puede lanzar y cómo—. Se revisan iniciativas de banca e infraestructura de mercados (proyectos de liquidación mayorista de bancos centrales, consorcios de tokenización) para ver qué está pasando de verdad.",
       "El itinerario se apoya en datos actuales de 2026: volúmenes de pagos con stablecoins, crecimiento de deuda pública tokenizada y de crédito privado on-chain, y adopción empresarial. El resultado esperado es que sepas construir un caso de negocio honesto: qué mejora, cuánto, para quién, y qué riesgos y costes trae.",
@@ -2097,7 +2097,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Business models",
+        title: "Modelos de negocio",
         detail: "Fat protocols, tokens para redes, B2B y captura de valor.",
         content: [
           "La tesis de los «fat protocols» de Joel Monegro (2016) observó que, al contrario que en la web tradicional —donde el valor se acumula en la capa de aplicación (Google, Facebook) y el protocolo subyacente (HTTP, TCP/IP) no captura casi nada—, en cripto el valor tiende a acumularse en la capa de protocolo (el token de la blockchain) más que en las aplicaciones construidas encima. La tesis se ha matizado con los años —muchas aplicaciones con su propio token también capturan valor considerable—, pero sigue siendo un marco útil para preguntarse, en cualquier nuevo proyecto, en qué capa se va a acumular el valor y por qué.",
@@ -2106,7 +2106,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Tokenization",
+        title: "Tokenización",
         detail: "Nuevos productos sobre activos tokenizados y su caso de negocio.",
         content: [
           "Tokenizar un activo abre la puerta a productos financieros que antes no eran viables por coste operativo: fraccionar un inmueble en participaciones de cien euros no compensaba el coste legal y administrativo de gestionar miles de copropietarios con herramientas tradicionales, pero sí compensa si la emisión, el registro de propiedad y el reparto de rentas se automatizan en un contrato inteligente. El caso de negocio no está en la tecnología en sí, está en el mercado nuevo que esa reducción de coste operativo hace posible abrir.",
@@ -2115,7 +2115,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Strategy",
+        title: "Estrategia",
         detail: "Go-to-market, adopción, permisionado vs. público y regulación como límite.",
         content: [
           "Elegir entre una infraestructura permisionada (una red privada entre unos pocos participantes conocidos, como Hyperledger Besu o Quorum) y una pública exige valorar un trade-off claro: lo permisionado da control sobre quién participa, cumplimiento más sencillo y mayor privacidad, a cambio de perder buena parte de la confianza distribuida y de la composabilidad abierta que hace valiosa a una red pública en primer lugar. Muchas iniciativas empresariales empiezan permisionadas —más fácil de vender internamente, menos riesgo regulatorio— y evalúan después si migrar a una red pública aporta suficiente valor adicional como para justificar el cambio.",
@@ -2277,7 +2277,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Token classification",
+        title: "Clasificación de tokens",
         detail: "ART, EMT, «otros» e instrumentos financieros: cómo se decide.",
         content: [
           "Clasificar un token exige un análisis en cascada, no una intuición: primero se comprueba si el token es, en realidad, un instrumento financiero bajo MiFID II —da derechos de participación en beneficios, de voto societario, o funciona como valor negociable en un mercado regulado— en cuyo caso MiCA no se aplica en absoluto y rige el régimen de valores tradicional, con sus propias exigencias de folleto y de intermediarios autorizados.",
@@ -2286,7 +2286,7 @@ const baseTracks: BaseTrack[] = [
         ],
       },
       {
-        title: "Compliance",
+        title: "Cumplimiento normativo",
         detail: "Hoja de ruta de licencia CASP, white paper y obligaciones continuadas.",
         content: [
           "La hoja de ruta para obtener una licencia de CASP empieza mucho antes de presentar la solicitud formal: exige tener ya montada una estructura de gobierno corporativo con responsables identificados de cumplimiento y de gestión de riesgos, un plan de negocio detallado, procedimientos de KYC y AML operativos (no solo documentados sobre el papel), y el capital mínimo exigido según el tipo de servicio —custodia, negociación, asesoramiento— efectivamente disponible, no solo comprometido.",
@@ -2451,56 +2451,56 @@ export const certifications: Certification[] = [
   },
   {
     slug: "defi",
-    title: "SSBA DeFi Certificate",
+    title: "Certificado SSBA en DeFi",
     requirement: "Completa el itinerario DeFi y su proyecto final.",
     points: 120,
   },
   {
     slug: "developer",
-    title: "SSBA Blockchain Developer",
-    requirement: "Completa el itinerario Developer y despliega una dApp.",
+    title: "Certificado SSBA en Desarrollo blockchain",
+    requirement: "Completa el itinerario Desarrollo y despliega una dApp.",
     points: 150,
   },
   {
     slug: "token-engineering",
-    title: "SSBA Token Engineering",
-    requirement: "Completa el itinerario Token Engineering y su simulación final.",
+    title: "Certificado SSBA en Ingeniería de tokens",
+    requirement: "Completa el itinerario Ingeniería de tokens y su simulación final.",
     points: 120,
   },
   {
     slug: "business",
-    title: "SSBA Blockchain for Business",
-    requirement: "Completa el itinerario Business y su caso de negocio.",
+    title: "Certificado SSBA en Blockchain para negocio",
+    requirement: "Completa el itinerario Negocio y su caso de negocio.",
     points: 80,
   },
   {
     slug: "legal",
-    title: "SSBA Crypto Law & Compliance",
+    title: "Certificado SSBA en Derecho cripto y cumplimiento",
     requirement: "Completa el itinerario Legal y su memo de clasificación.",
     points: 120,
   },
   {
     slug: "bitcoin",
-    title: "SSBA Bitcoin Protocol",
+    title: "Certificado SSBA en Protocolo Bitcoin",
     requirement: "Completa el itinerario Bitcoin y monta tu nodo y tu canal de Lightning.",
     points: 120,
   },
   {
     slug: "security",
-    title: "SSBA Smart Contract Security",
-    requirement: "Completa el itinerario Security y su auditoría final.",
+    title: "Certificado SSBA en Seguridad de smart contracts",
+    requirement: "Completa el itinerario Seguridad y su auditoría final.",
     points: 150,
   },
   {
     slug: "institutional",
-    title: "SSBA Digital Assets in Institutional Finance",
-    requirement: "Completa el itinerario Institutional Finance y su informe para el comité de riesgos.",
+    title: "Certificado SSBA en Activos digitales y finanzas institucionales",
+    requirement: "Completa el itinerario Finanzas institucionales y su informe para el comité de riesgos.",
     points: 120,
   },
   {
     slug: "zero-knowledge",
-    title: "SSBA Zero-Knowledge",
-    requirement: "Completa el itinerario Zero-Knowledge y su circuito verificado en la cadena.",
+    title: "Certificado SSBA en Conocimiento cero",
+    requirement: "Completa el itinerario Conocimiento cero y su circuito verificado en la cadena.",
     points: 150,
   },
 ];

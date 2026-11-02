@@ -1,4 +1,4 @@
-/** Subtemas desarrollados de Scaling & Interoperability: un subtema por concepto. */
+/** Subtemas desarrollados de Escalabilidad e interoperabilidad: un subtema por concepto. */
 import type { Subtopic } from "../../academy";
 import { s } from "../../academy-subtopics/helpers";
 
@@ -49,7 +49,7 @@ export const scalingDeep: Record<string, Subtopic[]> = {
     ]),
     s("Pruebas de validez", [
       "En un rollup ZK, cada lote va acompañado de una prueba criptográfica de que la transición de estado es correcta. El contrato de Ethereum verifica la prueba y, si es válida, acepta el estado sin periodo de disputa.",
-      "Generar la prueba es costoso y exige hardware especializado, pero verificarla es barato y constante. El itinerario Zero-Knowledge explica cómo funcionan estas pruebas.",
+      "Generar la prueba es costoso y exige hardware especializado, pero verificarla es barato y constante. El itinerario Conocimiento cero explica cómo funcionan estas pruebas.",
     ]),
     s("Tiempos de retirada", [
       "En un rollup optimista, una retirada nativa a Ethereum espera el periodo de disputa, unos siete días. En un rollup ZK, espera a que se genere y verifique la prueba del lote, normalmente horas o menos.",

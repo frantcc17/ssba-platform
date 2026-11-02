@@ -15,7 +15,7 @@ export default function AcademyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="LEARN"
+        eyebrow="APRENDE"
         title="SSBA Academy"
         intro="Educación blockchain estructurada, sea cual sea tu carrera. Empieza por los fundamentos, elige un itinerario y certifícate."
       />

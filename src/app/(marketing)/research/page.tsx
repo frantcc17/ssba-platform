@@ -9,7 +9,7 @@ export default function ResearchPage() {
   return (
     <>
       <PageHeader
-        eyebrow="RESEARCH"
+        eyebrow="INVESTIGA"
         title="Investigación universitaria"
         intro="No solo estudiantes que van a los congresos: jóvenes investigadores que aportan conocimiento al sector."
       />

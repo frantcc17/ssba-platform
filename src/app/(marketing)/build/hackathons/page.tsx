@@ -4,7 +4,7 @@ import { HackGallery } from "@/components/marketing/hack-gallery";
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="BUILD · HACK" title="SSBA Hack"
+      <PageHeader eyebrow="CONSTRUYE · HACK" title="SSBA Hack"
         intro="Hackathons nacionales junto a asociaciones de IA, programación y finanzas, con un protocolo y una empresa como partners." />
       <ProseSection title="Por qué en conjunto">
         <p className="text-slate-600">

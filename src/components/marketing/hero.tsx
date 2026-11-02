@@ -52,7 +52,7 @@ export async function Hero() {
                 className="rounded-full border border-white/15 px-3 py-1 font-mono text-xs tracking-wider transition hover:border-white/40"
               >
                 <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} />
-                {p.key}
+                {p.title.toUpperCase()}
               </Link>
             ))}
           </div>

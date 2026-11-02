@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <>
       <PageHeader
-        eyebrow="RESEARCH · DIVISIONS"
+        eyebrow="INVESTIGA · DIVISIONES"
         title="Divisiones de investigación"
         intro="Equipos universitarios organizados por área. Cada división agrupa varias líneas de investigación activas."
       />

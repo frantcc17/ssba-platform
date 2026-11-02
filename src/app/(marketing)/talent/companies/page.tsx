@@ -26,7 +26,7 @@ const knowledge = [
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="TALENT · COMPANIES" title="Para empresas"
+      <PageHeader eyebrow="TALENTO · EMPRESAS" title="Para empresas"
         intro="Accede a una cantera de estudiantes blockchain ya formados y con proyectos demostrables." />
 
       <ProseSection title="Nuestra propuesta de valor">

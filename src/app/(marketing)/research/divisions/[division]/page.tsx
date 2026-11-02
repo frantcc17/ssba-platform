@@ -32,7 +32,7 @@ export default async function Page({
 
   return (
     <>
-      <PageHeader eyebrow={`RESEARCH · ${d.status.toUpperCase()}`} title={d.title} intro={d.summary} />
+      <PageHeader eyebrow={`INVESTIGA · ${d.status.toUpperCase()}`} title={d.title} intro={d.summary} />
       <ProseSection title="Líneas de investigación">
         <div className="grid gap-3 md:grid-cols-2">
           {d.lines.map((l) => (

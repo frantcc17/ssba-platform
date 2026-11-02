@@ -1,4 +1,4 @@
-/** Subtemas desarrollados del itinerario Security: un subtema por concepto. */
+/** Subtemas desarrollados del itinerario Seguridad: un subtema por concepto. */
 import type { Subtopic } from "../../academy";
 import { s } from "../../academy-subtopics/helpers";
 

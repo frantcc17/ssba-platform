@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="ABOUT"
+        eyebrow="SOBRE SSBA"
         title="Spanish Students Blockchain Association"
         intro="Conectamos a los estudiantes universitarios de España interesados en blockchain a través de siete pilares integrados."
       />

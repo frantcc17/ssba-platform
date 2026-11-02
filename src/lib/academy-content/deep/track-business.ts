@@ -34,7 +34,7 @@ export const trackBusinessDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  "Business models": [
+  "Modelos de negocio": [
     s("Fuentes de ingresos en cripto", [
       "Los negocios del sector ganan dinero con comisiones de intercambio, intereses de préstamos, servicios de custodia, emisión de stablecoins (por el rendimiento de las reservas), infraestructura (nodos, datos, oráculos), software para empresas y servicios profesionales.",
       "Los negocios más rentables del sector son, a menudo, los más parecidos a los tradicionales: exchanges y emisores de stablecoins.",
@@ -65,7 +65,7 @@ export const trackBusinessDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Tokenization: [
+  Tokenización: [
     s("Construir el caso de negocio de un activo tokenizado", [
       "El caso de negocio de una tokenización compara el proceso actual de emisión, distribución, liquidación y servicio del activo con el tokenizado: cuántos intermediarios sobran, cuánto tiempo se ahorra, qué nuevos inversores se alcanzan y qué cuesta la infraestructura.",
       "Los ahorros más grandes suelen estar en la liquidación y en la gestión posterior (pagos de cupones, juntas, registros), no en la emisión.",
@@ -92,7 +92,7 @@ export const trackBusinessDeep: Record<string, Subtopic[]> = {
     ]),
   ],
 
-  Strategy: [
+  Estrategia: [
     s("Red pública, permisionada o de consorcio", [
       "Una red pública ofrece apertura, interoperabilidad y neutralidad, a cambio de transparencia de los datos y dependencia de una infraestructura que nadie controla. Una permisionada o de consorcio ofrece control y privacidad, a cambio de menos interoperabilidad y de una gobernanza que hay que construir.",
       "La tendencia reciente de las grandes instituciones es usar redes públicas con capas de privacidad o redes permisionadas conectadas a las públicas.",

@@ -3,7 +3,7 @@ import type { NewModule } from "./types";
 
 export const scaling: NewModule = {
   slug: "scaling",
-  title: "Scaling & Interoperability",
+  title: "Escalabilidad e interoperabilidad",
   summary: "Rollups, disponibilidad de datos y puentes: cómo crecen las blockchains y dónde se rompen al conectarse.",
   duration: "4 h",
   sources:

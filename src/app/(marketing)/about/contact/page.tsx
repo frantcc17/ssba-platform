@@ -7,7 +7,7 @@ import { LINKEDIN_URL } from "@/lib/home-content";
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="ABOUT · CONTACT" title="Contacto"
+      <PageHeader eyebrow="SOBRE SSBA · CONTACTO" title="Contacto"
         intro="¿Quieres colaborar, patrocinar o traer SSBA a tu universidad? Hablemos." />
       <ProseSection>
         <div className="grid gap-4 md:grid-cols-2">

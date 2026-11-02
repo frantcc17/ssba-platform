@@ -3,7 +3,7 @@ import type { NewModule } from "./types";
 
 export const custody: NewModule = {
   slug: "custody",
-  title: "Wallets & Custody",
+  title: "Wallets y custodia",
   summary: "Cómo se guardan las claves, de una wallet personal a la cámara acorazada de un custodio, y cómo se pierden.",
   duration: "3 h",
   sources:

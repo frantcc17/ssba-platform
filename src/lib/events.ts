@@ -44,7 +44,7 @@ export const recurringEvents: RecurringEvent[] = [
     about:
       "El gran encuentro dedicado a Bitcoin en Madrid: decenas de ponentes y cerca de mil asistentes entre desarrolladores, inversores, empresas y la comunidad bitcoiner.",
     ssba:
-      "Delegación centrada en Bitcoin: protocolo, Lightning, custodia y adopción. Encaja con el itinerario Bitcoin y con el módulo Wallets & Custody.",
+      "Delegación centrada en Bitcoin: protocolo, Lightning, custodia y adopción. Encaja con el itinerario Bitcoin y con el módulo Wallets y custodia.",
     url: "https://madbitcoinsummit.com",
     partner: true,
     tags: ["Bitcoin", "Lightning", "Comunidad"],
@@ -77,7 +77,7 @@ export const recurringEvents: RecurringEvent[] = [
     about:
       "La antigua Paris Blockchain Week, ahora Signal Week: la cumbre institucional de activos digitales de Europa. Instituciones financieras, reguladores, fondos y builders en el Palais des Congrès de París.",
     ssba:
-      "Enviamos delegación con foco en finanzas y regulación. Buen terreno para los itinerarios Legal e Institutional Finance y para hablar con fondos y empresas de tokenización.",
+      "Enviamos delegación con foco en finanzas y regulación. Buen terreno para los itinerarios Legal y Finanzas institucionales y para hablar con fondos y empresas de tokenización.",
     url: "https://www.parisblockchainweek.com",
     partner: true,
     tags: ["Finanzas", "Regulación", "Instituciones"],
@@ -126,7 +126,7 @@ export const recurringEvents: RecurringEvent[] = [
     about:
       "Semana centrada en el uso institucional y regulado de blockchain —fondos, tokenización de activos, infraestructura de mercados y marco europeo— desde uno de los centros financieros de la UE.",
     ssba:
-      "Delegación pequeña y muy enfocada: tokenización de activos del mundo real (RWA), fondos y compliance. Encaja con los itinerarios Institutional Finance, DeFi y Legal.",
+      "Delegación pequeña y muy enfocada: tokenización de activos del mundo real (RWA), fondos y compliance. Encaja con los itinerarios Finanzas institucionales, DeFi y Legal.",
     url: "https://www.blockchainweek.lu",
     partner: true,
     tags: ["Tokenización", "Fondos", "Compliance"],

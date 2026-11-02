@@ -5,7 +5,7 @@ import { LeadForm } from "@/components/forms/lead-form";
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="CHAPTERS · START" title="Crea un chapter"
+      <PageHeader eyebrow="CHAPTERS · CREA EL TUYO" title="Crea un chapter"
         intro="Lleva SSBA a tu universidad. Te damos la marca, el contenido y la red; tú pones el equipo local." />
       <ProseSection title="El embudo">
         <ol className="space-y-3 text-slate-600">

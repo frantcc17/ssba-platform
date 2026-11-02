@@ -5,7 +5,7 @@ import { PartnersDirectory } from "@/components/marketing/partners-directory";
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="ABOUT · PARTNERS" title="Partners"
+      <PageHeader eyebrow="SOBRE SSBA · PARTNERS" title="Partners"
         intro="Un modelo de ecosistema: cada partner aporta algo distinto y accede a talento, universidad, research, eventos y marca. Pulsa un logo para ver su ficha." />
       <ProseSection><PartnersDirectory /></ProseSection>
     </>

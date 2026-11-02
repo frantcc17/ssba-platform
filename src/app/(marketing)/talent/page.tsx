@@ -13,7 +13,7 @@ export default function TalentPage() {
   return (
     <>
       <PageHeader
-        eyebrow="TALENT"
+        eyebrow="TALENTO"
         title="Del aprendizaje al empleo"
         intro="Todo lo que construyes en SSBA genera talento. Talent Network lo conecta con las empresas del ecosistema."
       />

@@ -3,7 +3,7 @@ import type { NewTrack } from "./types";
 
 export const securityTrack: NewTrack = {
   slug: "security",
-  title: "Security",
+  title: "Seguridad",
   tagline: "Auditar contratos como un profesional: metodología, vulnerabilidades, herramientas e incidentes.",
   sources:
     "A partir del curso de seguridad de Cyfrin Updraft, Secureum, la guía «Building Secure Contracts» de Trail of Bits, el Smart Contract Security Field Guide, el OWASP Smart Contract Top 10, los informes públicos de Code4rena e Immunefi y el marco de respuesta de SEAL 911.",

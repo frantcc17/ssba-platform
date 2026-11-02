@@ -15,7 +15,7 @@ export default function BuildPage() {
   return (
     <>
       <PageHeader
-        eyebrow="BUILD"
+        eyebrow="CONSTRUYE"
         title="Construye de verdad"
         intro="La teoría se olvida; los proyectos se recuerdan. Aquí pasas de aprender a construir cosas que puedes enseñar."
       />

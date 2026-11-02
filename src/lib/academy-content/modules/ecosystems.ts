@@ -3,7 +3,7 @@ import type { NewModule } from "./types";
 
 export const ecosystems: NewModule = {
   slug: "ecosystems",
-  title: "Beyond Ethereum",
+  title: "Más allá de Ethereum",
   summary: "Solana, Cosmos, Polkadot, las capas sobre Bitcoin y las redes permisionadas: cómo comparar cadenas con criterio.",
   duration: "3 h",
   sources:

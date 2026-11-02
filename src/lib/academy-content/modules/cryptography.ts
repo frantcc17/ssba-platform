@@ -3,7 +3,7 @@ import type { NewModule } from "./types";
 
 export const cryptography: NewModule = {
   slug: "cryptography",
-  title: "Cryptography",
+  title: "Criptografía",
   summary: "Hashes, firmas digitales y árboles de Merkle: las tres piezas sobre las que se apoya toda blockchain.",
   duration: "4 h",
   sources:

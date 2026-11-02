@@ -79,7 +79,7 @@ function SeatGrid({ seats, large = false }: { seats: Seat[]; large?: boolean }) 
 export default function Page() {
   return (
     <>
-      <PageHeader eyebrow="ABOUT · GOVERNANCE" title="Gobernanza"
+      <PageHeader eyebrow="SOBRE SSBA · GOBERNANZA" title="Gobernanza"
         intro="Cómo se organiza y decide la asociación: junta, chapters y comunidad." />
       <ProseSection>
         <p className="text-slate-600">

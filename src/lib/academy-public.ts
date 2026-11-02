@@ -58,7 +58,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Una blockchain es un registro que miles de desconocidos mantienen sin que nadie esté al mando. Aquí ves cómo se encadenan los bloques, cómo la red se pone de acuerdo aunque haya participantes deshonestos y qué significa que una transacción sea definitiva.",
     audience: "Cualquier perfil que quiera entender la tecnología por dentro.",
-    prerequisites: "Money & Bitcoin y Cryptography.",
+    prerequisites: "Dinero y Bitcoin y Criptografía.",
     reviewed: REVIEWED,
     outcomes: [
       "Explicar cómo el hash encadena los bloques y hace detectable cualquier cambio",
@@ -82,8 +82,8 @@ export const moduleInfo: Record<string, CourseInfo> = {
     level: "Intro",
     description:
       "Ethereum convirtió la blockchain en un ordenador mundial programable. Este módulo explica cuentas, gas y la máquina virtual (EVM), y cómo las redes de capa 2 han llevado su capacidad a millones de usuarios.",
-    audience: "Cualquier perfil; imprescindible antes de Smart Contracts o DeFi.",
-    prerequisites: "Blockchain. Recomendado: Wallets & Custody.",
+    audience: "Cualquier perfil; imprescindible antes de Smart contracts o DeFi.",
+    prerequisites: "Blockchain. Recomendado: Wallets y custodia.",
     reviewed: REVIEWED,
     outcomes: [
       "Diferenciar cuentas externas y cuentas de contrato",
@@ -133,7 +133,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Las finanzas descentralizadas replican intercambio, préstamo y dinero estable con contratos públicos en lugar de entidades. Este módulo explica cómo funcionan los protocolos principales y, sobre todo, de dónde sale su rendimiento y qué riesgos asumes.",
     audience: "Perfiles de economía, finanzas e ingeniería.",
-    prerequisites: "Smart Contracts. Recomendado: Scaling & Interoperability.",
+    prerequisites: "Smart contracts. Recomendado: Escalabilidad e interoperabilidad.",
     reviewed: REVIEWED,
     outcomes: [
       "Calcular el precio y el deslizamiento de un swap en un AMM de producto constante",
@@ -182,7 +182,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Desde el 1 de julio de 2026, operar con criptoactivos en la UE exige licencia MiCA. Este módulo explica el marco europeo, las obligaciones antiblanqueo, cómo se clasifica un token y qué supone el cumplimiento normativo en la práctica.",
     audience: "Perfiles de derecho, empresa y cualquiera que quiera emprender en el sector.",
-    prerequisites: "Money & Bitcoin.",
+    prerequisites: "Dinero y Bitcoin.",
     reviewed: REVIEWED,
     outcomes: [
       "Clasificar un token como ART, EMT, otro criptoactivo o instrumento financiero",
@@ -207,7 +207,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "El módulo práctico: montas un entorno profesional con Foundry, escribes y pruebas un contrato, lo despliegas en una red de pruebas y publicas una pequeña dApp. Al terminar tienes un proyecto propio que enseñar.",
     audience: "Quien quiera construir; no hace falta ser ingeniero, sí tener paciencia.",
-    prerequisites: "Smart Contracts.",
+    prerequisites: "Smart contracts.",
     reviewed: REVIEWED,
     outcomes: [
       "Configurar un proyecto Foundry y compilarlo",
@@ -232,7 +232,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "Toda blockchain se apoya en tres piezas criptográficas: funciones hash, firmas digitales y árboles de Merkle. En este módulo entiendes cómo funcionan, qué garantizan y qué no, y por qué los ordenadores cuánticos son una amenaza a largo plazo que ya se está preparando.",
     audience: "Cualquier perfil; no hace falta saber matemáticas avanzadas.",
-    prerequisites: "Money & Bitcoin.",
+    prerequisites: "Dinero y Bitcoin.",
     reviewed: REVIEWED,
     outcomes: [
       "Calcular y verificar el hash de un dato y explicar el efecto avalancha",
@@ -247,7 +247,7 @@ export const moduleInfo: Record<string, CourseInfo> = {
     description:
       "En cripto, quien controla la clave controla el dinero. Este módulo explica los tipos de wallet, cómo funcionan y se guardan las frases semilla, cómo se monta una multifirma, qué exige MiCA a los custodios y cómo evitar el engaño que más dinero hace perder: firmar sin saber qué se firma.",
     audience: "Cualquier perfil. Imprescindible antes de usar DeFi con dinero real.",
-    prerequisites: "Money & Bitcoin y Cryptography.",
+    prerequisites: "Dinero y Bitcoin y Criptografía.",
     reviewed: REVIEWED,
     outcomes: [
       "Elegir el tipo de wallet adecuado según el importe y el uso",
@@ -297,7 +297,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "El itinerario para quien quiere desarrollar contratos de nivel profesional: Solidity a fondo, testing con Foundry, integración con protocolos DeFi y, sobre todo, seguridad. Termina con un protocolo propio probado, desplegado y verificado.",
     audience: "Estudiantes de informática, telecomunicaciones o perfiles autodidactas con base de programación.",
-    prerequisites: "Fundamentals completo, en especial Smart Contracts y Building.",
+    prerequisites: "Fundamentals completo, en especial Smart contracts y Construye tu dApp.",
     reviewed: REVIEWED,
     outcomes: [
       "Diseñar el almacenamiento de un contrato para minimizar el gas",
@@ -344,7 +344,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "Blockchain explicado para quien toma decisiones: qué problemas resuelve de verdad, qué modelos de negocio funcionan, cómo crear productos sobre activos tokenizados y cómo llevarlos al mercado dentro del marco regulatorio.",
     audience: "Perfiles de ADE, marketing, consultoría y emprendimiento. Sin requisitos técnicos.",
-    prerequisites: "Recomendado: Money & Bitcoin, Blockchain y Tokenization de Fundamentals.",
+    prerequisites: "Recomendado: Dinero y Bitcoin, Blockchain y Tokenización de Fundamentals.",
     reviewed: REVIEWED,
     outcomes: [
       "Decidir con un marco objetivo si un problema necesita una blockchain",
@@ -359,7 +359,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "El itinerario jurídico: MiCA título a título, el nuevo paquete antiblanqueo europeo, la clasificación de tokens y la hoja de ruta para obtener una licencia de proveedor de servicios. Con el foco puesto en España y la CNMV.",
     audience: "Estudiantes de Derecho, ADE y perfiles de compliance.",
-    prerequisites: "Regulation, de Fundamentals.",
+    prerequisites: "Regulación, de Fundamentals.",
     reviewed: REVIEWED,
     outcomes: [
       "Localizar en MiCA la obligación aplicable a un caso concreto",
@@ -375,7 +375,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "Bitcoin como lo entiende un desarrollador del protocolo: cómo se construyen y validan las transacciones, qué cambiaron SegWit y Taproot, por qué ejecutar tu propio nodo, cómo funciona Lightning y cómo se diseña una custodia multifirma con recuperación. Todo se practica en signet, la red de pruebas de Bitcoin.",
     audience: "Perfiles técnicos y curiosos que quieren entender Bitcoin por dentro; también juristas y financieros que trabajan con custodia.",
-    prerequisites: "Money & Bitcoin, Cryptography y Wallets & Custody, de Fundamentals.",
+    prerequisites: "Dinero y Bitcoin, Criptografía y Wallets y custodia, de Fundamentals.",
     reviewed: REVIEWED,
     outcomes: [
       "Leer y validar a mano los scripts de una transacción de Bitcoin",
@@ -391,7 +391,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "El oficio de auditor de contratos inteligentes: metodología de revisión, familias de vulnerabilidades con casos reales, análisis estático, fuzzing y verificación formal, ataques propios de DeFi y respuesta a incidentes. Termina con una auditoría completa y un informe profesional.",
     audience: "Developers con experiencia en Solidity que quieren dedicarse a la seguridad o participar en concursos de auditoría.",
-    prerequisites: "Itinerario Developer, o experiencia equivalente con Solidity y Foundry.",
+    prerequisites: "Itinerario Desarrollo, o experiencia equivalente con Solidity y Foundry.",
     reviewed: REVIEWED,
     outcomes: [
       "Planificar una auditoría y escribir el modelo de amenazas de un protocolo",
@@ -407,7 +407,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "Cómo están entrando los activos digitales en la banca y los bancos centrales: capital y custodia según Basilea y MiCA, el debate entre stablecoins, depósitos tokenizados y CBDC, el euro digital, la liquidación de activos tokenizados con dinero de banco central y los productos que ya se venden a clientes.",
     audience: "Estudiantes de ADE, Economía, Finanzas y Derecho, y profesionales de banca.",
-    prerequisites: "Fundamentals, en especial Tokenization y Regulation.",
+    prerequisites: "Fundamentals, en especial Tokenización y Regulación.",
     reviewed: REVIEWED,
     outcomes: [
       "Calcular el capital que exige a un banco una exposición a criptoactivos según Basilea",
@@ -423,7 +423,7 @@ export const trackInfo: Record<string, CourseInfo & { hours: number }> = {
     description:
       "Demostrar sin revelar: las pruebas de conocimiento cero, las matemáticas que las sostienen, los grandes sistemas de prueba (Groth16, PLONK, STARK), cómo se escribe y audita un circuito y sus aplicaciones en escalabilidad, identidad y privacidad, incluido su encaje con la normativa antiblanqueo.",
     audience: "Perfiles de matemáticas, informática y telecomunicaciones, y developers con interés en criptografía.",
-    prerequisites: "Cryptography y Smart Contracts, de Fundamentals. Ayuda saber programar.",
+    prerequisites: "Criptografía y Smart contracts, de Fundamentals. Ayuda saber programar.",
     reviewed: REVIEWED,
     outcomes: [
       "Explicar completitud, solidez y conocimiento cero con ejemplos",

@@ -42,7 +42,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«El precio del pool es el precio de mercado.» Puede manipularse dentro de una transacción.",
       ],
     },
-    Security: {
+    Seguridad: {
       question: "Tienes 48 horas para revisar un contrato de 500 líneas. ¿Por dónde empiezas?",
       practice: [
         "Ejecuta Slither sobre tu proyecto y clasifica cada aviso como real o falso positivo.",
@@ -68,7 +68,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«La liquidez concentrada siempre rinde más.» Rinde más mientras el precio está en tu rango; fuera de él no cobras comisiones.",
       ],
     },
-    Lending: {
+    Préstamos: {
       question: "¿Por qué el tipo de interés de Aave puede saltar del 5 % al 50 % en minutos?",
       practice: [
         "En la documentación de Aave, localiza los parámetros de la curva de tipos (utilización óptima y pendientes) de un activo.",
@@ -92,7 +92,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«Sobrecolateralizar elimina el riesgo.» Lo reduce, pero una caída brusca del colateral puede superar el margen.",
       ],
     },
-    Risk: {
+    Riesgos: {
       question: "Antes de depositar 10.000 € en un protocolo, ¿qué diez preguntas te harías?",
       practice: [
         "Elige un protocolo y localiza sus auditorías, su programa de bug bounty y quién puede actualizar sus contratos.",
@@ -106,7 +106,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
     },
   },
   "token-engineering": {
-    "Mechanism design": {
+    "Diseño de mecanismos": {
       question: "¿Cómo diseñas unas reglas para que a cada participante le convenga hacer lo que tú quieres?",
       practice: [
         "Describe un airdrop que premie a usuarios reales y escribe tres formas en que un atacante Sybil intentaría aprovecharlo.",
@@ -130,7 +130,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«Quemar tokens crea valor por sí solo.» Solo si la quema procede de ingresos reales del protocolo.",
       ],
     },
-    Simulation: {
+    Simulación: {
       question: "¿Cómo pruebas una economía de token antes de que haya dinero real en juego?",
       practice: [
         "Instala cadCAD o radCAD y ejecuta su ejemplo básico.",
@@ -142,7 +142,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«Con un escenario basta.» El valor está en ver cuándo y por qué falla el diseño.",
       ],
     },
-    Governance: {
+    Gobernanza: {
       question: "Si un fondo tiene el 20 % de los votos de una DAO, ¿quién decide realmente?",
       practice: [
         "En tally.xyz o snapshot.org, revisa las últimas propuestas de una DAO grande y su participación.",
@@ -168,7 +168,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«Toda blockchain es pública.» Hay redes permisionadas para consorcios.",
       ],
     },
-    "Business models": {
+    "Modelos de negocio": {
       question: "¿Cómo gana dinero un protocolo si su código es abierto y cualquiera puede copiarlo?",
       practice: [
         "En tokenterminal.com, compara los ingresos de dos protocolos de la misma categoría.",
@@ -180,7 +180,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«Lo que es código abierto no se puede defender.» La liquidez, la marca y los efectos de red son difíciles de copiar.",
       ],
     },
-    Tokenization: {
+    Tokenización: {
       question: "¿Qué producto financiero nuevo podría lanzar un banco gracias a la tokenización?",
       practice: [
         "Elige un activo (un fondo, una factura, un inmueble) y describe cómo sería su versión tokenizada.",
@@ -192,7 +192,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«El ahorro es la tecnología.» El ahorro viene de rediseñar el proceso, no de usar una blockchain.",
       ],
     },
-    Strategy: {
+    Estrategia: {
       question: "¿Red pública, permisionada o ninguna? ¿Cómo se toma esa decisión en un comité?",
       practice: [
         "Elige un caso de uso y compara red pública y permisionada en coste, privacidad, interoperabilidad y regulación.",
@@ -230,7 +230,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«Las wallets no alojadas están prohibidas.» Están permitidas, con medidas reforzadas a partir de 1.000 €.",
       ],
     },
-    "Token classification": {
+    "Clasificación de tokens": {
       question: "¿Cómo demuestras ante la CNMV que tu token no es un valor?",
       practice: [
         "Lee las directrices de la ESMA sobre la calificación de criptoactivos como instrumentos financieros.",
@@ -242,7 +242,7 @@ export const stageDidactics: Record<string, Record<string, Didactics>> = {
         "«La clasificación es definitiva.» Puede cambiar si cambian los derechos o el uso del token.",
       ],
     },
-    Compliance: {
+    "Cumplimiento normativo": {
       question: "¿Cuánto tarda y qué cuesta obtener una licencia CASP en España?",
       practice: [
         "Revisa en la web de la CNMV la información para solicitar la autorización como proveedor de servicios de criptoactivos.",

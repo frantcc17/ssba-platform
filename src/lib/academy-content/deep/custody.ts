@@ -1,4 +1,4 @@
-/** Subtemas desarrollados de Wallets & Custody: un subtema por concepto. */
+/** Subtemas desarrollados de Wallets y custodia: un subtema por concepto. */
 import type { Subtopic } from "../../academy";
 import { s } from "../../academy-subtopics/helpers";
 

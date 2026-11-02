@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       <PageHeader
-        eyebrow="RESEARCH · REPORTS"
+        eyebrow="INVESTIGA · INFORMES"
         title="Biblioteca de reports"
         intro="Los informes publicados por las divisiones de SSBA Research, escritos por estudiantes, profesores y profesionales."
       />

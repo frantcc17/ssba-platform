@@ -1,5 +1,5 @@
 /**
- * Subtemas desarrollados de Money & Bitcoin: un subtema por concepto, con su
+ * Subtemas desarrollados de Dinero y Bitcoin: un subtema por concepto, con su
  * definición, cómo funciona, un ejemplo o dato y sus implicaciones.
  */
 import type { Subtopic } from "../../academy";
@@ -199,7 +199,7 @@ export const moneyBitcoinDeep: Record<string, Subtopic[]> = {
     ]),
     s("La clave pública y la curva secp256k1", [
       "La clave pública se obtiene «multiplicando» un punto fijo de la curva elíptica secp256k1 por la clave privada. La operación es rápida en un sentido y, con los ordenadores actuales, imposible de invertir: es el problema del logaritmo discreto en curvas elípticas.",
-      "La clave pública se puede compartir sin riesgo. Sirve para que cualquiera verifique las firmas hechas con la privada. La amenaza a largo plazo son los ordenadores cuánticos, como se explica en el módulo Cryptography.",
+      "La clave pública se puede compartir sin riesgo. Sirve para que cualquiera verifique las firmas hechas con la privada. La amenaza a largo plazo son los ordenadores cuánticos, como se explica en el módulo Criptografía.",
     ]),
     s("Direcciones y sus formatos", [
       "La dirección es lo que compartes para recibir fondos. En los formatos clásicos se obtiene aplicando SHA-256 y RIPEMD-160 a la clave pública y codificando el resultado con una suma de control que detecta errores de transcripción.",
@@ -227,7 +227,7 @@ export const moneyBitcoinDeep: Record<string, Subtopic[]> = {
     ]),
     s("Multifirma", [
       "Una wallet multifirma exige varias firmas para mover los fondos, por ejemplo 2 de 3. Perder una clave no supone perder los fondos, y robar una no basta para vaciarlos. Es la configuración estándar de las tesorerías de empresas y DAOs, y la base de los servicios de custodia colaborativa.",
-      "El módulo Wallets & Custody desarrolla cómo configurarla y qué hay que guardar, además de las semillas, para poder recuperarla.",
+      "El módulo Wallets y custodia desarrolla cómo configurarla y qué hay que guardar, además de las semillas, para poder recuperarla.",
     ]),
   ],
 

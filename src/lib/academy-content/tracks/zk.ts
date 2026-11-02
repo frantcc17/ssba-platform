@@ -3,7 +3,7 @@ import type { NewTrack } from "./types";
 
 export const zkTrack: NewTrack = {
   slug: "zero-knowledge",
-  title: "Zero-Knowledge",
+  title: "Conocimiento cero (ZK)",
   tagline: "Demostrar sin revelar: las matemáticas, los sistemas de prueba y las aplicaciones de la criptografía ZK.",
   sources:
     "A partir de Goldwasser, Micali y Rackoff (1985), «Proofs, Arguments, and Zero-Knowledge» de Justin Thaler (2022), los artículos de Groth16, PLONK y STARK, el libro de ZK de RareSkills, la documentación de Circom y Noir, los recursos de 0xPARC y el debate sobre privacidad y cumplimiento.",
