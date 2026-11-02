@@ -16,6 +16,7 @@ import {
   totalUniversities,
   universitySlug,
 } from "@/lib/universities";
+import { UniversitySearch } from "@/components/marketing/university-search";
 
 // Tintes suaves por comunidad autónoma (legibles sobre el navy).
 const CCAA_TINTS = [
@@ -212,6 +213,8 @@ export function ChaptersMap({ present }: { present: string[] }) {
           )}
         </div>
       </div>
+
+      <UniversitySearch present={presentSet} />
 
       <Link
         href="/chapters/start"
