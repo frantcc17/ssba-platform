@@ -27,7 +27,7 @@ export function PartnersDirectory() {
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div data-stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {tiers.map((t) => {
           const members = partners.filter((p) => p.tier === t.id);
           return (

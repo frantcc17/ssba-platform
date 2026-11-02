@@ -46,7 +46,7 @@ export default async function Page() {
           {earned.map((e) => (
             <div
               key={e.title}
-              className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6"
+              className="card-premium flex items-center gap-4 rounded-2xl p-6"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-600">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

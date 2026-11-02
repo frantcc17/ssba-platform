@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 
-const SELECTOR = "[data-reveal]:not(.is-visible)";
+const SELECTOR = "[data-reveal]:not(.is-visible), [data-stagger]:not(.is-visible)";
 
 /**
- * Hace aparecer suavemente los elementos con `data-reveal` cuando entran en
+ * Hace aparecer suavemente los elementos con `data-reveal` (o los hijos de `data-stagger`, uno tras otro) cuando entran en
  * pantalla (estilos en globals.css). Uno solo para todo el sitio público:
  * así las secciones siguen siendo Server Components.
  *

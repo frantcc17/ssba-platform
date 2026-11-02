@@ -53,7 +53,7 @@ export default function ResearchPage() {
       </ProseSection>
 
       <ProseSection title="Del campus a MERGE">
-        <div className="rounded-2xl bg-navy px-8 py-12">
+        <div className="grain chain-dark relative overflow-hidden rounded-2xl bg-navy px-8 py-12">
           <h2 className="font-display text-2xl font-bold text-white">
             SSBA Research Stage
           </h2>

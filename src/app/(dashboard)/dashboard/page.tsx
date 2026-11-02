@@ -41,7 +41,8 @@ export default async function DashboardPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
       {/* Bienvenida con el logo */}
-      <div className="overflow-hidden rounded-2xl bg-navy px-5 py-7 sm:px-8 sm:py-10">
+      <div className="grain relative isolate overflow-hidden rounded-2xl bg-navy px-5 py-7 sm:px-8 sm:py-10">
+        <div aria-hidden className="glow-brand absolute -right-20 -top-24 -z-10 h-72 w-96 opacity-60" />
         <Logo variant="dark" height={28} href="" />
         <h1 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
           Bienvenido/a{name ? `, ${name}` : ""} 👋

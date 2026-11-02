@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
+import { CountUp } from "@/components/ui/count-up";
 import { CourseCover } from "@/components/academy/course-cover";
 import { CourseProgressBadge } from "@/components/academy/academy-progress";
 import { FundamentalsPath } from "@/components/academy/fundamentals-path";
@@ -29,14 +30,14 @@ export default function AcademyPage() {
       />
 
       <ProseSection>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div data-stagger className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {stats.map((s) => (
             <div
               key={s.c}
               className="rounded-xl border border-slate-200 p-6 text-center"
             >
-              <div className="font-display text-3xl font-bold text-blue">
-                {s.n}
+              <div className="font-mono text-4xl font-semibold text-blue">
+                <CountUp value={Number(s.n)} />
               </div>
               <div className="mt-1 font-mono text-xs text-slate-500">{s.c}</div>
             </div>
@@ -52,7 +53,7 @@ export default function AcademyPage() {
             title: m.title,
           }))}
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {modules.map((m) => (
             <Link
               key={m.slug}

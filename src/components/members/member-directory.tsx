@@ -80,7 +80,7 @@ function ProfileDialog({ m, onClose }: { m: MemberProfile | null; onClose: () =>
     >
       {m && (
         <div className="max-h-[85vh] overflow-y-auto">
-          <div className="relative bg-navy px-6 pb-6 pt-8 text-white">
+          <div className="grain relative bg-navy px-6 pb-6 pt-8 text-white">
             <button
               type="button"
               onClick={onClose}

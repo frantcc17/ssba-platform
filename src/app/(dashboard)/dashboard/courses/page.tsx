@@ -36,7 +36,9 @@ export default async function Page() {
             <Link
               key={c.slug}
               href={c.href}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-blue hover:shadow-md"
+              className={`group flex flex-col overflow-hidden rounded-2xl transition ${
+                complete ? "card-premium" : "border border-slate-200 bg-white hover:border-blue hover:shadow-md"
+              }`}
             >
               <CourseCover
                 kind={c.type === "fundamentals" ? "course" : "track"}

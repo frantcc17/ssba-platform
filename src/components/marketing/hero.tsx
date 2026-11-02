@@ -18,11 +18,12 @@ export async function Hero() {
   const presence = await getPresence();
   const net = buildHeroNetwork(presenceProvinces(presence));
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
+    <section className="grain relative isolate overflow-hidden bg-navy text-white">
       {/* Fondo: azulejo muy sutil + halos de color */}
       <div aria-hidden className="azulejo-dark absolute inset-0 -z-10" />
       <div aria-hidden className="absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-vermilion/20 blur-3xl" />
       <div aria-hidden className="absolute -right-32 -top-24 -z-10 h-96 w-96 rounded-full bg-violet/20 blur-3xl" />
+      <div aria-hidden className="glow-brand absolute left-[-6rem] top-24 -z-10 h-[28rem] w-[40rem] opacity-70" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
         <div>

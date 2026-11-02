@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReadingMode } from "@/components/academy/reading-mode";
 import { Button } from "@/components/ui";
 import { CourseCover } from "@/components/academy/course-cover";
 import { LessonVideo } from "@/components/academy/lesson-video";
@@ -34,7 +35,7 @@ export async function ModuleContent({
   const currentUser = session?.user?.email ? await getUserByEmail(session.user.email) : null;
 
   return (
-    <div>
+    <ReadingMode>
       <div className="mb-6 flex flex-wrap gap-3 font-mono text-xs">
         <span className="rounded-full bg-slate-100 px-3 py-1 text-navy">
           ⏱ {m.duration}
@@ -149,6 +150,6 @@ export async function ModuleContent({
           </Button>
         )}
       </div>
-    </div>
+    </ReadingMode>
   );
 }

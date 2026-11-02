@@ -141,3 +141,110 @@ html {
   .marquee-viewport { overflow-x: auto; }
   html { scroll-behavior: auto; }
 }
+
+/* ══ Sistema de texturas ══════════════════════════════════════════════════
+ * Reglas de uso:
+ *  - .azulejo / .azulejo-dark → secciones institucionales (Sobre SSBA, Gobernanza, Chapters).
+ *  - .chain / .chain-dark     → Academy, Construye e Investiga (bloques encadenados).
+ *  - .grain                   → encima de todo fondo navy (el contenedor debe tener position).
+ * Siempre muy suaves: decoran, no compiten con el texto.
+ */
+.chain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44' viewBox='0 0 72 44'%3E%3Cg fill='none' stroke='%230d1b36' stroke-opacity='.09' stroke-width='1.2'%3E%3Crect x='6' y='8' width='24' height='16' rx='3'/%3E%3Crect x='42' y='8' width='24' height='16' rx='3'/%3E%3Cpath d='M30 16h12M66 16h12M-6 16h12'/%3E%3C/g%3E%3Ccircle cx='36' cy='16' r='1.6' fill='%233b6bff' fill-opacity='.35'/%3E%3Cpath d='M24 34h24' stroke='%230d1b36' stroke-opacity='.05'/%3E%3C/svg%3E");
+  background-size: 72px 44px;
+}
+.chain-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44' viewBox='0 0 72 44'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Crect x='6' y='8' width='24' height='16' rx='3'/%3E%3Crect x='42' y='8' width='24' height='16' rx='3'/%3E%3Cpath d='M30 16h12M66 16h12M-6 16h12'/%3E%3C/g%3E%3Ccircle cx='36' cy='16' r='1.6' fill='%2357d9e0' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-size: 72px 44px;
+}
+/* Grano fino (ruido SVG): quita el aspecto plano a los fondos oscuros. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Halo azul → cian detrás de titulares y llamadas a hacerse miembro. */
+.glow-brand {
+  background: radial-gradient(closest-side, rgb(59 107 255 / 0.45), rgb(87 217 224 / 0.18) 55%, transparent);
+  filter: blur(40px);
+}
+
+/* ══ Tarjetas premium: lo que el miembro ha ganado ════════════════════════
+ * Borde en degradado de marca y un brillo que cruza al pasar el ratón.
+ * --card-bg es el fondo de la tarjeta (blanco por defecto, navy en el Passport).
+ */
+.card-premium {
+  --card-bg: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+    linear-gradient(135deg, #3b6bff, #57d9e0 45%, #ffb020) border-box;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-premium:hover {
+  box-shadow: 0 14px 40px -14px rgb(59 107 255 / 0.55);
+}
+.card-premium::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-premium:hover::before {
+    transition: transform 0.9s ease;
+    transform: translateX(120%);
+  }
+}
+.card-premium-dark { --card-bg: var(--color-navy); }
+
+/* ══ Aparición escalonada: los hijos de [data-stagger] entran uno tras otro ══ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-stagger] > * {
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-stagger]:not(.is-visible) > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  [data-stagger] > :nth-child(2) { transition-delay: 70ms; }
+  [data-stagger] > :nth-child(3) { transition-delay: 140ms; }
+  [data-stagger] > :nth-child(4) { transition-delay: 210ms; }
+  [data-stagger] > :nth-child(5) { transition-delay: 280ms; }
+  [data-stagger] > :nth-child(6) { transition-delay: 350ms; }
+  [data-stagger] > :nth-child(7) { transition-delay: 420ms; }
+  [data-stagger] > :nth-child(n + 8) { transition-delay: 490ms; }
+}
+
+/* ══ Modo de lectura oscuro (solo lecciones) ══════════════════════════════
+ * Redefine la paleta dentro del contenedor: las utilidades de Tailwind leen
+ * estas variables, así que todo el material cambia sin tocar sus clases.
+ */
+.reading-dark {
+  color-scheme: dark;
+  background-color: #0b1529;
+  --color-white: #111e36;
+  --color-navy: #e8eef9;
+  --color-slate-50: #14223c;
+  --color-slate-100: #1b2b48;
+  --color-slate-200: #273b5e;
+  --color-slate-300: #364b70;
+  --color-slate-400: #8193b2;
+  --color-slate-500: #9fb0cc;
+  --color-slate-600: #b9c6dc;
+  --color-slate-700: #d5ddeb;
+  --color-blue: #8aa6ff;
+  --color-cyan-50: #0f2f3d;
+  --color-cyan-600: #6fdbe2;
+  --color-cyan-700: #8ae6ec;
+  --color-amber: #ffc04d;
+}

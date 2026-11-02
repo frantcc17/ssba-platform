@@ -17,7 +17,7 @@ export default function Page() {
 
       {/* Anuncio de la colaboración con Smart Degrees */}
       <section data-reveal className="mx-auto max-w-5xl px-6 pt-14">
-        <div className="relative overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-10">
+        <div className="grain relative overflow-hidden rounded-2xl bg-navy p-8 text-white md:p-10">
           <div className="azulejo-dark pointer-events-none absolute inset-0" aria-hidden />
           <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
             <div>

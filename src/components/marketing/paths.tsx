@@ -55,9 +55,9 @@ export function Paths() {
         </h2>
       </div>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
-        {paths.map((p, i) => (
-          <div key={p.key} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
+      <div data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
+        {paths.map((p) => (
+          <div key={p.key}>
             <TiltCard className="h-full">
               <Link
                 href={p.href}
