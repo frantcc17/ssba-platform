@@ -4,23 +4,24 @@ import { ProseSection } from "@/components/marketing/prose-section";
 import { Badge, Card } from "@/components/ui";
 import { foundingTeam, board20262027, type Seat } from "@/lib/governance";
 
-function SeatCard({ seat }: { seat: Seat }) {
+function SeatCard({ seat, large = false }: { seat: Seat; large?: boolean }) {
+  const photo = large ? "h-32 w-32 sm:h-36 sm:w-36" : "h-20 w-20";
   const body = (
     <>
       {seat.photo ? (
         <Image
           src={seat.photo}
           alt={seat.name ?? seat.role}
-          width={112}
-          height={112}
-          className="mx-auto h-20 w-20 rounded-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
+          width={large ? 288 : 160}
+          height={large ? 288 : 160}
+          className={`mx-auto ${photo} rounded-full object-cover grayscale transition duration-300 group-hover:grayscale-0`}
         />
       ) : (
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 font-display text-xl text-slate-400">
+        <div className={`mx-auto flex ${photo} items-center justify-center rounded-full bg-slate-100 font-display text-xl text-slate-400`}>
           ?
         </div>
       )}
-      <h3 className="mt-3 font-display text-base text-navy group-hover:text-blue">
+      <h3 className={`font-display text-navy group-hover:text-blue ${large ? "mt-4 text-lg sm:text-xl" : "mt-3 text-base"}`}>
         {seat.name ?? seat.role}
       </h3>
       <p className={`mt-1 font-mono text-xs text-slate-400 ${seat.name ? "" : "italic"}`}>
@@ -43,16 +44,28 @@ function SeatCard({ seat }: { seat: Seat }) {
       aria-label={`${seat.name} en LinkedIn`}
       className="group block rounded-xl transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
     >
-      <Card className="h-full text-center">{body}</Card>
+      <Card className={`h-full text-center ${large ? "p-6 sm:p-8" : ""}`}>{body}</Card>
     </a>
   ) : (
-    <Card className="text-center">{body}</Card>
+    <Card className={`h-full text-center ${large ? "p-6 sm:p-8" : ""}`}>{body}</Card>
   );
 }
 
-function SeatGrid({ seats }: { seats: Seat[] }) {
+function SeatGrid({ seats, large = false }: { seats: Seat[]; large?: boolean }) {
+  if (large) {
+    // Tarjetas grandes centradas: la última fila incompleta queda en el centro.
+    return (
+      <div className="flex flex-wrap justify-center gap-6">
+        {seats.map((seat, i) => (
+          <div key={i} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+            <SeatCard seat={seat} large />
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
       {seats.map((seat, i) => (
         <SeatCard key={i} seat={seat} />
       ))}
@@ -72,7 +85,7 @@ export default function Page() {
         </p>
       </ProseSection>
       <ProseSection title="Equipo fundador">
-        <SeatGrid seats={foundingTeam} />
+        <SeatGrid seats={foundingTeam} large />
       </ProseSection>
       <ProseSection title="Junta 2026/2027">
         <SeatGrid seats={board20262027} />

@@ -37,7 +37,13 @@ export const foundingTeam: Seat[] = [
     photo: "/team/marcos-saenz.jpg",
     linkedin: "https://www.linkedin.com/in/marcos-s%C3%A1enz/",
   },
-  { role: "Equipo fundador", scope: "Nacional" },
+  {
+    role: "Equipo fundador",
+    scope: "Nacional",
+    name: "Álvaro Jimeno Barquero",
+    photo: "/team/alvaro-jimeno-barquero.jpg",
+    linkedin: "https://www.linkedin.com/in/%C3%A1lvaro-jimeno-barquero-608794263/",
+  },
 ];
 
 /**
