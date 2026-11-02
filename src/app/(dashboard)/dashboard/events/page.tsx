@@ -9,6 +9,8 @@ import { siteConfig } from "@/config/site";
 import { EventRsvpButton } from "@/components/dashboard/event-rsvp-button";
 import { EventRow } from "@/components/dashboard/event-row";
 import { AddToCalendar } from "@/components/dashboard/add-to-calendar";
+import { EventsTimeline } from "@/components/dashboard/events-timeline";
+import { groupByMonth } from "@/lib/events-timeline";
 
 const sourceStyle: Record<string, string> = {
   Luma: "bg-[#fdf0e7] text-[#b3541e]",
@@ -21,7 +23,9 @@ export default async function Page() {
   const events = [...recurringEvents].sort((a, b) => a.order - b.order);
 
   const session = await auth();
-  const user = session?.user?.email ? await getUserByEmail(session.user.email) : null;
+  const user = session?.user?.email
+    ? await getUserByEmail(session.user.email)
+    : null;
   const counts = await getEventInterestCounts();
   const myRsvps = user ? await getUserEventRSVPs(user.id) : new Set<string>();
   const upcoming = upcomingEvents();
@@ -40,7 +44,9 @@ export default async function Page() {
       </h1>
 
       <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-display text-lg font-semibold text-navy">Próximos eventos</h2>
+        <h2 className="font-display text-lg font-semibold text-navy">
+          Próximos eventos
+        </h2>
         <a href={feedUrl} className="text-sm text-blue">
           Suscribirme al calendario SSBA →
         </a>
@@ -65,7 +71,10 @@ export default async function Page() {
               event={e}
               rsvp={
                 user
-                  ? { interested: myRsvps.has(e.slug), count: counts[e.slug] ?? 0 }
+                  ? {
+                      interested: myRsvps.has(e.slug),
+                      count: counts[e.slug] ?? 0,
+                    }
                   : undefined
               }
             />
@@ -81,83 +90,90 @@ export default async function Page() {
           <p key={i}>{p}</p>
         ))}
       </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {events.map((e) => (
-          <article
-            key={e.slug}
-            className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">
-                {dated.has(e.slug)
-                  ? formatEventWhen(dated.get(e.slug)!)
-                  : `${e.when} · fechas por confirmar`}
-              </span>
-              {e.partner && (
-                <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
-                  Partner
+      <EventsTimeline
+        groups={groupByMonth(events, new Set(dated.keys()))}
+        cards={Object.fromEntries(
+          events.map((e) => [
+            e.slug,
+            <article
+              key={e.slug}
+              className="flex w-full flex-col rounded-2xl border border-slate-200 bg-white p-5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">
+                  {dated.has(e.slug)
+                    ? formatEventWhen(dated.get(e.slug)!)
+                    : `${e.when} · fechas por confirmar`}
                 </span>
+                {e.partner && (
+                  <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
+                    Partner
+                  </span>
+                )}
+              </div>
+
+              <h3 className="mt-2 font-display text-lg text-navy">{e.name}</h3>
+              {e.tagline && (
+                <p className="font-mono text-xs text-slate-500">{e.tagline}</p>
               )}
-            </div>
-
-            <h3 className="mt-2 font-display text-lg text-navy">{e.name}</h3>
-            {e.tagline && (
-              <p className="font-mono text-xs text-slate-500">{e.tagline}</p>
-            )}
-            <p className="mt-1 text-sm text-slate-500">
-              {e.city} · {e.country}
-            </p>
-
-            <p className="mt-3 text-sm text-slate-600">{e.about}</p>
-
-            <div className="mt-3 rounded-lg bg-slate-50 p-3">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                SSBA aquí
+              <p className="mt-1 text-sm text-slate-500">
+                {e.city} · {e.country}
               </p>
-              <p className="mt-1 text-sm text-slate-600">{e.ssba}</p>
-            </div>
 
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {e.tags.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-500"
+              <p className="mt-3 text-sm text-slate-600">{e.about}</p>
+
+              <div className="mt-3 rounded-lg bg-slate-50 p-3">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                  SSBA aquí
+                </p>
+                <p className="mt-1 text-sm text-slate-600">{e.ssba}</p>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {e.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-500"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-auto space-y-1 pt-4">
+                {dated.has(e.slug) && (
+                  <AddToCalendar event={dated.get(e.slug)!} />
+                )}
+                <a
+                  href={e.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-sm text-blue"
                 >
-                  {t}
-                </span>
-              ))}
-            </div>
+                  Web del evento →
+                </a>
+              </div>
 
-            <div className="mt-auto space-y-1 pt-4">
-              {dated.has(e.slug) && <AddToCalendar event={dated.get(e.slug)!} />}
-              <a
-                href={e.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-sm text-blue"
-              >
-                Web del evento →
-              </a>
-            </div>
-
-            {user ? (
-              <EventRsvpButton
-                eventSlug={e.slug}
-                initialInterested={myRsvps.has(e.slug)}
-                initialCount={counts[e.slug] ?? 0}
-              />
-            ) : (
-              <p className="mt-4 font-mono text-xs text-slate-500">
-                {counts[e.slug] ?? 0} interesados
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
+              {user ? (
+                <EventRsvpButton
+                  eventSlug={e.slug}
+                  initialInterested={myRsvps.has(e.slug)}
+                  initialCount={counts[e.slug] ?? 0}
+                />
+              ) : (
+                <p className="mt-4 font-mono text-xs text-slate-500">
+                  {counts[e.slug] ?? 0} interesados
+                </p>
+              )}
+            </article>,
+          ]),
+        )}
+      />
 
       <p className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
         Las plazas de cada delegación se abren en el chapter unas semanas antes.
-        Tener puntos en el Passport y participar en Labs o Research da prioridad.
+        Tener puntos en el Passport y participar en Labs o Research da
+        prioridad.
       </p>
 
       {/* Solo se muestra cuando hay eventos de la comunidad que destacar. */}
@@ -167,7 +183,8 @@ export default async function Page() {
             Eventos de Luma y Evergreen
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            Eventos de blockchain publicados por la comunidad en Luma y Evergreen.
+            Eventos de blockchain publicados por la comunidad en Luma y
+            Evergreen.
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {communityEvents.map((e) => (
@@ -183,7 +200,9 @@ export default async function Page() {
                 >
                   {e.source}
                 </span>
-                <h3 className="mt-2 font-display text-base text-navy">{e.title}</h3>
+                <h3 className="mt-2 font-display text-base text-navy">
+                  {e.title}
+                </h3>
                 <p className="mt-1 text-sm text-slate-500">
                   {e.date} · {e.city}
                 </p>

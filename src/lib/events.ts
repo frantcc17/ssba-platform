@@ -26,6 +26,8 @@ export type RecurringEvent = {
   nextEdition?: { start: string; end: string };
   /** Orden aproximado en el año (1 = primero). */
   order: number;
+  /** Mes habitual (1-12) para el calendario por meses; sin él, es una cita de todo el curso. */
+  month?: number;
   about: string;
   ssba: string;
   url: string;
@@ -41,6 +43,7 @@ export const recurringEvents: RecurringEvent[] = [
     country: "España",
     when: "Primavera (may.)",
     order: 1,
+    month: 5,
     about:
       "El gran encuentro dedicado a Bitcoin en Madrid: decenas de ponentes y cerca de mil asistentes entre desarrolladores, inversores, empresas y la comunidad bitcoiner.",
     ssba:
@@ -56,6 +59,7 @@ export const recurringEvents: RecurringEvent[] = [
     country: "España",
     when: "Primavera (may.)",
     order: 2,
+    month: 5,
     about:
       "Foro de innovación que reúne en Ibiza a startups, inversores y líderes tecnológicos durante varios días, con charlas, rondas con inversores y networking.",
     ssba:
@@ -74,6 +78,7 @@ export const recurringEvents: RecurringEvent[] = [
     when: "Verano (jul.)",
     nextEdition: { start: "2027-07-06", end: "2027-07-07" },
     order: 3,
+    month: 7,
     about:
       "La antigua Paris Blockchain Week, ahora Signal Week: la cumbre institucional de activos digitales de Europa. Instituciones financieras, reguladores, fondos y builders en el Palais des Congrès de París.",
     ssba:
@@ -90,6 +95,7 @@ export const recurringEvents: RecurringEvent[] = [
     when: "Otoño (sept.)",
     nextEdition: { start: "2027-09-23", end: "2027-09-24" },
     order: 4,
+    month: 9,
     about:
       "Una de las conferencias de blockchain más grandes de Europa, con miles de asistentes y un programa que va de infraestructura y DeFi a política y adopción empresarial.",
     ssba:
@@ -106,6 +112,7 @@ export const recurringEvents: RecurringEvent[] = [
     country: "España",
     when: "Otoño (oct.)",
     order: 5,
+    month: 10,
     about:
       "El evento de referencia en España para la adopción institucional: banca, gestoras, corporates y Web3 en la misma sala, con un programa muy orientado a casos de uso reales.",
     ssba:
@@ -123,6 +130,7 @@ export const recurringEvents: RecurringEvent[] = [
     when: "Final de año (dic.)",
     nextEdition: { start: "2026-12-08", end: "2026-12-11" },
     order: 6,
+    month: 12,
     about:
       "Semana centrada en el uso institucional y regulado de blockchain —fondos, tokenización de activos, infraestructura de mercados y marco europeo— desde uno de los centros financieros de la UE.",
     ssba:
