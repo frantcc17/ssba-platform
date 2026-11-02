@@ -57,7 +57,10 @@ function SeatGrid({ seats, large = false }: { seats: Seat[]; large?: boolean }) 
     return (
       <div className="flex flex-wrap justify-center gap-6">
         {seats.map((seat, i) => (
-          <div key={i} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+          <div
+            key={i}
+            className={`w-full sm:w-[calc(50%-12px)] ${seats.length === 4 ? "lg:w-[calc(25%-18px)]" : "lg:w-[calc(33.333%-16px)]"}`}
+          >
             <SeatCard seat={seat} large />
           </div>
         ))}
@@ -88,7 +91,7 @@ export default function Page() {
         <SeatGrid seats={foundingTeam} large />
       </ProseSection>
       <ProseSection title="Junta 2026/2027">
-        <SeatGrid seats={board20262027} />
+        <SeatGrid seats={board20262027} large />
       </ProseSection>
     </>
   );
