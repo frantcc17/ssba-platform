@@ -6,6 +6,7 @@ import { getPresence, presenceCount, presenceProvinces } from "@/lib/presence";
 import { RotatingWord } from "./rotating-word";
 import { SpainNetwork } from "./spain-network";
 import { HeroSessionButton } from "./hero-session-button";
+import { LiveChain } from "./live-chain";
 
 /** Color de la palabra rotativa de cada pilar, legible sobre navy. */
 const wordColor: Record<(typeof paths)[number]["key"], string> = {
@@ -66,6 +67,11 @@ export async function Hero() {
             Presencia SSBA en {net.memberNodes.length} provincias · {presenceCount(presence)} universidades
           </p>
         </div>
+      </div>
+
+      {/* Blockchain en directo */}
+      <div className="mx-auto max-w-6xl px-6 pb-12 lg:-mt-8">
+        <LiveChain />
       </div>
     </section>
   );

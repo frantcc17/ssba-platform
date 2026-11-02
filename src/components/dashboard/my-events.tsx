@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatEventWhen, relativeWhen, type CalendarEvent } from "@/lib/calendar";
 import { AddToCalendar } from "./add-to-calendar";
+import { Countdown } from "@/components/ui/countdown";
 
 /**
  * Recordatorio en el panel: los eventos a los que el miembro se ha apuntado
@@ -21,7 +22,7 @@ export function MyEvents({ mine, next }: { mine: CalendarEvent[]; next?: Calenda
       </div>
 
       <ul className="mt-4 space-y-3">
-        {(mine.length > 0 ? mine : [next!]).map((e) => (
+        {(mine.length > 0 ? mine : [next!]).map((e, i) => (
           <li key={e.slug} className="rounded-xl border border-slate-200 p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-medium text-navy">{e.title}</p>
@@ -32,7 +33,12 @@ export function MyEvents({ mine, next }: { mine: CalendarEvent[]; next?: Calenda
             <p className="mt-1 text-sm text-slate-500">
               {formatEventWhen(e)} · {e.location}
             </p>
-            <div className="mt-2">
+            {i === 0 && (
+              <div className="mt-3">
+                <Countdown to={e.start.toISOString()} />
+              </div>
+            )}
+            <div className="mt-3">
               <AddToCalendar event={e} />
             </div>
           </li>

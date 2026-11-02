@@ -9,6 +9,7 @@ import { Testimonials } from "@/components/marketing/testimonials";
 import { Gallery } from "@/components/marketing/gallery";
 import { AzulejoDivider } from "@/components/marketing/azulejo-divider";
 import { LatestNews } from "@/components/marketing/latest-news";
+import { NextEvent } from "@/components/marketing/next-event";
 
 // Los contadores siguen a los miembros reales: como mucho 1 min de
 // retraso (mismo valor que PRESENCE_REVALIDATE; Next exige un literal aquí).
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Hero />          {/* 01 · Hero: red de nodos sobre España + palabra rotativa */}
       <AboutIntro />    {/* 02 · Qué es / Por qué unirse */}
       <Metrics />       {/* 03 · ¿Qué ha conseguido SSBA? */}
+      <NextEvent />     {/* Cuenta atrás al próximo evento (si hay fecha) */}
       <Paths />         {/* 04 · Aprende / Construye / Investiga */}
       <Gallery />       {/* 05 · Fotos de comunidad (solo si hay) */}
       <Testimonials />  {/* 06 · Testimonios (solo si hay) */}
