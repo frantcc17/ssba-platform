@@ -44,7 +44,7 @@ export default async function Page({
       <p className="mt-3 font-mono text-xs uppercase tracking-widest text-cyan-600">
         Módulo {String(m.number).padStart(2, "0")}
       </p>
-      <h1 className="mt-2 mb-8 font-display text-3xl font-bold text-navy">
+      <h1 className="mt-2 mb-8 font-display text-2xl font-bold text-navy sm:text-3xl">
         {m.title}
       </h1>
 

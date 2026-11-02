@@ -35,11 +35,11 @@ export default async function DashboardPage() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
       {/* Bienvenida con el logo */}
-      <div className="overflow-hidden rounded-2xl bg-navy px-8 py-10">
+      <div className="overflow-hidden rounded-2xl bg-navy px-5 py-7 sm:px-8 sm:py-10">
         <Logo variant="dark" height={28} href="" />
-        <h1 className="mt-5 font-display text-3xl font-bold text-white">
+        <h1 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
           Bienvenido/a{name ? `, ${name}` : ""} 👋
         </h1>
         <p className="mt-2 max-w-lg text-slate-300">
@@ -55,8 +55,8 @@ export default async function DashboardPage() {
       <PassportCard passport={progress.passport} />
 
       {/* Acceso a Mis cursos */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <div className="flex items-center justify-between">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-lg font-semibold text-navy">
             Mis cursos
           </h2>

@@ -64,7 +64,7 @@ export function TalkBoard({
 
   return (
     <div className="mt-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-semibold text-navy">
           Charlas propuestas
         </h2>
@@ -176,7 +176,7 @@ export function TalkBoard({
       {!open && error && <p className="mt-3 text-sm text-red-600">{error}</p>}
 
       {talks.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
           <p className="text-sm text-slate-500">
             Todavía no hay ninguna charla propuesta. Sé el primero.
           </p>

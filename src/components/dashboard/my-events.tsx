@@ -11,7 +11,7 @@ export function MyEvents({ mine, next }: { mine: CalendarEvent[]; next?: Calenda
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-semibold text-navy">
           {mine.length > 0 ? "Tus próximos eventos" : "Próximo evento"}
         </h2>

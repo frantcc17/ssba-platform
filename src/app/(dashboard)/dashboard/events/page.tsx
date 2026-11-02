@@ -51,7 +51,7 @@ export default async function Page() {
       </p>
 
       {upcoming.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
           <p className="text-sm text-slate-500">
             No hay eventos con fecha confirmada ahora mismo. Suscríbete al
             calendario y aparecerán solos en cuanto se publiquen.

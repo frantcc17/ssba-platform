@@ -85,6 +85,25 @@ const allPartners: Partner[] = [
     tier: "events",
     description:
       "Encuentro dedicado a Bitcoin en Madrid, con charlas, debates y networking para la comunidad bitcoiner.",
+    url: "https://madbitcoinsummit.com",
+  },
+  {
+    name: "Luxembourg Blockchain Week",
+    label: "Evento",
+    logo: "/partners/luxembourg-blockchain-week.png",
+    tier: "events",
+    description:
+      "Semana dedicada a las finanzas y el dinero del futuro en uno de los centros financieros de la UE: tokenización, fondos, infraestructura de mercado y regulación.",
+    url: "https://www.blockchainweek.lu",
+  },
+  {
+    name: "Ibiza Tech Forum",
+    label: "Evento",
+    logo: "/partners/ibiza-tech-forum.png",
+    tier: "events",
+    description:
+      "Foro de innovación que reúne cada primavera en Ibiza a startups, inversores y líderes tecnológicos.",
+    url: "https://ibizatechforum.com",
   },
   {
     name: "Bit2Me",

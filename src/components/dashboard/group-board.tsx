@@ -77,7 +77,7 @@ export function GroupBoard({
 
   return (
     <div className="mt-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-semibold text-navy">
           Grupos de trabajo
         </h2>
@@ -171,7 +171,7 @@ export function GroupBoard({
       {!open && error && <p className="mt-3 text-sm text-red-600">{error}</p>}
 
       {groups.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
           <p className="text-sm text-slate-500">
             Todavía no hay ningún grupo. Sé el primero en proponer uno.
           </p>

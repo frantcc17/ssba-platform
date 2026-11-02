@@ -42,10 +42,10 @@ describe("upcomingEvents", () => {
   });
 
   it("deja fuera un evento cuando pasa su fecha de fin", () => {
-    const before = upcomingEvents(new Date("2026-10-28T12:00:00Z")).map((e) => e.slug);
-    const after = upcomingEvents(new Date("2026-10-30T12:00:00Z")).map((e) => e.slug);
-    expect(before).toContain("the-merge");
-    expect(after).not.toContain("the-merge");
+    const before = upcomingEvents(new Date("2026-12-10T12:00:00Z")).map((e) => e.slug);
+    const after = upcomingEvents(new Date("2026-12-12T12:00:00Z")).map((e) => e.slug);
+    expect(before).toContain("luxembourg-blockchain-week");
+    expect(after).not.toContain("luxembourg-blockchain-week");
   });
 });
 

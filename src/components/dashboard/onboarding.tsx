@@ -7,7 +7,7 @@ export function OnboardingChecklist({ steps }: { steps: OnboardingStep[] }) {
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-semibold text-navy">Primeros pasos</h2>
         <span className="font-mono text-xs text-slate-500">
           {done}/{steps.length}
