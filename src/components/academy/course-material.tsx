@@ -88,7 +88,7 @@ export function CourseMaterial({
               {unitFooter?.(i)}
               {u.subtopics && u.subtopics.length > 0 && (
                 <div className="mt-6">
-                  <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-500">
                     Profundiza
                   </p>
                   <SubtopicTree items={u.subtopics} prefix={String(i + 1)} />

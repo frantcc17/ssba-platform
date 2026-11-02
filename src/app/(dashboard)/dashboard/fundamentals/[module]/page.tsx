@@ -37,7 +37,7 @@ export default async function Page({
     <div className="mx-auto max-w-4xl">
       <Link
         href="/dashboard/courses/fundamentals"
-        className="font-mono text-xs text-slate-400 hover:text-blue"
+        className="font-mono text-xs text-slate-500 hover:text-blue"
       >
         ← Blockchain Fundamentals
       </Link>

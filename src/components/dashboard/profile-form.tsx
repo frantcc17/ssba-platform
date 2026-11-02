@@ -135,7 +135,7 @@ export function ProfileForm({
     <form onSubmit={submit} className="mt-6 space-y-8">
       {/* Avatar */}
       <div className="flex items-center gap-5">
-        <span className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-display text-xl text-slate-400">
+        <span className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-display text-xl text-slate-500">
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- data: URL, tamaño ya controlado en el cliente
             <img src={avatarUrl} alt="Tu avatar" className="h-full w-full object-cover" />
@@ -158,13 +158,13 @@ export function ProfileForm({
             onChange={onPickAvatar}
             className="hidden"
           />
-          <p className="mt-1 text-xs text-slate-400">JPG o PNG. Se recorta a cuadrado.</p>
+          <p className="mt-1 text-xs text-slate-500">JPG o PNG. Se recorta a cuadrado.</p>
         </div>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Nickname
           </label>
           <input
@@ -176,11 +176,11 @@ export function ProfileForm({
             placeholder="Ej. ana_chain"
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
-          <p className="mt-1 text-xs text-slate-400">Cómo te verán en SSBA. 3-24 caracteres.</p>
+          <p className="mt-1 text-xs text-slate-500">Cómo te verán en SSBA. 3-24 caracteres.</p>
         </div>
 
         <div>
-          <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Email
           </label>
           <input
@@ -191,7 +191,7 @@ export function ProfileForm({
         </div>
 
         <div>
-          <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Universidad
           </label>
           <div className="mt-1">
@@ -204,7 +204,7 @@ export function ProfileForm({
         </div>
 
         <div>
-          <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Carrera
           </label>
           <input
@@ -217,7 +217,7 @@ export function ProfileForm({
         </div>
 
         <div>
-          <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Año de graduación
           </label>
           <input
@@ -232,7 +232,7 @@ export function ProfileForm({
         </div>
 
         <div>
-          <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Ciudad
           </label>
           <input
@@ -245,7 +245,7 @@ export function ProfileForm({
         </div>
 
         <div>
-          <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+          <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Temas / skills de interés
           </label>
           <input
@@ -259,7 +259,7 @@ export function ProfileForm({
       </div>
 
       <div>
-        <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+        <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
           Sobre ti
         </label>
         <textarea
@@ -273,7 +273,7 @@ export function ProfileForm({
       </div>
 
       <div>
-        <h3 className="font-mono text-xs uppercase tracking-wider text-slate-400">
+        <h3 className="font-mono text-xs uppercase tracking-wider text-slate-500">
           Enlaces (visibles para empresas en Talent Network)
         </h3>
         <div className="mt-2 grid gap-4 sm:grid-cols-3">
@@ -349,7 +349,7 @@ export function ProfileForm({
 
         {isAlumni && (
           <div className="mt-4 pl-7">
-            <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+            <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
               ¿Cómo quieres ayudar?
             </label>
             <input

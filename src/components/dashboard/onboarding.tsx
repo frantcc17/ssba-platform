@@ -38,7 +38,7 @@ export function OnboardingChecklist({ steps }: { steps: OnboardingStep[] }) {
                 {s.done ? "✓" : ""}
               </span>
               <div className="flex-1">
-                <p className={`text-sm font-medium ${s.done ? "text-slate-400 line-through" : "text-navy"}`}>
+                <p className={`text-sm font-medium ${s.done ? "text-slate-500 line-through" : "text-navy"}`}>
                   {s.title}
                 </p>
                 <p className="text-xs text-slate-500">{s.description}</p>

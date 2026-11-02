@@ -6,7 +6,7 @@ import { reports } from "@/lib/research";
 const statusColor: Record<string, string> = {
   Publicado: "text-green-600",
   "En preparación": "text-cyan-600",
-  Planificado: "text-slate-400",
+  Planificado: "text-slate-500",
 };
 
 export default function Page() {
@@ -27,7 +27,7 @@ export default function Page() {
             >
               <div>
                 <h3 className="font-display text-lg text-navy">{r.title}</h3>
-                <p className="mt-1 font-mono text-xs text-slate-400">
+                <p className="mt-1 font-mono text-xs text-slate-500">
                   {r.division} · {r.pages} pág.
                 </p>
               </div>

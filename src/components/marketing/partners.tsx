@@ -10,7 +10,7 @@ function PartnerTile({ p }: { p: Partner }) {
           alt={p.name}
           width={160}
           height={64}
-          className="max-h-14 w-auto object-contain opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+          className="max-h-14 w-auto object-contain transition duration-300 hover:scale-105"
         />
       ) : (
         <span className="text-center font-display text-sm font-semibold leading-tight text-slate-500">

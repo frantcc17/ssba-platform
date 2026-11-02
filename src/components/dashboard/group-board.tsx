@@ -100,7 +100,7 @@ export function GroupBoard({
           className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-white p-5"
         >
           <div>
-            <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+            <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
               Título
             </label>
             <input
@@ -114,7 +114,7 @@ export function GroupBoard({
           </div>
 
           <div>
-            <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+            <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
               {categoryLabel}
             </label>
             {categoryOptions ? (
@@ -142,7 +142,7 @@ export function GroupBoard({
           </div>
 
           <div>
-            <label className="text-xs font-mono uppercase tracking-wider text-slate-400">
+            <label className="text-xs font-mono uppercase tracking-wider text-slate-500">
               Descripción
             </label>
             <textarea
@@ -190,7 +190,7 @@ export function GroupBoard({
                   <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">
                     {categoryOptions?.find((c) => c.slug === g.category)?.title ?? g.category}
                   </span>
-                  <span className="shrink-0 font-mono text-xs text-slate-400">
+                  <span className="shrink-0 font-mono text-xs text-slate-500">
                     {g.members.length}/{g.capacity}
                   </span>
                 </div>
@@ -202,7 +202,7 @@ export function GroupBoard({
                     <span
                       key={m.id}
                       title={m.name ?? "Miembro SSBA"}
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 font-mono text-[10px] text-slate-500"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 font-mono text-[11px] text-slate-500"
                     >
                       {initials(m.name)}
                     </span>
@@ -220,7 +220,7 @@ export function GroupBoard({
                       Salir del grupo
                     </button>
                   ) : isFull ? (
-                    <span className="text-sm text-slate-400">Grupo completo</span>
+                    <span className="text-sm text-slate-500">Grupo completo</span>
                   ) : (
                     <button
                       type="button"

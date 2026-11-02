@@ -22,7 +22,7 @@ export function PublicTalkCard({
     <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
-          className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase ${
+          className={`rounded-full px-2 py-0.5 font-mono text-[11px] uppercase ${
             phase === "finalizada" ? "bg-slate-100 text-slate-500" : "bg-cyan-500 text-white"
           }`}
         >

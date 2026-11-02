@@ -46,7 +46,7 @@ export default async function Page({
     <div className="mx-auto max-w-4xl">
       <Link
         href="/dashboard/courses"
-        className="font-mono text-xs text-slate-400 hover:text-blue"
+        className="font-mono text-xs text-slate-500 hover:text-blue"
       >
         ← Mis cursos
       </Link>
@@ -55,7 +55,7 @@ export default async function Page({
         <h1 className="font-display text-2xl font-semibold text-navy">
           {c.title}
         </h1>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-cyan-600">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-600">
           {c.level}
         </span>
       </div>

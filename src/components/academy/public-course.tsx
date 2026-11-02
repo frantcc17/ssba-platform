@@ -54,7 +54,7 @@ export function PublicCourse({
       <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {facts.map((f) => (
           <div key={f.k} className="rounded-xl border border-slate-200 px-4 py-3">
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">{f.k}</dt>
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{f.k}</dt>
             <dd className="mt-1 font-display text-lg font-semibold text-navy">{f.v}</dd>
           </div>
         ))}
@@ -105,7 +105,7 @@ export function PublicCourse({
               </li>
             ))}
           </ul>
-          <p className="mt-3 font-mono text-xs text-slate-400">
+          <p className="mt-3 font-mono text-xs text-slate-500">
             {bibliography.length} fuentes · revisado en {reviewed}
           </p>
 
@@ -133,7 +133,7 @@ export function PublicCourse({
           panel.
         </p>
         <div className="mt-5 flex justify-center gap-3">
-          <Button href="/signup" variant="amber">
+          <Button href="/signup" variant="accent">
             Hazte miembro
           </Button>
           <Button href="/login" variant="ghost">

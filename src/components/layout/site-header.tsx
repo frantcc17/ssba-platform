@@ -35,7 +35,7 @@ export function SiteHeader() {
             <Button href="/dashboard" variant="amber">Ir a mi panel →</Button>
           ) : (
             <>
-              <Button href="/signup">Hazte miembro</Button>
+              <Button href="/signup" variant="accent">Hazte miembro</Button>
               <Button href="/login" variant="ghost">Iniciar sesión</Button>
             </>
           )}

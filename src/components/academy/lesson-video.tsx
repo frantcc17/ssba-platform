@@ -52,7 +52,7 @@ export function LessonVideo({
               </p>
             </div>
           )}
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+          <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-slate-500">
             Clase SSBA
           </p>
         </div>
@@ -60,7 +60,7 @@ export function LessonVideo({
         {videos.map((v) => (
           <div key={v.url}>
             <VideoFrame url={v.url} title={`${v.source} · ${title}`} />
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-slate-500">
               {v.source} · {v.lang === "es" ? "en español" : "en inglés"}
             </p>
           </div>

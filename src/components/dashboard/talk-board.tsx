@@ -18,7 +18,7 @@ type FormValues = {
 };
 
 const field = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm";
-const labelCls = "text-xs font-mono uppercase tracking-wider text-slate-400";
+const labelCls = "text-xs font-mono uppercase tracking-wider text-slate-500";
 
 /** Formulario de una charla: sirve para proponerla y para editarla. */
 function TalkForm({
@@ -83,7 +83,7 @@ function TalkForm({
         <div>
           <label className={labelCls}>Día de la charla</label>
           <input type="date" value={v.day} onChange={set("day")} className={field} />
-          <p className="mt-1 text-xs text-slate-400">Opcional. Pasado ese día se mostrará como finalizada.</p>
+          <p className="mt-1 text-xs text-slate-500">Opcional. Pasado ese día se mostrará como finalizada.</p>
         </div>
         <div>
           <label className={labelCls}>Enlace de la charla</label>
@@ -238,18 +238,18 @@ export function TalkBoard({
                   <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">{t.university}</span>
                   <div className="flex flex-wrap gap-1.5">
                     <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase ${
+                      className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] uppercase ${
                         phase === "finalizada" ? "bg-slate-100 text-slate-500" : "bg-blue/10 text-blue"
                       }`}
                     >
                       {phaseLabel[phase]}
                     </span>
                     {t.status === "accepted" ? (
-                      <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[10px] uppercase text-emerald-700">
+                      <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[11px] uppercase text-emerald-700">
                         Confirmada ✓
                       </span>
                     ) : (
-                      <span className="shrink-0 rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[10px] uppercase text-slate-500">
+                      <span className="shrink-0 rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] uppercase text-slate-500">
                         Propuesta
                       </span>
                     )}

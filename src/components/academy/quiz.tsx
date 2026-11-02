@@ -100,7 +100,7 @@ export function Quiz({
                   if (solution) {
                     if (solution.answer === oi) cls += " border-cyan-500 bg-cyan-500/10 text-navy";
                     else if (isChosen) cls += " border-red-400 bg-red-50 text-navy";
-                    else cls += " border-slate-200 text-slate-400";
+                    else cls += " border-slate-200 text-slate-500";
                   } else {
                     cls += isChosen
                       ? " border-blue bg-blue/5 text-navy"

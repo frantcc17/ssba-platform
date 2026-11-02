@@ -71,13 +71,13 @@ export function TopicToggle({
         {href ? (
           <Link
             href={href}
-            className={`text-sm font-medium ${done ? "text-slate-400 line-through" : "text-navy hover:text-blue"}`}
+            className={`text-sm font-medium ${done ? "text-slate-500 line-through" : "text-navy hover:text-blue"}`}
           >
             {title}
           </Link>
         ) : (
           <p
-            className={`text-sm font-medium ${done ? "text-slate-400 line-through" : "text-navy"}`}
+            className={`text-sm font-medium ${done ? "text-slate-500 line-through" : "text-navy"}`}
           >
             {title}
           </p>

@@ -32,7 +32,7 @@ export default function BuildPage() {
           {cycle.map((s, i) => (
             <span key={s} className="flex items-center gap-2">
               <span className="rounded-lg bg-navy px-4 py-2 font-mono text-sm text-white">{s}</span>
-              {i < cycle.length - 1 && <span className="text-slate-400">→</span>}
+              {i < cycle.length - 1 && <span className="text-slate-500">→</span>}
             </span>
           ))}
         </div>

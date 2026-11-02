@@ -48,14 +48,14 @@ export default async function Page() {
                   <h2 className="font-display text-lg text-navy group-hover:text-blue">
                     {c.title}
                   </h2>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-cyan-600">
+                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-cyan-600">
                     {c.level}
                   </span>
                 </div>
                 <p className="mt-1 flex-1 text-sm text-slate-500">{c.subtitle}</p>
 
                 <div className="mt-4">
-                  <div className="flex items-center justify-between font-mono text-xs text-slate-400">
+                  <div className="flex items-center justify-between font-mono text-xs text-slate-500">
                     <span>{complete ? "Completado ✓" : "Progreso"}</span>
                     <span>
                       {done}/{total}

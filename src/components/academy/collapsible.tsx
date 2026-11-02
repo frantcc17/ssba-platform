@@ -45,7 +45,7 @@ export function Collapsible({
         {index && (
           <span
             className={`flex shrink-0 items-center justify-center rounded-full bg-blue/10 font-mono text-blue ${
-              level === 0 ? "h-7 min-w-7 px-1 text-xs" : "h-6 min-w-6 px-1 text-[10px]"
+              level === 0 ? "h-7 min-w-7 px-1 text-xs" : "h-6 min-w-6 px-1 text-[11px]"
             }`}
           >
             {index}
@@ -53,7 +53,7 @@ export function Collapsible({
         )}
         <span className="min-w-0 flex-1">{title}</span>
         {hint && (
-          <span className="hidden shrink-0 font-mono text-[10px] uppercase tracking-wider text-slate-400 sm:inline">
+          <span className="hidden shrink-0 font-mono text-[11px] uppercase tracking-wider text-slate-500 sm:inline">
             {hint}
           </span>
         )}
@@ -64,7 +64,7 @@ export function Collapsible({
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
+          className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180"
           aria-hidden
         >
           <path d="m6 9 6 6 6-6" />
@@ -115,7 +115,7 @@ export function SubtopicTree({
             <Paragraphs items={s.content} small={level > 1} />
             {s.branches && s.branches.length > 0 && (
               <div className="mt-4">
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   Ramificaciones
                 </p>
                 <SubtopicTree items={s.branches} prefix={index} level={level + 1} />

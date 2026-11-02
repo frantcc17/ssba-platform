@@ -53,7 +53,7 @@ export default async function Page({
                 className="flex items-center justify-between rounded-xl border border-slate-200 p-5 hover:border-blue"
               >
                 <span className="font-display text-navy">{r.title}</span>
-                <span className="font-mono text-xs text-slate-400">{r.year}</span>
+                <span className="font-mono text-xs text-slate-500">{r.year}</span>
               </a>
             ))}
           </div>

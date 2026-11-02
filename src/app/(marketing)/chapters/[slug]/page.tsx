@@ -105,7 +105,7 @@ export default async function Page({
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href="/signup" variant="amber">
+          <Button href="/signup" variant="accent">
             {hasChapter ? "Únete al chapter →" : "Hazte miembro →"}
           </Button>
           {!hasChapter && (
@@ -157,7 +157,7 @@ export default async function Page({
               rel="noopener noreferrer"
               className="rounded-xl border border-slate-200 p-4 transition hover:border-blue"
             >
-              <p className="font-mono text-[10px] uppercase tracking-wider text-cyan-600">{e.when}</p>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-cyan-600">{e.when}</p>
               <p className="mt-1 font-display text-navy">{e.name}</p>
               <p className="text-xs text-slate-500">{e.city}</p>
             </a>

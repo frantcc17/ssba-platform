@@ -10,7 +10,7 @@ type UserChip = { email: string; nickname?: string | null; avatarUrl?: string | 
 function Avatar({ user, size = "h-8 w-8" }: { user: UserChip; size?: string }) {
   return (
     <span
-      className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-mono text-[10px] text-slate-500`}
+      className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-mono text-[11px] text-slate-500`}
     >
       {user.avatarUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- data: URL

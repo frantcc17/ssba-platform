@@ -31,7 +31,7 @@ export default function Page() {
                 {siteConfig.contactEmail}
               </a>
             ) : (
-              <span className="text-slate-400">{contactEmailLabel}</span>
+              <span className="text-slate-500">{contactEmailLabel}</span>
             )}
           </p>
           <p className="mt-2 text-slate-600">

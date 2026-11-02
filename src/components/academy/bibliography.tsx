@@ -8,7 +8,7 @@ export function Bibliography({ entries }: { entries: BibliographyEntry[] }) {
         <ol className="space-y-3">
           {entries.map((e, i) => (
             <li key={e.url} className="flex gap-3 text-sm">
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono text-xs text-slate-500">
                 [{String(i + 1).padStart(2, "0")}]
               </span>
               <span className="text-slate-600">
@@ -23,12 +23,12 @@ export function Bibliography({ entries }: { entries: BibliographyEntry[] }) {
                 </a>
                 . <span className="text-slate-500">{e.publisher}.</span>
                 {e.required && (
-                  <span className="ml-2 rounded bg-amber/20 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-navy">
+                  <span className="ml-2 rounded bg-amber/20 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-navy">
                     Lectura obligatoria
                   </span>
                 )}
                 {e.tier && (
-                  <span className="ml-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  <span className="ml-2 font-mono text-[11px] uppercase tracking-wider text-slate-500">
                     Fuente {e.tier}
                   </span>
                 )}
@@ -37,7 +37,7 @@ export function Bibliography({ entries }: { entries: BibliographyEntry[] }) {
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-xs text-slate-400">
+        <p className="mt-4 text-xs text-slate-500">
           Los enlaces llevan a fuentes primarias, normativa oficial, trabajos académicos y
           material formativo de referencia. Las cifras de mercado indican siempre su fecha.
         </p>

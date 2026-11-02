@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { paths } from "@/config/navigation";
-import { Button } from "@/components/ui";
 import { Logo } from "@/components/layout/logo";
 import { buildHeroNetwork } from "@/lib/hero-network";
 import { getPresence, presenceCount, presenceProvinces } from "@/lib/presence";
@@ -42,9 +41,6 @@ export async function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/signup" variant="accent">
-              Hazte miembro →
-            </Button>
             <HeroSessionButton />
           </div>
 

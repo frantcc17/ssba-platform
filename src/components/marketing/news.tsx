@@ -54,7 +54,7 @@ export function NewsGrid({ limit }: { limit?: number }) {
                 {n.category}
               </span>
               {upcoming && (
-                <span className="absolute left-4 top-4 rounded-full bg-amber px-2 py-0.5 font-mono text-[10px] uppercase text-navy">
+                <span className="absolute left-4 top-4 rounded-full bg-amber px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
                   Próximamente
                 </span>
               )}
@@ -62,7 +62,7 @@ export function NewsGrid({ limit }: { limit?: number }) {
             <div className="flex flex-1 flex-col p-5">
               <h3 className="font-display text-lg text-navy group-hover:text-blue">{n.title}</h3>
               <p className="mt-1 flex-1 text-sm text-slate-600">{n.summary}</p>
-              <p className="mt-3 font-mono text-xs text-slate-400">{formatDate(n.date)}</p>
+              <p className="mt-3 font-mono text-xs text-slate-500">{formatDate(n.date)}</p>
             </div>
           </Link>
         );

@@ -33,7 +33,7 @@ function Avatar({ m, size }: { m: MemberProfile; size: "sm" | "lg" }) {
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[10px] text-slate-500">
+    <span className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-500">
       {children}
     </span>
   );
@@ -95,9 +95,9 @@ function ProfileDialog({ m, onClose }: { m: MemberProfile | null; onClose: () =>
                 <h2 id="member-dialog-title" className="font-display text-2xl font-semibold">
                   {displayName(m)}
                 </h2>
-                {m.nickname && m.name && <p className="font-mono text-sm text-slate-400">@{m.nickname}</p>}
+                {m.nickname && m.name && <p className="font-mono text-sm text-slate-300">@{m.nickname}</p>}
                 {m.isAlumni && (
-                  <span className="mt-2 inline-block rounded-full bg-amber px-2 py-0.5 font-mono text-[10px] uppercase text-navy">
+                  <span className="mt-2 inline-block rounded-full bg-amber px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
                     Alumni
                   </span>
                 )}
@@ -110,7 +110,7 @@ function ProfileDialog({ m, onClose }: { m: MemberProfile | null; onClose: () =>
               <dl className="grid grid-cols-2 gap-4">
                 {facts.map(([k, v]) => (
                   <div key={k}>
-                    <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{k}</dt>
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{k}</dt>
                     <dd className="mt-0.5 text-sm text-navy">{v}</dd>
                   </div>
                 ))}
@@ -119,14 +119,14 @@ function ProfileDialog({ m, onClose }: { m: MemberProfile | null; onClose: () =>
 
             {m.bio && (
               <div>
-                <h3 className="font-mono text-[10px] uppercase tracking-wider text-slate-400">Sobre mí</h3>
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-slate-500">Sobre mí</h3>
                 <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-slate-700">{m.bio}</p>
               </div>
             )}
 
             {skillsOf(m).length > 0 && (
               <div>
-                <h3 className="font-mono text-[10px] uppercase tracking-wider text-slate-400">Intereses y skills</h3>
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-slate-500">Intereses y skills</h3>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {skillsOf(m).map((s) => <Tag key={s}>{s}</Tag>)}
                 </div>
@@ -135,7 +135,7 @@ function ProfileDialog({ m, onClose }: { m: MemberProfile | null; onClose: () =>
 
             {m.isAlumni && m.alumniHelp && (
               <div className="rounded-xl bg-amber/10 p-4">
-                <h3 className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Puede ayudar con</h3>
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-slate-500">Puede ayudar con</h3>
                 <p className="mt-1 text-sm text-navy">{m.alumniHelp}</p>
               </div>
             )}
@@ -184,7 +184,7 @@ export function MemberDirectory({ members }: { members: MemberProfile[] }) {
               <span className="flex flex-wrap items-baseline gap-2">
                 <span className="font-display text-base text-navy group-hover:text-blue">{displayName(m)}</span>
                 {m.isAlumni && (
-                  <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[10px] uppercase text-navy">
+                  <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
                     Alumni
                   </span>
                 )}

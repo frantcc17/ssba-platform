@@ -160,7 +160,7 @@ export function ChaptersMap({ present }: { present: string[] }) {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="font-mono text-xs text-slate-400 hover:text-navy"
+                  className="font-mono text-xs text-slate-500 hover:text-navy"
                 >
                   ✕
                 </button>
@@ -182,12 +182,12 @@ export function ChaptersMap({ present }: { present: string[] }) {
                           <span className="text-sm font-medium text-navy">
                             {uni.name} →
                           </span>
-                          <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10px] uppercase text-slate-500">
+                          <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[11px] uppercase text-slate-500">
                             {uni.type === "publica" ? "Pública" : "Privada"}
                           </span>
                         </div>
                         <p
-                          className={`mt-1 font-mono text-xs ${hasMembers(uni.short) ? "text-cyan-600" : "text-slate-400"}`}
+                          className={`mt-1 font-mono text-xs ${hasMembers(uni.short) ? "text-cyan-600" : "text-slate-500"}`}
                         >
                           {hasMembers(uni.short)
                             ? "● Con estudiantes SSBA"

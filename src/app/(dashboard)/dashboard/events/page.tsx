@@ -94,7 +94,7 @@ export default async function Page() {
                   : `${e.when} · fechas por confirmar`}
               </span>
               {e.partner && (
-                <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[10px] uppercase text-navy">
+                <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
                   Partner
                 </span>
               )}
@@ -102,7 +102,7 @@ export default async function Page() {
 
             <h3 className="mt-2 font-display text-lg text-navy">{e.name}</h3>
             {e.tagline && (
-              <p className="font-mono text-xs text-slate-400">{e.tagline}</p>
+              <p className="font-mono text-xs text-slate-500">{e.tagline}</p>
             )}
             <p className="mt-1 text-sm text-slate-500">
               {e.city} · {e.country}
@@ -111,7 +111,7 @@ export default async function Page() {
             <p className="mt-3 text-sm text-slate-600">{e.about}</p>
 
             <div className="mt-3 rounded-lg bg-slate-50 p-3">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                 SSBA aquí
               </p>
               <p className="mt-1 text-sm text-slate-600">{e.ssba}</p>
@@ -121,7 +121,7 @@ export default async function Page() {
               {e.tags.map((t) => (
                 <span
                   key={t}
-                  className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[10px] text-slate-500"
+                  className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-500"
                 >
                   {t}
                 </span>
@@ -147,7 +147,7 @@ export default async function Page() {
                 initialCount={counts[e.slug] ?? 0}
               />
             ) : (
-              <p className="mt-4 font-mono text-xs text-slate-400">
+              <p className="mt-4 font-mono text-xs text-slate-500">
                 {counts[e.slug] ?? 0} interesados
               </p>
             )}
@@ -179,7 +179,7 @@ export default async function Page() {
                 className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 transition hover:border-slate-300"
               >
                 <span
-                  className={`w-fit rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${sourceStyle[e.source]}`}
+                  className={`w-fit rounded-full px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider ${sourceStyle[e.source]}`}
                 >
                   {e.source}
                 </span>

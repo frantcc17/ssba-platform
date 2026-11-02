@@ -60,7 +60,7 @@ export default async function Page() {
                   {b.source} · {b.year}
                 </p>
               </div>
-              <span className="w-fit shrink-0 rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[10px] uppercase text-slate-500">
+              <span className="w-fit shrink-0 rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] uppercase text-slate-500">
                 {b.topic}
               </span>
             </li>

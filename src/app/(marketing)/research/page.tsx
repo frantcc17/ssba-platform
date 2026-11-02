@@ -26,7 +26,7 @@ export default function ResearchPage() {
                 <h3 className="font-display text-lg text-navy group-hover:text-blue">
                   {d.title}
                 </h3>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   {d.status}
                 </span>
               </div>
@@ -61,7 +61,7 @@ export default function ResearchPage() {
             Los mejores trabajos no se quedan en el cajón: los llevamos a MERGE, donde
             3–5 estudiantes presentan su investigación ante el sector.
           </p>
-          <Button href="/research/reports" variant="amber" className="mt-6">
+          <Button href="/research/reports" variant="ghost-dark" className="mt-6">
             Ver la biblioteca →
           </Button>
         </div>

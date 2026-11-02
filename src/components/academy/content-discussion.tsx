@@ -80,7 +80,7 @@ export function ContentDiscussion({
         <div className="mb-6 space-y-4">
           {comments.map((c) => (
             <div key={c.id} className="flex gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-mono text-[10px] text-slate-500">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-mono text-[11px] text-slate-500">
                 {c.author.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element -- data: URL
                   <img src={c.author.avatarUrl} alt="" className="h-full w-full object-cover" />
@@ -93,7 +93,7 @@ export function ContentDiscussion({
                   <span className="text-sm font-medium text-navy">
                     {c.author.nickname ? `@${c.author.nickname}` : c.author.name ?? "Miembro SSBA"}
                   </span>
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-slate-500">
                     {timeAgo(new Date(c.createdAt))}
                   </span>
                 </div>
@@ -103,7 +103,7 @@ export function ContentDiscussion({
                     type="button"
                     onClick={() => remove(c.id)}
                     disabled={pending}
-                    className="mt-1 text-xs text-slate-400 hover:text-red-600 disabled:opacity-60"
+                    className="mt-1 text-xs text-slate-500 hover:text-red-600 disabled:opacity-60"
                   >
                     Borrar
                   </button>

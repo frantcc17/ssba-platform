@@ -31,7 +31,7 @@ export default function Page() {
                   </h3>
                   <p className="text-sm text-slate-600">{m.summary}</p>
                 </div>
-                <span className="hidden font-mono text-xs text-slate-400 sm:block">{m.duration}</span>
+                <span className="hidden font-mono text-xs text-slate-500 sm:block">{m.duration}</span>
               </Link>
             </li>
           ))}

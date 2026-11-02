@@ -14,17 +14,17 @@ function SeatCard({ seat, large = false }: { seat: Seat; large?: boolean }) {
           alt={seat.name ?? seat.role}
           width={large ? 288 : 160}
           height={large ? 288 : 160}
-          className={`mx-auto ${photo} rounded-full object-cover grayscale transition duration-300 group-hover:grayscale-0`}
+          className={`mx-auto ${photo} rounded-full object-cover transition duration-300 group-hover:scale-105`}
         />
       ) : (
-        <div className={`mx-auto flex ${photo} items-center justify-center rounded-full bg-slate-100 font-display text-xl text-slate-400`}>
+        <div className={`mx-auto flex ${photo} items-center justify-center rounded-full bg-slate-100 font-display text-xl text-slate-500`}>
           ?
         </div>
       )}
       <h3 className={`font-display text-navy group-hover:text-blue ${large ? "mt-4 text-lg sm:text-xl" : "mt-3 text-base"}`}>
         {seat.name ?? seat.role}
       </h3>
-      <p className={`mt-1 font-mono text-xs text-slate-400 ${seat.name ? "" : "italic"}`}>
+      <p className={`mt-1 font-mono text-xs text-slate-500 ${seat.name ? "" : "italic"}`}>
         {seat.name ? seat.role : "Por anunciar"}
       </p>
       <Badge className="mt-3">{seat.scope}</Badge>

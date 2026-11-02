@@ -74,7 +74,7 @@ export default async function Page({
                 <span>Profesionales</span><span className="font-mono text-navy">{r.authors.professionals}</span>
               </li>
             </ul>
-            <Button href="/signup" variant="amber" className="mt-6">
+            <Button href="/signup" variant="accent" className="mt-6">
               {r.status === "Publicado" ? "Descargar PDF →" : "Avisadme cuando salga →"}
             </Button>
           </div>

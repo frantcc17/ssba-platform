@@ -14,17 +14,17 @@ function youtubeEmbedUrl(url: string): string | null {
 function ResultBadge({ won }: { won: boolean | null }) {
   if (won === null) {
     return (
-      <span className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[10px] uppercase text-slate-500">
+      <span className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] uppercase text-slate-500">
         Sin resultado
       </span>
     );
   }
   return won ? (
-    <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[10px] uppercase text-navy">
+    <span className="rounded-full bg-amber/20 px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
       🏆 Ganadores
     </span>
   ) : (
-    <span className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[10px] uppercase text-slate-500">
+    <span className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] uppercase text-slate-500">
       No ganaron
     </span>
   );
@@ -51,7 +51,7 @@ function HackModal({ entry, onClose }: { entry: HackathonEntry; onClose: () => v
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="font-display text-xl text-navy">{entry.name}</h3>
-            <p className="mt-1 font-mono text-xs text-slate-400">
+            <p className="mt-1 font-mono text-xs text-slate-500">
               {entry.date}
               {entry.location ? ` · ${entry.location}` : ""}
             </p>
@@ -60,7 +60,7 @@ function HackModal({ entry, onClose }: { entry: HackathonEntry; onClose: () => v
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="shrink-0 text-slate-400 hover:text-navy"
+            className="shrink-0 text-slate-500 hover:text-navy"
           >
             ✕
           </button>
@@ -99,7 +99,7 @@ function HackModal({ entry, onClose }: { entry: HackathonEntry; onClose: () => v
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
               Colaboradores
             </p>
             <p className="mt-1 text-sm text-slate-700">
@@ -107,7 +107,7 @@ function HackModal({ entry, onClose }: { entry: HackathonEntry; onClose: () => v
             </p>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
               Código
             </p>
             {entry.githubUrl ? (
@@ -120,7 +120,7 @@ function HackModal({ entry, onClose }: { entry: HackathonEntry; onClose: () => v
                 Ver en GitHub →
               </a>
             ) : (
-              <p className="mt-1 text-sm text-slate-400">—</p>
+              <p className="mt-1 text-sm text-slate-500">—</p>
             )}
           </div>
         </div>
@@ -157,7 +157,7 @@ export function HackGallery() {
                 <Image src={h.image} alt={h.name} fill className="object-cover" />
               )}
               {h.won && (
-                <span className="absolute right-2 top-2 rounded-full bg-amber/90 px-2 py-0.5 font-mono text-[10px] uppercase text-navy">
+                <span className="absolute right-2 top-2 rounded-full bg-amber/90 px-2 py-0.5 font-mono text-[11px] uppercase text-navy">
                   🏆
                 </span>
               )}
@@ -166,7 +166,7 @@ export function HackGallery() {
               <h3 className="font-display text-base text-navy group-hover:text-blue">
                 {h.name}
               </h3>
-              <p className="mt-1 font-mono text-xs text-slate-400">{h.date}</p>
+              <p className="mt-1 font-mono text-xs text-slate-500">{h.date}</p>
             </div>
           </button>
         ))}

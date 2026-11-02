@@ -4,7 +4,7 @@ import { googleCalendarUrl, type CalendarEvent } from "@/lib/calendar";
 export function AddToCalendar({ event }: { event: CalendarEvent }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+      <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
         + Calendario
       </span>
       <a

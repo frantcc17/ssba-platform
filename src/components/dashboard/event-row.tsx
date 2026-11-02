@@ -24,20 +24,20 @@ export function EventRow({
     <article className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-navy text-white">
         <span className="font-display text-xl font-bold leading-none">{badge.day}</span>
-        <span className="mt-1 font-mono text-[10px] uppercase tracking-wider text-cyan-300">
+        <span className="mt-1 font-mono text-[11px] uppercase tracking-wider text-cyan-300">
           {badge.month}
         </span>
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-cyan-50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-700">
+          <span className="rounded-full bg-cyan-50 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-cyan-700">
             {kindLabel(event)}
           </span>
           {event.chapter && (
             <Link
               href={`/chapters/${normalize(event.chapter)}`}
-              className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[10px] uppercase text-slate-500 transition hover:border-blue"
+              className="rounded-full border border-slate-200 px-2 py-0.5 font-mono text-[11px] uppercase text-slate-500 transition hover:border-blue"
             >
               Chapter {event.chapter}
             </Link>

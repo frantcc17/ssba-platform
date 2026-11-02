@@ -63,7 +63,7 @@ export default async function Page() {
               </span>
             </div>
           ))}
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             La emisión de la credencial verificable se realiza a través de nuestro
             partner de credenciales. Este listado refleja los requisitos ya
             cumplidos.

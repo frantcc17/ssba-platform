@@ -44,7 +44,7 @@ export async function TrackContent({
       </div>
 
       <CourseCover kind="track" slug={t.slug} className="mb-6" />
-      <p className="mb-10 text-xs text-slate-400">{t.sources}</p>
+      <p className="mb-10 text-xs text-slate-500">{t.sources}</p>
 
       <div className="space-y-4 text-[15px] leading-relaxed text-slate-700">
         {t.overview.map((p, i) => (

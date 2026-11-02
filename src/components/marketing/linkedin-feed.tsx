@@ -114,7 +114,7 @@ export function LinkedInFeed() {
             writeConsent(false);
             setConsent(false);
           }}
-          className="text-xs text-slate-400 underline transition hover:text-navy"
+          className="text-xs text-slate-500 underline transition hover:text-navy"
         >
           Dejar de mostrar contenido de LinkedIn
         </button>

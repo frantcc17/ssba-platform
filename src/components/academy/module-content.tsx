@@ -47,7 +47,7 @@ export async function ModuleContent({
       </div>
 
       <CourseCover kind="module" slug={m.slug} className="mb-6" />
-      <p className="mb-10 text-xs text-slate-400">{m.sources}</p>
+      <p className="mb-10 text-xs text-slate-500">{m.sources}</p>
 
       <div className="space-y-4 text-[15px] leading-relaxed text-slate-700">
         {m.overview.map((p, i) => (
@@ -118,7 +118,7 @@ export async function ModuleContent({
 
       <div className="mt-10 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <span
-          className={`font-mono text-xs ${done ? "text-cyan-600" : "text-slate-400"}`}
+          className={`font-mono text-xs ${done ? "text-cyan-600" : "text-slate-500"}`}
         >
           {done ? "✓ Completado" : "○ Pendiente"}
         </span>

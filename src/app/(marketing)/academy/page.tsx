@@ -48,7 +48,7 @@ export default function AcademyPage() {
                   {m.title}
                 </h3>
                 <p className="mt-1 flex-1 text-sm text-slate-600">{m.summary}</p>
-                <p className="mt-3 font-mono text-xs text-slate-400">
+                <p className="mt-3 font-mono text-xs text-slate-500">
                   {m.level} · {m.duration} · +{m.points} pts
                 </p>
               </div>
@@ -72,7 +72,7 @@ export default function AcademyPage() {
                 </span>
                 <h3 className="mt-1 font-display text-lg text-navy group-hover:text-blue">{t.title}</h3>
                 <p className="text-sm text-slate-600">{t.tagline}</p>
-                <p className="mt-3 font-mono text-xs text-slate-400">
+                <p className="mt-3 font-mono text-xs text-slate-500">
                   {t.hours} h · {t.stages.length} etapas
                 </p>
               </div>

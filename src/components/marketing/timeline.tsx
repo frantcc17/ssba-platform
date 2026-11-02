@@ -65,7 +65,7 @@ export function Timeline() {
                 <p className="font-mono text-xs text-slate-500">
                   {formatDate(n.date)}
                   {upcoming && (
-                    <span className="ml-2 rounded-full bg-amber px-2 py-0.5 text-[10px] uppercase text-navy">
+                    <span className="ml-2 rounded-full bg-amber px-2 py-0.5 text-[11px] uppercase text-navy">
                       Próximamente
                     </span>
                   )}
