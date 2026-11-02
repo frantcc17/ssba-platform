@@ -1,5 +1,6 @@
 import { PageHeader } from "@/components/marketing/page-header";
 import { ChaptersMap } from "@/components/marketing/chapters-map";
+import { ChapterRanking } from "@/components/marketing/chapter-ranking";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
 import { getPresence } from "@/lib/presence";
@@ -21,6 +22,7 @@ export default async function ChaptersPage() {
         intro="Una red nacional de chapters universitarios. Cada charla del University Tour se convierte en infraestructura local."
       />
       <ChaptersMap present={presence.shorts} />
+      <ChapterRanking />
       <ProseSection title="University Tour 2026/27">
         <p className="text-slate-600">
           Empezamos por Madrid, seguimos por Valencia y después Barcelona, Bilbao,

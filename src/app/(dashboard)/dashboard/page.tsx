@@ -13,6 +13,8 @@ import { formatEventWhen, upcomingEvents } from "@/lib/calendar";
 import { MyEvents } from "@/components/dashboard/my-events";
 import { ContinueCard } from "@/components/dashboard/continue-card";
 import { continueTarget } from "@/lib/continue";
+import { getActivityDates } from "@/lib/community-stats";
+import { ActivityHeatmap } from "@/components/dashboard/activity-heatmap";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -24,7 +26,9 @@ export default async function DashboardPage() {
   ]);
   const fPct = Math.round((progress.moduleCount / modules.length) * 100);
 
-  const eventRsvps = user ? await getUserEventRSVPs(user.id) : new Set<string>();
+  const [eventRsvps, activity] = user
+    ? await Promise.all([getUserEventRSVPs(user.id), getActivityDates(user.id).catch(() => [])])
+    : [new Set<string>(), []];
   const upcoming = upcomingEvents();
   const myUpcoming = upcoming.filter((e) => eventRsvps.has(e.slug));
   const onboardingSteps = buildOnboardingSteps({
@@ -55,6 +59,8 @@ export default async function DashboardPage() {
       </div>
 
       <ContinueCard target={continueTarget(progress)} />
+
+      {user && <ActivityHeatmap dates={activity} />}
 
       <MyEvents mine={myUpcoming} next={upcoming[0]} />
 
