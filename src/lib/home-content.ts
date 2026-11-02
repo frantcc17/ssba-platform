@@ -119,3 +119,18 @@ export const news: NewsItem[] = [
 export const linkedinPosts: string[] = [
   // "https://www.linkedin.com/embed/feed/update/urn:li:share:0000000000000000000",
 ];
+
+/**
+ * Feed automático de la página de empresa en LinkedIn con un widget de
+ * terceros: se actualiza solo con cada publicación nueva. Variable
+ * NEXT_PUBLIC_LINKEDIN_WIDGET en Vercel (se graba al compilar: redesplegar):
+ *   - Elfsight:    "elfsight:<id>"     (del código: class="elfsight-app-<id>")
+ *   - SociableKIT: "sociablekit:<id>"  (del código: data-embed-id="<id>")
+ * Si está vacía se usan los posts sueltos de `linkedinPosts`.
+ */
+export const linkedinWidget = parseWidget(process.env.NEXT_PUBLIC_LINKEDIN_WIDGET);
+
+function parseWidget(value?: string) {
+  const m = value?.trim().match(/^(elfsight|sociablekit):([A-Za-z0-9-]{1,64})$/);
+  return m ? { provider: m[1] as "elfsight" | "sociablekit", id: m[2] } : null;
+}

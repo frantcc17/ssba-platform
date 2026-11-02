@@ -14,7 +14,7 @@ export default function Page() {
       <ProseSection>
         <NewsGrid />
       </ProseSection>
-      <ProseSection title="Desde LinkedIn">
+      <ProseSection title="Últimas noticias en LinkedIn">
         <LinkedInFeed />
       </ProseSection>
     </>

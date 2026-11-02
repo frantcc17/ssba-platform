@@ -88,7 +88,7 @@ export const legalDocs: LegalDoc[] = [
       },
       {
         heading: "Publicaciones de LinkedIn (con tu consentimiento)",
-        body: "En Blog & Noticias mostramos publicaciones de la página de SSBA en LinkedIn. LinkedIn (LinkedIn Ireland Unlimited Company) instala sus propias cookies al cargarlas, por eso no se cargan hasta que pulsas «Mostrar publicaciones de LinkedIn». Tu elección se guarda en tu navegador y puedes retirarla desde la misma sección.",
+        body: "En la portada y en Blog & Noticias mostramos las últimas publicaciones de la página de SSBA en LinkedIn, a través de un servicio de widgets (Elfsight o SociableKIT) que las recoge de LinkedIn. Tanto LinkedIn (LinkedIn Ireland Unlimited Company) como el proveedor del widget pueden instalar sus propias cookies al cargarlas, por eso no se cargan hasta que pulsas «Mostrar publicaciones de LinkedIn». Tu elección se guarda en tu navegador y puedes retirarla desde la misma sección.",
       },
       {
         heading: "Analítica",
