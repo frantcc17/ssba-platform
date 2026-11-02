@@ -88,6 +88,7 @@ export async function TrackContent({
         unitsTitle="Cada etapa a fondo"
         unitsIntro={`El desarrollo completo de las ${t.stages.length} etapas del temario`}
         anchorPrefix="etapa"
+        storageKey={`track:${t.slug}`}
         unitFooter={(i) => (
           <Quiz
             slug={stageKey(t.slug, i)}

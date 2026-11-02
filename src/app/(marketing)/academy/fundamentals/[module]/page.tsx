@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { CourseCover } from "@/components/academy/course-cover";
+import { readingMinutes } from "@/lib/reading-time";
 import { PublicCourse } from "@/components/academy/public-course";
 import { getModule } from "@/lib/academy";
 
@@ -52,7 +53,7 @@ export default async function Page({
           audience={m.audience}
           prerequisites={m.prerequisites}
           reviewed={m.reviewed}
-          units={m.lessons}
+          units={m.lessons.map((l) => ({ title: l.title, summary: l.summary, minutes: readingMinutes(l) }))}
           outcomes={m.outcomes}
           bibliography={m.bibliography}
           certificate={"Este módulo cuenta para el certificado SSBA Blockchain Fundamentals."}

@@ -53,7 +53,7 @@ export function Collapsible({
         )}
         <span className="min-w-0 flex-1">{title}</span>
         {hint && (
-          <span className="hidden shrink-0 font-mono text-[11px] uppercase tracking-wider text-slate-500 sm:inline">
+          <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-slate-500 max-sm:max-w-24 max-sm:text-right max-sm:leading-tight">
             {hint}
           </span>
         )}
@@ -81,7 +81,7 @@ export function Collapsible({
 export function Paragraphs({ items, small = false }: { items: string[]; small?: boolean }) {
   return (
     <div
-      className={`space-y-4 leading-relaxed text-slate-700 ${small ? "text-sm" : "text-[15px]"}`}
+      className={`max-w-[68ch] space-y-4 leading-[1.75] text-slate-700 ${small ? "text-sm" : "text-[15px] sm:text-base"}`}
     >
       {items.map((p, i) => (
         <p key={i}>{p}</p>

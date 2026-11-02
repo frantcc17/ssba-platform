@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { CourseCover } from "@/components/academy/course-cover";
+import { readingMinutes } from "@/lib/reading-time";
 import { PublicCourse } from "@/components/academy/public-course";
 import { getTrack } from "@/lib/academy";
 
@@ -52,7 +53,7 @@ export default async function Page({
           audience={t.audience}
           prerequisites={t.prerequisites}
           reviewed={t.reviewed}
-          units={t.stages.map((s) => ({ title: s.title, summary: s.detail }))}
+          units={t.stages.map((s) => ({ title: s.title, summary: s.detail, minutes: readingMinutes(s) }))}
           outcomes={t.outcomes}
           bibliography={t.bibliography}
           certificate={`Al completar el itinerario obtienes la credencial «Itinerario ${t.title}» en tu Passport.`}

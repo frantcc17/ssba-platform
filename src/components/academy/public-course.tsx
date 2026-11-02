@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Button } from "@/components/ui";
 import type { BibliographyEntry, Level } from "@/lib/academy";
+import { formatMinutes } from "@/lib/reading-time";
 
-type Unit = { title: string; summary?: string };
+type Unit = { title: string; summary?: string; minutes?: number };
 
 /**
  * Ficha pública de un curso (módulo o itinerario): lo que ve quien aún no es
@@ -79,7 +80,12 @@ export function PublicCourse({
               <li key={u.title} className="rounded-lg border border-slate-200 px-4 py-3">
                 <div className="flex items-center gap-3 text-sm font-medium text-navy">
                   <span className="font-mono text-xs text-blue">{String(i + 1).padStart(2, "0")}</span>
-                  {u.title}
+                  <span className="min-w-0 flex-1">{u.title}</span>
+                  {u.minutes && (
+                    <span className="shrink-0 font-mono text-[11px] font-normal text-slate-500">
+                      {formatMinutes(u.minutes)}
+                    </span>
+                  )}
                 </div>
                 {u.summary && <p className="mt-1 pl-8 text-sm text-slate-600">{u.summary}</p>}
               </li>

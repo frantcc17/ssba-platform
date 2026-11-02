@@ -72,6 +72,7 @@ export async function ModuleContent({
         unitsTitle="Temario desarrollado"
         unitsIntro={`Las ${m.lessons.length} lecciones del módulo, explicadas a fondo`}
         anchorPrefix="leccion"
+        storageKey={`module:${m.slug}`}
       />
 
       <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">

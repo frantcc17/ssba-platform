@@ -3,6 +3,9 @@ import { Collapsible, Paragraphs, SubtopicTree } from "@/components/academy/coll
 import { ExpandAll } from "@/components/academy/expand-all";
 import { PerspectivesSection } from "@/components/academy/perspectives-section";
 import { GuidingQuestion, LessonParts, ProjectBrief } from "@/components/academy/lesson-parts";
+import { LessonIndex } from "@/components/academy/lesson-index";
+import { LessonEnd } from "@/components/academy/lesson-end";
+import { formatMinutes, readingMinutes } from "@/lib/reading-time";
 
 type Unit = Omit<LessonSection, "summary"> & { project?: TrackProject };
 
@@ -19,6 +22,7 @@ export function CourseMaterial({
   unitsTitle,
   unitsIntro,
   anchorPrefix,
+  storageKey,
   unitFooter,
 }: {
   perspectives: Perspective[];
@@ -28,11 +32,15 @@ export function CourseMaterial({
   unitsIntro: string;
   /** Prefijo de los anclajes de cada lección/etapa ("leccion" → #leccion-1). */
   anchorPrefix: string;
+  /** Clave con la que se guardan en el navegador las lecciones leídas. */
+  storageKey: string;
   /** Contenido extra al final de cada lección/etapa (p. ej., su comprobación). */
   unitFooter?: (index: number) => React.ReactNode;
 }) {
   const target = `${anchorPrefix}-material`;
   const subtopicCount = units.reduce((n, u) => n + (u.subtopics?.length ?? 0), 0);
+  const minutes = units.map((u) => readingMinutes(u));
+  const unitName = anchorPrefix === "etapa" ? "etapa" : "lección";
 
   return (
     <section id={target} className="mt-12">
@@ -64,12 +72,18 @@ export function CourseMaterial({
         </Collapsible>
       </div>
 
-      <h3 className="mb-1 mt-10 font-display text-lg font-semibold text-navy">{unitsTitle}</h3>
-      <p className="mb-4 text-sm text-slate-500">
-        {unitsIntro}
-        {subtopicCount > 0 && ` · ${subtopicCount} subtemas en total.`}
-      </p>
-      <div className="space-y-3">
+      <div
+        id={`${anchorPrefix}-unidades`}
+        className="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start lg:gap-8"
+      >
+        <div className="min-w-0">
+          <h3 className="mb-1 font-display text-lg font-semibold text-navy">{unitsTitle}</h3>
+          <p className="mb-4 text-sm text-slate-500">
+            {unitsIntro}
+            {subtopicCount > 0 && ` · ${subtopicCount} subtemas en total`}
+            {` · ${formatMinutes(minutes.reduce((a, b) => a + b, 0))} de lectura.`}
+          </p>
+          <div className="space-y-3">
         {units.map((u, i) => {
           const n = String(i + 1).padStart(2, "0");
           return (
@@ -78,7 +92,9 @@ export function CourseMaterial({
               id={`${anchorPrefix}-${i + 1}`}
               title={u.title}
               index={n}
-              hint={u.subtopics?.length ? `${u.subtopics.length} subtemas` : undefined}
+              hint={[formatMinutes(minutes[i]), u.subtopics?.length ? `${u.subtopics.length} subtemas` : ""]
+                .filter(Boolean)
+                .join(" · ")}
               defaultOpen={i === 0}
             >
               {u.question && <GuidingQuestion text={u.question} />}
@@ -94,9 +110,24 @@ export function CourseMaterial({
                   <SubtopicTree items={u.subtopics} prefix={String(i + 1)} />
                 </div>
               )}
+              <LessonEnd
+                storageKey={storageKey}
+                anchorPrefix={anchorPrefix}
+                index={i}
+                nextTitle={units[i + 1]?.title}
+                unitName={unitName}
+              />
             </Collapsible>
           );
         })}
+          </div>
+        </div>
+        <LessonIndex
+          storageKey={storageKey}
+          anchorPrefix={anchorPrefix}
+          units={units.map((u, i) => ({ title: u.title, minutes: minutes[i] }))}
+          label={unitName === "etapa" ? "Etapas" : "Lecciones"}
+        />
       </div>
     </section>
   );
