@@ -91,10 +91,6 @@ export const legalDocs: LegalDoc[] = [
         body: "En la portada y en Blog & Noticias mostramos las últimas publicaciones de la página de SSBA en LinkedIn, a través de un servicio de widgets (Elfsight o SociableKIT) que las recoge de LinkedIn. Tanto LinkedIn (LinkedIn Ireland Unlimited Company) como el proveedor del widget pueden instalar sus propias cookies al cargarlas, por eso no se cargan hasta que pulsas «Mostrar publicaciones de LinkedIn». Tu elección se guarda en tu navegador y puedes retirarla desde la misma sección.",
       },
       {
-        heading: "Blockchain en directo (sin cookies)",
-        body: "La portada muestra el último bloque de Bitcoin y de Ethereum. Para ello tu navegador consulta directamente servicios públicos (mempool.space y un nodo público de Ethereum), que reciben tu dirección IP como en cualquier petición web. No instalan cookies ni sabemos quién los consulta.",
-      },
-      {
         heading: "Analítica",
         body: "Medimos las visitas con Vercel Web Analytics, que no usa cookies ni identifica a las personas: solo recoge datos agregados (páginas vistas, país, tipo de dispositivo y la web de procedencia).",
       },
