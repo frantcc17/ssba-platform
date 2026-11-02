@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LessonInteractive } from "@/components/academy/interactive/lesson-interactive";
 import { ReadingMode } from "@/components/academy/reading-mode";
 import { Button } from "@/components/ui";
 import { CourseCover } from "@/components/academy/course-cover";
@@ -74,6 +75,7 @@ export async function ModuleContent({
         unitsIntro={`Las ${m.lessons.length} lecciones del módulo, explicadas a fondo`}
         anchorPrefix="leccion"
         storageKey={`module:${m.slug}`}
+        unitFooter={(i) => <LessonInteractive slug={m.slug} index={i} />}
       />
 
       <h2 className="mb-4 mt-12 font-display text-xl font-semibold text-navy">
