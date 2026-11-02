@@ -23,8 +23,20 @@ export const foundingTeam: Seat[] = [
     photo: "/team/bersaitz-alegre.jpg",
     linkedin: "https://www.linkedin.com/in/bersaitz-alegre-099561146/",
   },
-  { role: "Equipo fundador", scope: "Nacional" },
-  { role: "Equipo fundador", scope: "Nacional" },
+  {
+    role: "Equipo fundador",
+    scope: "Nacional",
+    name: "Miquel Estopà Olivé",
+    photo: "/team/miquel-estopa-olive.jpg",
+    linkedin: "https://www.linkedin.com/in/miquel-estop%C3%A0-oliv%C3%A9/",
+  },
+  {
+    role: "Equipo fundador",
+    scope: "Nacional",
+    name: "Marcos Sáenz",
+    photo: "/team/marcos-saenz.jpg",
+    linkedin: "https://www.linkedin.com/in/marcos-s%C3%A1enz/",
+  },
   { role: "Equipo fundador", scope: "Nacional" },
 ];
 
