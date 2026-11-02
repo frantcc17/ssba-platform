@@ -28,6 +28,13 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  // La imagen la ponen los opengraph-image.tsx (general y por módulo, itinerario y chapter).
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: siteConfig.title,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
