@@ -9,6 +9,7 @@ import { siteConfig } from "@/config/site";
 import { EventRsvpButton } from "@/components/dashboard/event-rsvp-button";
 import { EventRow } from "@/components/dashboard/event-row";
 import { AddToCalendar } from "@/components/dashboard/add-to-calendar";
+import { EventCover } from "@/components/academy/scene-cover";
 import { EventsTimeline } from "@/components/dashboard/events-timeline";
 import { groupByMonth } from "@/lib/events-timeline";
 
@@ -97,8 +98,9 @@ export default async function Page() {
             e.slug,
             <article
               key={e.slug}
-              className="flex w-full flex-col rounded-2xl border border-slate-200 bg-white p-5"
+              className="flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5"
             >
+              <EventCover slug={e.slug} name={e.name} city={e.city} when={e.when} className="-mx-5 -mt-5 mb-4 w-[calc(100%+2.5rem)]" />
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">
                   {dated.has(e.slug)

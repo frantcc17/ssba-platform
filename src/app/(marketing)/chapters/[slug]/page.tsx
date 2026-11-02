@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ChapterCover } from "@/components/academy/scene-cover";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
@@ -85,6 +86,7 @@ export default async function Page({
       />
 
       <ProseSection>
+        <ChapterCover short={uni.short} name={uni.name} province={uni.province} className="mb-8 rounded-2xl" />
         <div className="flex flex-wrap gap-3 font-mono text-xs">
           <span className={`rounded-full px-3 py-1 ${statusStyle[status]}`}>
             {statusLabel[status]}

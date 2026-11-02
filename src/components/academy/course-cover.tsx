@@ -32,7 +32,7 @@ type CoverKey =
   | "track:zero-knowledge"
   | "course:fundamentals";
 
-const P = {
+export const P = {
   navy: "#0d1b36",
   white: "#ffffff",
   cyan: "#57d9e0",
@@ -46,10 +46,10 @@ const P = {
   euBlue: "#2f5fd0",
 };
 
-const mono = { fontFamily: "var(--font-plex-mono), ui-monospace, monospace" };
+export const mono = { fontFamily: "var(--font-plex-mono), ui-monospace, monospace" };
 
 /** Fondo común: navy, rejilla de puntos y dos halos del color del curso. */
-function Frame({
+export function Frame({
   id,
   label,
   accent,
@@ -92,7 +92,7 @@ function Frame({
 }
 
 /** Cubo isométrico (bloques, capas). */
-function Cube({ cx, cy, a, top, left, right }: { cx: number; cy: number; a: number; top: string; left: string; right: string }) {
+export function Cube({ cx, cy, a, top, left, right }: { cx: number; cy: number; a: number; top: string; left: string; right: string }) {
   const w = a * 0.87;
   return (
     <g>
