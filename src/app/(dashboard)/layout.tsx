@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getUserByEmail } from "@/lib/users";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { DashboardTabBar } from "@/components/layout/dashboard-tab-bar";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
 
 export default async function DashboardLayout({
@@ -21,10 +22,11 @@ export default async function DashboardLayout({
         user={{ email, nickname: user?.nickname, avatarUrl: user?.avatarUrl }}
       />
       {user && !user.emailVerified && <VerifyEmailBanner email={user.email} />}
-      {/* Móvil primero: márgenes estrechos que crecen con la pantalla. */}
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      {/* Móvil primero: márgenes estrechos que crecen con la pantalla; abajo deja sitio a la barra de pestañas. */}
+      <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-28 sm:px-6 sm:pt-8 lg:px-8 lg:py-10">
         {children}
       </main>
+      <DashboardTabBar />
     </div>
   );
 }

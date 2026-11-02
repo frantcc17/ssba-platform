@@ -37,6 +37,12 @@ export function LessonIndex({
     return () => io.disconnect();
   }, [anchorPrefix]);
 
+  // Enlaces directos a una lección/etapa (#etapa-3): la abre al cargar.
+  useEffect(() => {
+    const m = location.hash.match(/-(\d+)$/);
+    if (m && location.hash === `#${anchorPrefix}-${m[1]}`) openUnit(`${anchorPrefix}-${m[1]}`);
+  }, [anchorPrefix]);
+
   useEffect(() => {
     if (!sheet) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSheet(false);

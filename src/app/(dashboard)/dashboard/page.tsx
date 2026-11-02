@@ -11,6 +11,8 @@ import { buildOnboardingSteps } from "@/lib/dashboard";
 import { modules } from "@/lib/academy";
 import { formatEventWhen, upcomingEvents } from "@/lib/calendar";
 import { MyEvents } from "@/components/dashboard/my-events";
+import { ContinueCard } from "@/components/dashboard/continue-card";
+import { continueTarget } from "@/lib/continue";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -34,6 +36,8 @@ export default async function DashboardPage() {
     nextEvent: upcoming[0] && { title: upcoming[0].title, when: formatEventWhen(upcoming[0]) },
   });
 
+  const onboardingDone = onboardingSteps.every((s) => s.done);
+
   return (
     <div className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
       {/* Bienvenida con el logo */}
@@ -43,14 +47,18 @@ export default async function DashboardPage() {
           Bienvenido/a{name ? `, ${name}` : ""} 👋
         </h1>
         <p className="mt-2 max-w-lg text-slate-300">
-          Tu recorrido en SSBA empieza aquí. Completa los primeros pasos para ganar
-          tus primeros puntos y tu primera credencial.
+          {onboardingDone
+            ? "Sigue aprendiendo, apúntate a lo próximo y suma puntos a tu Passport."
+            : "Tu recorrido en SSBA empieza aquí. Completa los primeros pasos para ganar tus primeros puntos y tu primera credencial."}
         </p>
       </div>
 
-      <OnboardingChecklist steps={onboardingSteps} />
+      <ContinueCard target={continueTarget(progress)} />
 
       <MyEvents mine={myUpcoming} next={upcoming[0]} />
+
+      {/* Los primeros pasos desaparecen cuando están todos hechos. */}
+      {!onboardingDone && <OnboardingChecklist steps={onboardingSteps} />}
 
       <PassportCard passport={progress.passport} />
 
