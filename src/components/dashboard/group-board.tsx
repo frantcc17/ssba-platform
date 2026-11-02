@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createGroup, joinGroup, leaveGroup } from "@/app/(dashboard)/_actions/groups";
+import { toast } from "@/components/ui/toast";
 import type { Group, GroupKind } from "@/lib/groups";
 import { MAX_GROUP_SIZE } from "@/lib/groups";
 
@@ -55,6 +56,7 @@ export function GroupBoard({
       setDescription("");
       setCategory(categoryOptions?.[0]?.slug ?? "");
       setOpen(false);
+      toast("¡Grupo creado!");
       router.refresh();
     });
   }
@@ -64,6 +66,7 @@ export function GroupBoard({
     start(async () => {
       const res = await joinGroup(kind, groupId);
       if ("error" in res && res.error) setError(res.error);
+      else toast("¡Te has unido al grupo!");
       router.refresh();
     });
   }
@@ -85,7 +88,7 @@ export function GroupBoard({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+          className="min-h-11 rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
         >
           {open ? "Cancelar" : "Proponer grupo"}
         </button>
@@ -162,7 +165,7 @@ export function GroupBoard({
           <button
             type="submit"
             disabled={pending}
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
+            className="min-h-11 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
           >
             {pending ? "Creando…" : "Crear grupo"}
           </button>
@@ -238,7 +241,7 @@ export function GroupBoard({
                       type="button"
                       onClick={() => leave(g.id)}
                       disabled={pending}
-                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 transition hover:border-red-300 hover:text-red-600 disabled:opacity-60"
+                      className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-600 transition hover:border-red-300 hover:text-red-600 disabled:opacity-60"
                     >
                       Salir del grupo
                     </button>
@@ -249,7 +252,7 @@ export function GroupBoard({
                       type="button"
                       onClick={() => join(g.id)}
                       disabled={pending}
-                      className="rounded-lg bg-blue px-3 py-1.5 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
+                      className="min-h-11 rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
                     >
                       Unirme
                     </button>

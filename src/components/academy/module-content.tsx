@@ -108,6 +108,7 @@ export async function ModuleContent({
         questions={getPublicQuiz(m.slug)}
         passed={done}
         passRatio={PASS_RATIO}
+        points={m.points}
       />
 
       <ContentDiscussion

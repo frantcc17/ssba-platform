@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getUserByEmail } from "@/lib/users";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { Toaster } from "@/components/ui/toast";
 import { DashboardTabBar } from "@/components/layout/dashboard-tab-bar";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
 
@@ -27,6 +28,7 @@ export default async function DashboardLayout({
         {children}
       </main>
       <DashboardTabBar />
+      <Toaster />
     </div>
   );
 }

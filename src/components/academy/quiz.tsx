@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { submitQuiz } from "@/app/(dashboard)/_actions/progress";
+import { toast } from "@/components/ui/toast";
 // Solo el tipo: importar valores de lib/quizzes metería las respuestas en el bundle del navegador.
 import type { PublicQuestion } from "@/lib/quizzes";
 
@@ -19,6 +20,7 @@ export function Quiz({
   passed,
   passRatio,
   variant = "module",
+  points,
 }: {
   slug: string;
   questions: PublicQuestion[];
@@ -26,6 +28,8 @@ export function Quiz({
   passRatio: number;
   /** "stage": comprobación corta al final de una etapa de itinerario. */
   variant?: "module" | "stage";
+  /** Puntos de Passport que suma aprobar (para el aviso de confirmación). */
+  points?: number;
 }) {
   const unit = variant === "module" ? "el módulo" : "la etapa";
   const [answers, setAnswers] = useState<(number | null)[]>(
@@ -57,7 +61,12 @@ export function Quiz({
       }
       if (!("passed" in res)) return;
       setResult(res);
-      if (res.passed) router.refresh();
+      if (res.passed) {
+        if (!passed) {
+          toast(points ? `¡Aprobado! +${points} pts en tu Passport` : "¡Etapa superada!");
+        }
+        router.refresh();
+      }
     });
   }
 

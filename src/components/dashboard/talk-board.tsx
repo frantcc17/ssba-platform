@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { proposeTalk, joinTalk, leaveTalk, updateTalk } from "@/app/(dashboard)/_actions/chapter-talks";
+import { toast } from "@/components/ui/toast";
 import type { Talk } from "@/lib/chapter-talks";
 import { MIN_ATTENDEES } from "@/lib/chapter-talks";
 import { formatTalkDay, phaseLabel, talkPhase, toDayInput } from "@/lib/talk-phase";
@@ -97,12 +98,12 @@ function TalkForm({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
+          className="min-h-11 rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
         >
           {pending ? "Guardando…" : submitLabel}
         </button>
         {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">
+          <button type="button" onClick={onCancel} className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">
             Cancelar
           </button>
         )}
@@ -141,6 +142,7 @@ export function TalkBoard({
   async function create(v: FormValues) {
     const res = await proposeTalk(v);
     if ("error" in res && res.error) return res.error;
+    toast("¡Charla propuesta!");
     setOpen(false);
     router.refresh();
     return null;
@@ -149,6 +151,7 @@ export function TalkBoard({
   async function save(talkId: string, v: FormValues) {
     const res = await updateTalk(talkId, v);
     if ("error" in res && res.error) return res.error;
+    toast("Cambios guardados");
     setEditing(null);
     router.refresh();
     return null;
@@ -159,6 +162,7 @@ export function TalkBoard({
     start(async () => {
       const res = await joinTalk(talkId);
       if ("error" in res && res.error) setError(res.error);
+      else toast("¡Te has apuntado a la charla!");
       router.refresh();
     });
   }
@@ -178,7 +182,7 @@ export function TalkBoard({
         <button
           type="button"
           onClick={() => setOpen((x) => !x)}
-          className="rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+          className="min-h-11 rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
         >
           {open ? "Cancelar" : "Proponer charla"}
         </button>
@@ -301,7 +305,7 @@ export function TalkBoard({
                       type="button"
                       onClick={() => leave(t.id)}
                       disabled={pending}
-                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 transition hover:border-red-300 hover:text-red-600 disabled:opacity-60"
+                      className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-600 transition hover:border-red-300 hover:text-red-600 disabled:opacity-60"
                     >
                       Quitarme
                     </button>
@@ -310,7 +314,7 @@ export function TalkBoard({
                       type="button"
                       onClick={() => join(t.id)}
                       disabled={pending}
-                      className="rounded-lg bg-blue px-3 py-1.5 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
+                      className="min-h-11 rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
                     >
                       Apuntarme
                     </button>
@@ -319,7 +323,7 @@ export function TalkBoard({
                     <button
                       type="button"
                       onClick={() => setEditing(t.id)}
-                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-navy transition hover:bg-slate-50"
+                      className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 text-sm text-navy transition hover:bg-slate-50"
                     >
                       Editar
                     </button>

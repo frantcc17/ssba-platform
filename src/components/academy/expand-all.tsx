@@ -18,7 +18,7 @@ export function ExpandAll({ target }: { target: string }) {
     <button
       type="button"
       onClick={toggle}
-      className="rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-500 transition hover:bg-slate-50 hover:text-navy"
+      className="min-h-11 rounded-lg border border-slate-300 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-slate-500 transition hover:bg-slate-50 hover:text-navy"
     >
       {open ? "Plegar todo" : "Desplegar todo"}
     </button>

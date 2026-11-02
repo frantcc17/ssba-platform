@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toggleCompletion } from "@/app/(dashboard)/_actions/progress";
+import { toast } from "@/components/ui/toast";
 
 /**
  * Tik de control de un tema (módulo de Fundamentals o etapa de itinerario).
@@ -37,6 +38,7 @@ export function TopicToggle({
     start(async () => {
       const res = await toggleCompletion(kind, slug, next);
       if ("error" in res) setDone(!next);
+      else if (next) toast("¡Hecho! Etapa marcada como completada");
       router.refresh();
     });
   }

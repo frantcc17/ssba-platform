@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toggleEventInterest } from "@/app/(dashboard)/_actions/event-rsvp";
+import { toast } from "@/components/ui/toast";
 
 export function EventRsvpButton({
   eventSlug,
@@ -28,6 +29,8 @@ export function EventRsvpButton({
         // revertir si falló (p. ej. sesión caducada)
         setInterested(!next);
         setCount((c) => c + (next ? -1 : 1));
+      } else if (next) {
+        toast("¡Apuntado! Lo verás en tu panel");
       }
       router.refresh();
     });
@@ -40,8 +43,8 @@ export function EventRsvpButton({
       disabled={pending}
       className={
         interested
-          ? "mt-4 inline-flex items-center gap-1.5 rounded-lg bg-cyan-50 px-3 py-1.5 text-sm font-medium text-cyan-700 transition hover:bg-cyan-100 disabled:opacity-60"
-          : "mt-4 inline-flex items-center gap-1.5 rounded-lg bg-blue px-3 py-1.5 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
+          ? "mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-cyan-50 px-4 py-2 text-sm font-medium text-cyan-700 transition hover:bg-cyan-100 disabled:opacity-60"
+          : "mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-60"
       }
     >
       {interested ? "✓ Apuntado" : "Me interesa"}
