@@ -3,7 +3,33 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
-import { setCompletion } from "@/lib/progress";
+import { getProgress, setCompletion } from "@/lib/progress";
+import { tracks } from "@/lib/academy";
+import { stageKey } from "@/lib/progress-calc";
+
+export type AcademyProgress = {
+  /** Módulos de Fundamentals completados. */
+  modules: string[];
+  /** Etapas completadas por itinerario, y si el itinerario está completado. */
+  tracks: Record<string, { done: number; total: number; complete: boolean }>;
+};
+
+/** Progreso del miembro para pintarlo en las páginas públicas de la Academy (null sin sesión). */
+export async function getMyAcademyProgress(): Promise<AcademyProgress | null> {
+  const session = await auth();
+  if (!session?.user?.email) return null;
+  const p = await getProgress(session.user.email);
+  return {
+    modules: [...p.moduleSlugs],
+    tracks: Object.fromEntries(
+      tracks.map((t) => {
+        const done = t.stages.filter((_, i) => p.stageSlugs.has(stageKey(t.slug, i))).length;
+        const complete = p.trackSlugs.has(t.slug);
+        return [t.slug, { done: complete ? t.stages.length : done, total: t.stages.length, complete }];
+      }),
+    ),
+  };
+}
 import { getQuiz, gradeQuiz } from "@/lib/quizzes";
 import { getUserByEmail } from "@/lib/users";
 
