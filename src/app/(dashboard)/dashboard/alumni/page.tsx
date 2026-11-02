@@ -48,9 +48,16 @@ export default async function Page() {
         <div className="mt-6">
           <EmptyState
             title="Todavía no hay nadie en la Red de Alumni"
-            body="En cuanto un miembro marque su perfil como alumni, aparecerá aquí."
-            cta="Ir a mi perfil"
-            href="/dashboard/profile"
+            body="En cuanto un miembro marque su perfil como alumni, aparecerá aquí. Mientras tanto:"
+            steps={[
+              {
+                label: "¿Ya has terminado la carrera? Márcate como alumni",
+                detail: "En tu perfil, y cuenta en qué puedes ayudar",
+                href: "/dashboard/profile",
+              },
+              { label: "Conoce a los miembros", href: "/dashboard/members" },
+              { label: "Propón una charla en tu chapter", href: "/dashboard/chapters" },
+            ]}
           />
         </div>
       ) : (

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createGroup, joinGroup, leaveGroup } from "@/app/(dashboard)/_actions/groups";
@@ -172,9 +173,31 @@ export function GroupBoard({
 
       {groups.length === 0 ? (
         <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
-          <p className="text-sm text-slate-500">
-            Todavía no hay ningún grupo. Sé el primero en proponer uno.
+          <p className="font-display text-base font-semibold text-navy">
+            Todavía no hay ningún grupo
           </p>
+          <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
+            {kind === "research"
+              ? "Elige una división, ponle título a la pregunta que quieres investigar y abre el equipo."
+              : "Elige un reto o una idea propia, ponle título y abre el equipo para que se sumen."}
+          </p>
+          <div className="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row">
+            {!open && (
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="inline-flex min-h-11 items-center rounded-lg bg-blue px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+              >
+                Proponer el primero
+              </button>
+            )}
+            <Link
+              href={kind === "research" ? "/research/divisions" : "/build/labs"}
+              className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-4 py-2 text-sm text-navy transition hover:bg-slate-50"
+            >
+              {kind === "research" ? "Ver las divisiones" : "Ver los Labs"}
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
