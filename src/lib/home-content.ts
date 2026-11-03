@@ -126,9 +126,11 @@ export const linkedinPosts: string[] = [
  * NEXT_PUBLIC_LINKEDIN_WIDGET en Vercel (se graba al compilar: redesplegar):
  *   - Elfsight:    "elfsight:<id>"     (del código: class="elfsight-app-<id>")
  *   - SociableKIT: "sociablekit:<id>"  (del código: data-embed-id="<id>")
- * Si está vacía se usan los posts sueltos de `linkedinPosts`.
+ * Por defecto, el widget de SociableKIT de la página de SSBA (embed 25727025).
  */
-export const linkedinWidget = parseWidget(process.env.NEXT_PUBLIC_LINKEDIN_WIDGET);
+export const linkedinWidget = parseWidget(
+  process.env.NEXT_PUBLIC_LINKEDIN_WIDGET || "sociablekit:25727025",
+);
 
 function parseWidget(value?: string) {
   const m = value?.trim().match(/^(elfsight|sociablekit):([A-Za-z0-9-]{1,64})$/);

@@ -150,6 +150,13 @@ const allPartners: Partner[] = [
       "La federación de las asociaciones universitarias de blockchain de Países Bajos, con grupos en Ámsterdam, Rotterdam, Delft, Eindhoven o Twente, impulsada por Bitvavo.",
   },
   {
+    name: "BSAI",
+    label: "Comunidad",
+    logo: "/partners/bsai.png",
+    tier: "community",
+    description: "Comunidad blockchain aliada de SSBA.",
+  },
+  {
     name: "Bitvavo",
     label: "Industria",
     logo: "/partners/bitvavo.png",
