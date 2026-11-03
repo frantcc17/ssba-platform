@@ -11,11 +11,10 @@ export type Seat = {
 };
 
 /**
- * Equipo fundador: quien fundó la asociación más 4 puestos del equipo inicial.
+ * Equipo fundador: las 4 personas que fundaron la asociación.
  * Los puestos sin nombre se muestran como «Por anunciar».
  */
 export const foundingTeam: Seat[] = [
-  { role: "Fundador·a", scope: "Nacional" },
   {
     role: "Equipo fundador",
     scope: "Nacional",
@@ -46,7 +45,7 @@ export const foundingTeam: Seat[] = [
   },
 ];
 
-/** Junta 2026/2027: presidencia, dos vicepresidencias y la lead de Madrid. */
+/** Junta 2026/2027: presidencia, dos vicepresidencias y los leads de Madrid y Málaga. */
 export const board20262027: Seat[] = [
   {
     role: "Presidente",
@@ -76,4 +75,6 @@ export const board20262027: Seat[] = [
     photo: "/team/jorge-pastor.jpg",
     linkedin: "https://www.linkedin.com/in/jorge-pastor-4a29352a8/",
   },
+  // Sin nombre todavía: se muestra como «Por anunciar».
+  { role: "Lead", scope: "Málaga" },
 ];
