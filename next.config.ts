@@ -22,6 +22,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Fija la raíz del workspace (hay un package-lock.json suelto en C:\Users\Fran).
   outputFileTracingRoot: path.join(__dirname),
+  // Imágenes de las publicaciones de LinkedIn: se sirven desde nuestro dominio (sin cookies de terceros).
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "data-image.sociablekit.com" },
+      { protocol: "https", hostname: "media.licdn.com" },
+    ],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

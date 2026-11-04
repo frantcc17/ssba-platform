@@ -104,35 +104,8 @@ export const news: NewsItem[] = [
 ];
 
 /**
- * Publicaciones de la página de SSBA en LinkedIn que se muestran (embebidas)
- * en Blog & Noticias, de la más reciente a la más antigua.
- *
- * LinkedIn no permite leerlas automáticamente sin una app aprobada, así que
- * se añaden a mano. Para cada post:
- *   1. En LinkedIn, abre el post → menú «···» → «Insertar esta publicación».
- *   2. Copia el código y pega aquí SOLO la URL de `src="..."`. Empieza por
- *      https://www.linkedin.com/embed/feed/update/urn:li:...
- *
- * Los embeds instalan cookies de LinkedIn: solo se cargan cuando el visitante
- * lo acepta (ver components/marketing/linkedin-feed.tsx).
+ * Publicaciones de la página de SSBA en LinkedIn: las recoge SociableKIT
+ * (feed nº 25727025) y nuestro servidor las lee de su JSON público y las pinta
+ * (ver lib/linkedin-feed.ts). Se puede cambiar con LINKEDIN_FEED_ID en Vercel.
  */
-export const linkedinPosts: string[] = [
-  // "https://www.linkedin.com/embed/feed/update/urn:li:share:0000000000000000000",
-];
-
-/**
- * Feed automático de la página de empresa en LinkedIn con un widget de
- * terceros: se actualiza solo con cada publicación nueva. Variable
- * NEXT_PUBLIC_LINKEDIN_WIDGET en Vercel (se graba al compilar: redesplegar):
- *   - Elfsight:    "elfsight:<id>"     (del código: class="elfsight-app-<id>")
- *   - SociableKIT: "sociablekit:<id>"  (del código: data-embed-id="<id>")
- * Por defecto, el widget de SociableKIT de la página de SSBA (embed 25727025).
- */
-export const linkedinWidget = parseWidget(
-  process.env.NEXT_PUBLIC_LINKEDIN_WIDGET || "sociablekit:25727025",
-);
-
-function parseWidget(value?: string) {
-  const m = value?.trim().match(/^(elfsight|sociablekit):([A-Za-z0-9-]{1,64})$/);
-  return m ? { provider: m[1] as "elfsight" | "sociablekit", id: m[2] } : null;
-}
+export const LINKEDIN_FEED_ID = process.env.LINKEDIN_FEED_ID || "25727025";

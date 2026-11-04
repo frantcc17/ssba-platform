@@ -87,8 +87,8 @@ export const legalDocs: LegalDoc[] = [
         body: "Las necesarias para iniciar sesión y mantener tu sesión activa en el área de miembros. Sin ellas el área de miembros no funciona.",
       },
       {
-        heading: "Publicaciones de LinkedIn (con tu consentimiento)",
-        body: "En la portada y en Blog & Noticias mostramos las últimas publicaciones de la página de SSBA en LinkedIn, a través de un servicio de widgets (Elfsight o SociableKIT) que las recoge de LinkedIn. Tanto LinkedIn (LinkedIn Ireland Unlimited Company) como el proveedor del widget pueden instalar sus propias cookies al cargarlas, por eso no se cargan hasta que pulsas «Mostrar publicaciones de LinkedIn». Tu elección se guarda en tu navegador y puedes retirarla desde la misma sección.",
+        heading: "Publicaciones de LinkedIn (sin cookies)",
+        body: "En la portada y en Blog & Noticias mostramos las últimas publicaciones de la página de SSBA en LinkedIn. Nuestro servidor las obtiene a través del servicio SociableKIT y las muestra, con sus imágenes, desde nuestro propio dominio: tu navegador no se conecta a LinkedIn ni a SociableKIT y no se instala ninguna cookie suya. Solo si pulsas una publicación abres LinkedIn, que entonces aplica su propia política.",
       },
       {
         heading: "Analítica",
