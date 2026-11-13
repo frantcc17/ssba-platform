@@ -5,7 +5,7 @@ import { LinkedInIcon } from "@/components/icons/linkedin";
 import { Logo } from "./logo";
 
 /** Secciones que se muestran como columnas en el pie. */
-const footerColumns = ["/academy", "/build", "/research", "/about"];
+const footerColumns = ["/academy", "/build", "/research", "/chapters", "/talent", "/about"];
 
 const legal = [
   { title: "Aviso legal", href: "/legal/aviso-legal" },
@@ -25,7 +25,7 @@ export function SiteFooter() {
   return (
     <footer className="grain relative mt-24 border-t border-slate-800 bg-navy text-slate-300">
       <div className="mx-auto max-w-6xl px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.4fr_repeat(6,1fr)]">
           {/* Marca */}
           <div>
             <Logo variant="dark" height={26} href="/" />

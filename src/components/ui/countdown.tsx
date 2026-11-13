@@ -9,10 +9,13 @@ function parts(ms: number) {
   return [Math.floor(s / 86_400), Math.floor((s % 86_400) / 3600), Math.floor((s % 3600) / 60), s % 60];
 }
 
-/** Cuenta atrás hasta `to` (ISO). Hasta que carga en el navegador muestra «--». */
+/**
+ * Cuenta atrás hasta `to` (ISO). El servidor ya la pinta con su hora (así se
+ * ve sin JavaScript y en buscadores); el navegador la corrige al primer segundo.
+ */
 export function Countdown({ to, dark = false }: { to: string; dark?: boolean }) {
   const target = Date.parse(to);
-  const [now, setNow] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     setNow(Date.now());
@@ -20,17 +23,17 @@ export function Countdown({ to, dark = false }: { to: string; dark?: boolean }) 
     return () => clearInterval(t);
   }, []);
 
-  if (now !== null && target <= now) {
+  if (target <= now) {
     return <p className={`font-mono text-sm ${dark ? "text-amber" : "text-cyan-700"}`}>¡Está pasando ahora!</p>;
   }
-  const values = now === null ? null : parts(target - now);
+  const values = parts(target - now);
 
   return (
-    <div className="flex gap-2" role="timer" aria-label={values ? `Faltan ${values[0]} días` : "Cuenta atrás"}>
+    <div className="flex gap-2" role="timer" aria-label={`Faltan ${values[0]} días`} suppressHydrationWarning>
       {LABELS.map((l, i) => (
         <div key={l} className={`min-w-[3.5rem] rounded-xl px-2 py-2 text-center ${dark ? "bg-white/10" : "bg-slate-100"}`}>
-          <div className={`font-mono text-2xl font-semibold tabular-nums ${dark ? "text-white" : "text-navy"}`}>
-            {values ? String(values[i]).padStart(2, "0") : "--"}
+          <div className={`font-mono text-2xl font-semibold tabular-nums ${dark ? "text-white" : "text-navy"}`} suppressHydrationWarning>
+            {String(values[i]).padStart(2, "0")}
           </div>
           <div className={`font-mono text-[10px] uppercase tracking-widest ${dark ? "text-white/60" : "text-slate-500"}`}>{l}</div>
         </div>

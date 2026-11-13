@@ -11,7 +11,7 @@ export function LatestNews() {
           <h2 className="mt-2 font-display text-3xl font-semibold text-navy">Últimas noticias</h2>
         </div>
         <Link href="/about/blog" className="text-sm text-blue">
-          Blog y noticias →
+          Blog & Noticias →
         </Link>
       </div>
       <LinkedInFeed />

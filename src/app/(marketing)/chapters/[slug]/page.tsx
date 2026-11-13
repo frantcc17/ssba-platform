@@ -51,6 +51,8 @@ export async function generateMetadata({
   return {
     title: `Chapter ${c.uni.short}`,
     description: intros[c.status](c.uni.name),
+    // Sin presencia SSBA la página es casi una plantilla: no la indexamos.
+    ...(c.status === "sin-presencia" && { robots: { index: false, follow: true } }),
   };
 }
 

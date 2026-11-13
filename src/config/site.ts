@@ -19,6 +19,6 @@ export const siteConfig = {
 
 /** Texto del email de contacto para mostrar, aunque aún no esté configurado. */
 export const contactEmailLabel =
-  siteConfig.contactEmail ?? "el email de contacto de la asociación (pendiente de publicar)";
+  siteConfig.contactEmail ?? "nuestro email de contacto (pendiente de publicar)";
 
 export type SiteConfig = typeof siteConfig;

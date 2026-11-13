@@ -15,7 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { doc } = await params;
   const d = getLegalDoc(doc);
-  return { title: d ? `${d.title} · SSBA` : "Legal" };
+  return { title: d ? d.title : "Legal" };
 }
 
 export default async function Page({
