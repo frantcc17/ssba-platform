@@ -38,7 +38,7 @@ export const history: HistoryMilestone[] = [
   {
     when: "2026/27",
     place: "España",
-    text: "{universities} universidades en {provinces} provincias y un University Tour nacional que arranca en la Universidad Carlos III.",
+    text: "{universities} universidades en {provinces} provincias y un University Tour nacional que arranca el 26 de noviembre en la Universidad Carlos III.",
     color: "var(--color-cyan)",
     href: "/chapters",
   },

@@ -82,10 +82,10 @@ export type NewsItem = {
 export const news: NewsItem[] = [
   {
     category: "University Tour",
-    title: "SSBA aterriza en la UAH",
-    summary: "Arranca el University Tour 2026/27 en la Universidad de Alcalá.",
-    date: "2026-10",
-    href: "/chapters/uah",
+    title: "SSBA aterriza en la UC3M",
+    summary: "El 26 de noviembre arranca el University Tour 2026/27 en la Universidad Carlos III de Madrid.",
+    date: "2026-11",
+    href: "/chapters/uc3m",
   },
   {
     category: "Research",
