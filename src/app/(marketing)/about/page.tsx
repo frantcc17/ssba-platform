@@ -1,7 +1,11 @@
 import { PageHeader } from "@/components/marketing/page-header";
 import { FeatureGrid } from "@/components/marketing/feature-grid";
 import { ProseSection } from "@/components/marketing/prose-section";
+import { OurHistory } from "@/components/marketing/our-history";
 import { Button } from "@/components/ui";
+
+// Las cifras de «Nuestra historia» siguen la presencia real (como la portada).
+export const revalidate = 60;
 
 const pillars = [
   { title: "Academy", text: "Educación y certificaciones." },
@@ -21,6 +25,7 @@ export default function AboutPage() {
         title="Spanish Students Blockchain Association"
         intro="Conectamos a los estudiantes universitarios de España interesados en blockchain a través de siete pilares integrados."
       />
+      <OurHistory />
       <ProseSection title="Los 7 pilares">
         <FeatureGrid columns={4} features={pillars} />
       </ProseSection>

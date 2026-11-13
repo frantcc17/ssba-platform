@@ -2,7 +2,11 @@ import Image from "next/image";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Badge, Card } from "@/components/ui";
+import { OurHistory } from "@/components/marketing/our-history";
 import { foundingTeam, board20262027, type Seat } from "@/lib/governance";
+
+// Las cifras de «Nuestra historia» siguen la presencia real (como la portada).
+export const revalidate = 60;
 
 function SeatCard({ seat, large = false }: { seat: Seat; large?: boolean }) {
   const photo = large ? "h-32 w-32 sm:h-36 sm:w-36" : "h-20 w-20";
@@ -87,6 +91,7 @@ export default function Page() {
           Esta sección detallará roles, procesos de decisión y transparencia.
         </p>
       </ProseSection>
+      <OurHistory />
       <ProseSection title="Equipo fundador">
         <SeatGrid seats={foundingTeam} large />
       </ProseSection>
