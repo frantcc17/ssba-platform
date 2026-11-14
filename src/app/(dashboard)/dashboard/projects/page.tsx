@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { getUserByEmail } from "@/lib/users";
 import { getGroups } from "@/lib/groups";
+import { labEcosystems } from "@/lib/labs";
 import { GroupBoard } from "@/components/dashboard/group-board";
 import { EmptyState } from "@/components/dashboard/empty-state";
 
@@ -22,8 +23,8 @@ export default async function Page() {
           kind="project"
           groups={groups}
           currentUserId={user.id}
-          categoryLabel="Reto / tema"
-          categoryPlaceholder="Ej. DeFi, wallets, infraestructura, tooling…"
+          categoryLabel="Ecosistema"
+          categoryOptions={labEcosystems.map((e) => ({ slug: e.slug, title: e.title, logo: e.logo }))}
         />
       ) : (
         <EmptyState

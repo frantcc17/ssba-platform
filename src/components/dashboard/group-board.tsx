@@ -31,8 +31,8 @@ export function GroupBoard({
   currentUserId: string;
   /** Etiqueta del campo de categoría/tema en el formulario (ej. "Reto" o "División"). */
   categoryLabel: string;
-  /** Si se pasa, el campo de categoría es un <select> con estas opciones (Research). */
-  categoryOptions?: { slug: string; title: string }[];
+  /** Si se pasa, el campo de categoría es un <select> con estas opciones (ecosistemas de Labs, divisiones). */
+  categoryOptions?: { slug: string; title: string; logo?: string }[];
   categoryPlaceholder?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -182,7 +182,7 @@ export function GroupBoard({
           <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
             {kind === "research"
               ? "Elige una división, ponle título a la pregunta que quieres investigar y abre el equipo."
-              : "Elige un reto o una idea propia, ponle título y abre el equipo para que se sumen."}
+              : "Elige un ecosistema (EVM, Solana o Stellar), ponle título a tu proyecto y abre el equipo para que se sumen."}
           </p>
           <div className="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row">
             {!open && (
@@ -207,14 +207,19 @@ export function GroupBoard({
           {groups.map((g) => {
             const isMember = g.members.some((m) => m.id === currentUserId);
             const isFull = g.members.length >= g.capacity;
+            const option = categoryOptions?.find((c) => c.slug === g.category);
             return (
               <article
                 key={g.id}
                 className="flex flex-col rounded-xl border border-slate-200 bg-white p-5"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-cyan-600">
-                    {categoryOptions?.find((c) => c.slug === g.category)?.title ?? g.category}
+                  <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cyan-600">
+                    {option?.logo && (
+                      // eslint-disable-next-line @next/next/no-img-element -- SVG local diminuto
+                      <img src={option.logo} alt="" width={20} height={20} className="h-5 w-5 rounded bg-white object-contain p-0.5" />
+                    )}
+                    {option?.title ?? g.category}
                   </span>
                   <span className="shrink-0 font-mono text-xs text-slate-500">
                     {g.members.length}/{g.capacity}

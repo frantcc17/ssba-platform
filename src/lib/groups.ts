@@ -32,3 +32,26 @@ export async function getGroups(kind: GroupKind) {
 }
 
 export type Group = Awaited<ReturnType<typeof getGroups>>[number];
+
+/**
+ * Grupos para las páginas públicas (Labs, divisiones de Research): como las
+ * charlas de los chapters, sin nombres ni datos de personas, solo el
+ * proyecto y cuántas plazas quedan.
+ */
+export async function getPublicGroups(kind: GroupKind, category?: string) {
+  const groups = await prisma.workGroup.findMany({
+    where: { kind, ...(category && { category }) },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      category: true,
+      capacity: true,
+      _count: { select: { members: true } },
+    },
+  });
+  return groups.map(({ _count, ...g }) => ({ ...g, memberCount: _count.members }));
+}
+
+export type PublicGroup = Awaited<ReturnType<typeof getPublicGroups>>[number];

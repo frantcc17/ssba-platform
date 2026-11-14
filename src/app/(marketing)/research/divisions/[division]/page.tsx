@@ -3,7 +3,22 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
+import { PublicGroupCard } from "@/components/marketing/public-group-card";
 import { divisions, getDivision, reports } from "@/lib/research";
+import { getPublicGroups, type PublicGroup } from "@/lib/groups";
+
+// Los equipos salen de la base de datos; además se refresca al crear/unirse.
+export const revalidate = 60;
+
+/** Si la base de datos no responde (p. ej. un build local), la página sale igual. */
+async function loadGroups(division: string): Promise<PublicGroup[]> {
+  try {
+    return await getPublicGroups("research", division);
+  } catch (err) {
+    console.error("No se pudieron cargar los equipos de Research:", err);
+    return [];
+  }
+}
 
 export function generateStaticParams() {
   return divisions.map((d) => ({ division: d.slug }));
@@ -29,6 +44,7 @@ export default async function Page({
   if (!d) notFound();
 
   const related = reports.filter((r) => r.division === d.title);
+  const groups = await loadGroups(d.slug);
 
   return (
     <>
@@ -41,6 +57,23 @@ export default async function Page({
             </div>
           ))}
         </div>
+      </ProseSection>
+
+      <ProseSection title="Equipos de investigación">
+        {groups.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center">
+            <p className="text-sm text-slate-600">
+              Todavía no hay ningún equipo en {d.title}. ¿Abres el primero?
+            </p>
+            <Button href="/dashboard/research" variant="ghost" className="mt-4">Proponer un equipo →</Button>
+          </div>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {groups.map((g) => (
+              <PublicGroupCard key={g.id} group={g} joinHref="/dashboard/research" />
+            ))}
+          </div>
+        )}
       </ProseSection>
 
       {related.length > 0 && (

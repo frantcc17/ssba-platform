@@ -5,12 +5,31 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { getUserByEmail } from "@/lib/users";
 import { MAX_GROUP_SIZE, type GroupKind } from "@/lib/groups";
+import { labEcosystems } from "@/lib/labs";
+import { divisions } from "@/lib/research";
 
 async function requireUser() {
   const session = await auth();
   const email = session?.user?.email;
   if (!email) return null;
   return getUserByEmail(email);
+}
+
+/** Categorías válidas: ecosistema de Labs (proyectos) o división (Research). */
+const validCategories: Record<GroupKind, string[]> = {
+  project: labEcosystems.map((e) => e.slug),
+  research: divisions.map((d) => d.slug),
+};
+
+/** Panel del miembro + la página pública donde se ve el grupo. */
+function revalidateGroups(kind: GroupKind, category?: string) {
+  if (kind === "project") {
+    revalidatePath("/dashboard/projects");
+    revalidatePath("/build/labs");
+  } else {
+    revalidatePath("/dashboard/research");
+    if (category) revalidatePath(`/research/divisions/${category}`);
+  }
 }
 
 export async function createGroup(
@@ -22,9 +41,12 @@ export async function createGroup(
 
   const title = data.title.trim().slice(0, 80);
   const description = data.description.trim().slice(0, 400);
-  const category = data.category.trim().slice(0, 60);
+  const category = data.category.trim();
   if (!title || !description || !category) {
-    return { error: "Rellena título, tema y descripción." as const };
+    return { error: "Rellena título, categoría y descripción." as const };
+  }
+  if (!validCategories[kind]?.includes(category)) {
+    return { error: "Elige una categoría de la lista." as const };
   }
 
   await prisma.workGroup.create({
@@ -39,7 +61,7 @@ export async function createGroup(
     },
   });
 
-  revalidatePath(kind === "project" ? "/dashboard/projects" : "/dashboard/research");
+  revalidateGroups(kind, category);
   return { ok: true as const };
 }
 
@@ -63,7 +85,7 @@ export async function joinGroup(kind: GroupKind, groupId: string) {
     data: { groupId, userId: user.id },
   });
 
-  revalidatePath(kind === "project" ? "/dashboard/projects" : "/dashboard/research");
+  revalidateGroups(kind, group.category);
   return { ok: true as const };
 }
 
@@ -71,6 +93,10 @@ export async function leaveGroup(kind: GroupKind, groupId: string) {
   const user = await requireUser();
   if (!user) return { error: "No has iniciado sesión." as const };
 
+  const group = await prisma.workGroup.findUnique({
+    where: { id: groupId },
+    select: { category: true },
+  });
   await prisma.workGroupMember.deleteMany({ where: { groupId, userId: user.id } });
 
   // Si el grupo se queda sin nadie, se elimina.
@@ -79,6 +105,6 @@ export async function leaveGroup(kind: GroupKind, groupId: string) {
     await prisma.workGroup.delete({ where: { id: groupId } }).catch(() => {});
   }
 
-  revalidatePath(kind === "project" ? "/dashboard/projects" : "/dashboard/research");
+  revalidateGroups(kind, group?.category);
   return { ok: true as const };
 }
