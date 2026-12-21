@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { mainNav } from "@/config/navigation";
-import { LINKEDIN_URL } from "@/lib/home-content";
+import { INSTAGRAM_URL, LINKEDIN_URL } from "@/lib/home-content";
+import { InstagramIcon } from "@/components/icons/instagram";
 import { LinkedInIcon } from "@/components/icons/linkedin";
 import { Logo } from "./logo";
 
@@ -13,12 +14,14 @@ const legal = [
   { title: "Cookies", href: "/legal/cookies" },
 ];
 
-/**
- * Redes de SSBA. Añade aquí GitHub, X o Instagram cuando la asociación tenga
- * cuenta propia, con su ruta SVG en `icon` (24×24).
- */
-const social: { label: string; href: string; icon: string | null }[] = [
-  { label: "LinkedIn", href: LINKEDIN_URL, icon: null },
+/** Redes de SSBA. Añade aquí otras redes con su componente de icono. */
+const social: {
+  label: string;
+  href: string;
+  Icon: (props: { className?: string }) => React.JSX.Element;
+}[] = [
+  { label: "LinkedIn", href: LINKEDIN_URL, Icon: LinkedInIcon },
+  { label: "Instagram", href: INSTAGRAM_URL, Icon: InstagramIcon },
 ];
 
 export function SiteFooter() {
@@ -43,13 +46,7 @@ export function SiteFooter() {
                   aria-label={s.label}
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 text-slate-400 transition hover:border-cyan-400 hover:text-cyan-300"
                 >
-                  {s.icon ? (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                      <path d={s.icon} />
-                    </svg>
-                  ) : (
-                    <LinkedInIcon className="h-4 w-4" />
-                  )}
+                  <s.Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -58,12 +55,9 @@ export function SiteFooter() {
           {/* Columnas de navegación */}
           {mainNav.filter((col) => footerColumns.includes(col.href)).map((col) => (
             <div key={col.href}>
-              <Link
-                href={col.href}
-                className="font-display text-sm font-semibold text-white transition hover:text-cyan-300"
-              >
+              <span className="font-display text-sm font-semibold text-white">
                 {col.title}
-              </Link>
+              </span>
               <ul className="mt-3 space-y-2">
                 {col.children?.map((c) => (
                   <li key={c.href}>

@@ -30,8 +30,8 @@ export default async function Page() {
         <EmptyState
           title="Aún no participas en ningún proyecto"
           body="Únete a una cohorte de Labs o a un hackathon para empezar a construir."
-          cta="Ver Build"
-          href="/build"
+          cta="Ver Labs"
+          href="/build/labs"
         />
       )}
     </div>

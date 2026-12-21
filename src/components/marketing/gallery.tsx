@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { galleryPhotos } from "@/lib/gallery";
 
 /**
@@ -10,9 +11,14 @@ export function Gallery() {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
-      <div data-reveal>
-        <p className="font-mono text-xs uppercase tracking-widest text-vermilion">La comunidad</p>
-        <h2 className="mt-2 font-display text-3xl font-semibold text-navy">Así es SSBA en persona</h2>
+      <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-vermilion">La comunidad</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-navy">Así es SSBA en persona</h2>
+        </div>
+        <Link href="/about/gallery" className="text-sm font-medium text-blue hover:text-navy">
+          Ver la galería completa →
+        </Link>
       </div>
 
       <div

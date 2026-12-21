@@ -29,6 +29,17 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "media.licdn.com" },
     ],
   },
+  // Páginas generales eliminadas: los enlaces antiguos llevan a su primera sección.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/about/governance", permanent: true },
+      { source: "/build", destination: "/build/labs", permanent: true },
+      { source: "/research", destination: "/research/divisions", permanent: true },
+      { source: "/talent", destination: "/talent/students", permanent: true },
+      { source: "/academy/fundamentals", destination: "/academy", permanent: true },
+      { source: "/academy/tracks", destination: "/academy", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -74,6 +74,6 @@ export function buildOnboardingSteps(ctx: {
 export const quickStart = [
   { title: "Continúa aprendiendo", body: "Retoma Blockchain Fundamentals donde lo dejaste.", cta: "Ir a Academy", href: "/academy" },
   { title: "Únete a un chapter", body: "Encuentra tu universidad en el mapa.", cta: "Ver chapters", href: "/chapters" },
-  { title: "Explora oportunidades", body: "Prácticas y ofertas para miembros.", cta: "Ver Talent", href: "/talent" },
+  { title: "Explora oportunidades", body: "Prácticas y ofertas para miembros.", cta: "Ver oportunidades", href: "/dashboard/opportunities" },
   { title: "Próximos eventos", body: "No te pierdas el próximo evento SSBA.", cta: "Ver eventos", href: "/dashboard/events" },
 ] as const;

@@ -4,6 +4,9 @@
 export const LINKEDIN_URL =
   "https://www.linkedin.com/company/spanish-students-blockchain-association/";
 
+/** Perfil oficial de Instagram de SSBA. */
+export const INSTAGRAM_URL = "https://www.instagram.com/ssba.blockchain/";
+
 export const whatIsSSBA =
   "SSBA es la asociación que conecta a los estudiantes universitarios de España interesados en blockchain. Ofrecemos formación, proyectos reales, investigación y una comunidad nacional — sea cual sea tu carrera.";
 

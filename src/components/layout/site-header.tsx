@@ -16,6 +16,8 @@ export function SiteHeader() {
   return (
     <NavHeader
       nav={mainNav}
+      // Los títulos solo despliegan: las secciones no tienen página general.
+      sectionPages={false}
       actions={
         isAuthenticated ? (
           // Sesión iniciada: acceso directo al panel. Se mantiene hasta cerrar sesión.
