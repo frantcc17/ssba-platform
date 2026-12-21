@@ -72,16 +72,27 @@ const albums: GalleryAlbumData[] = [
   // ── Actividades organizadas por SSBA ───────────────────────────────────
   {
     slug: "charla-uc3m-2026",
-    title: "Charla en la Universidad Carlos III",
+    title: "Blockchain: la nueva arquitectura de la economía digital",
     kind: "organizado",
-    date: "2026-10",
-    place: "Universidad Carlos III de Madrid",
+    date: "2026-11-26",
+    place: "Getafe · Universidad Carlos III de Madrid",
     description:
-      "Charla de SSBA para estudiantes de la UC3M: qué es blockchain, cómo empezar sin experiencia previa y cómo participar en la asociación.",
+      "Primera parada del University Tour 2026/27, en el Campus de Getafe de la UC3M: los fundamentos de blockchain y las ideas que están cambiando el sector, del dinero digital y las stablecoins a los depósitos tokenizados y las DAOs, con ponentes de Bit2Me, Afi y Santander.",
     url: "/chapters/uc3m",
     organizers: [SSBA],
-    // Añade aquí ponentes y empresas: { name: "Nombre", url: "https://…", role: "Ponente" }
-    collaborators: [],
+    collaborators: [
+      { name: "Javier Pastor", url: "https://bit2me.com", role: "Ponente · Bit2Me" },
+      { name: "Alfonso González", url: "https://www.afi.es", role: "Ponente · Afi" },
+      { name: "Juan Jiménez", url: "https://www.santander.com", role: "Ponente · Santander" },
+      { name: "Universidad Carlos III de Madrid", url: "https://www.uc3m.es", role: "Universidad" },
+    ],
+    alts: {
+      "01.jpg": "Foto de grupo de ponentes y asistentes en el aula de la UC3M, delante de la pizarra con el esquema del dinero digital",
+      "02.jpg": "Los ponentes sentados ante la proyección sobre DAOs, organizaciones gobernadas por código",
+      "03.jpg": "Un ponente explica en la pizarra los tipos de dinero digital: stablecoins y depósitos tokenizados",
+      "04.jpg": "La pizarra al terminar la charla: funciones del dinero, dinero digital público y privado, stablecoins, depósitos tokenizados y CBDC mayorista",
+      "05.jpg": "Cartel de la charla «Blockchain: la nueva arquitectura de la economía digital», jueves 26 de noviembre en el Campus de Getafe de la UC3M",
+    },
   },
   {
     slug: "charla-uah-2026",
@@ -97,6 +108,63 @@ const albums: GalleryAlbumData[] = [
   },
 
   // ── Eventos a los que fuimos como delegación ───────────────────────────
+  {
+    slug: "cryptodays-zcash-madrid-2026",
+    title: "CryptoDays · What's Next for 2027?",
+    kind: "asistido",
+    date: "2026-12-03",
+    place: "Madrid · Madrid Innovation Lab",
+    description:
+      "El último encuentro de 2026 de CryptoDays, patrocinado por Zcash: una tarde para mirar a 2027 con la comunidad cripto y de IA de Madrid, con la privacidad y las pruebas de conocimiento cero como hilo conductor.",
+    url: "https://cryptodays.xyz",
+    organizers: [{ name: "CryptoDays", url: "https://cryptodays.xyz" }],
+    collaborators: [{ name: "Zcash", url: "https://z.cash", role: "Patrocinador" }],
+    alts: {
+      "01.jpg": "Foto de grupo de los asistentes a CryptoDays en el Madrid Innovation Lab",
+      "02.jpg": "La sala de CryptoDays antes de empezar, con la pantalla de bienvenida «What's next for 2027?»",
+    },
+  },
+  {
+    slug: "alastria-tokenizacion-espana-luxemburgo-2026",
+    title: "Tokenizar valores en Europa: ¿España o Luxemburgo?",
+    kind: "asistido",
+    date: "2026-12-02",
+    place: "Madrid · Aticco Castellana",
+    description:
+      "Sesión de Alastria con el despacho Legal Node sobre qué valores se pueden tokenizar en España y en Luxemburgo y cómo, comparando los dos marcos legales; entre otros vehículos, el RAIF luxemburgués con subfondos.",
+    url: "https://alastria.io",
+    organizers: [{ name: "Alastria", url: "https://alastria.io" }],
+    collaborators: [{ name: "Legal Node", url: "https://www.legal-node.com", role: "Ponentes" }],
+    alts: {
+      "01.jpg": "Los ponentes de Legal Node presentan «Tokenizar valores en Europa: ¿España o Luxemburgo?» junto al roll-up de Alastria",
+      "02.jpg": "Diapositiva sobre la estructura de un RAIF paraguas luxemburgués con tres subfondos",
+      "03.jpg": "Las Cuatro Torres del Paseo de la Castellana al atardecer, camino de la sesión",
+    },
+  },
+  {
+    slug: "finect-investment-on-change-2026",
+    title: "Finect Investment on Change 2026",
+    kind: "asistido",
+    date: "2026-11-25",
+    place: "Madrid · Auditorio Cecabank",
+    description:
+      "Tercera edición del encuentro de Finect sobre activos digitales para profesionales de la inversión: el primer año de MiCA, la banca española, la tokenización de fondos y acciones, y las stablecoins, con la CNMV y el Banco de España en el escenario.",
+    url: "https://www.finect.com",
+    organizers: [{ name: "Finect", url: "https://www.finect.com" }],
+    collaborators: [
+      { name: "Cecabank", url: "https://www.cecabank.es", role: "Colaborador" },
+      { name: "Martha Reyes", url: "https://www.fidelitydigitalassets.com", role: "Ponente · Fidelity Digital Assets" },
+      { name: "Víctor Sáez", url: "https://www.kraken.com", role: "Ponente · Kraken" },
+      { name: "Jorge Serna", url: "https://securitize.io", role: "Ponente · Securitize" },
+      { name: "José Manuel Marqués", url: "https://www.bde.es", role: "Ponente · Banco de España" },
+      { name: "Alfredo Muñoz", url: "https://www.ucm.es", role: "Ponente · UCM y Tritemius Capital" },
+    ],
+    alts: {
+      "01.jpg": "Entrevista «Fidelity Digital Assets: análisis del mercado cripto» en el escenario de Finect Investment on Change",
+      "02.jpg": "Mesa «Hacia un mercado de acciones tokenizadas 24/7» con Kraken y Securitize",
+      "03.jpg": "Mesa «Stablecoins: la gran batalla por el dinero del futuro» con el Banco de España y la UCM",
+    },
+  },
   {
     slug: "luxembourg-blockchain-week-2026",
     title: "Luxembourg Blockchain Week 2026",
