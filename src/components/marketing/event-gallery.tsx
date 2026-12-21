@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   formatAlbumDate,
@@ -109,7 +110,15 @@ function AlbumCredits({ album }: { album: GalleryAlbum }) {
   );
 }
 
-/** Visor a pantalla completa: flechas, teclado (← → Esc) y contador. */
+/**
+ * Visor de fotos, pensado primero para móvil.
+ * - Se monta en <body> con un portal: la animación de entrada de página usa
+ *   transform, y un `position: fixed` dentro de un transform se ancla a la
+ *   página en vez de a la pantalla (por eso antes ocupaba toda la página).
+ * - Ocupa la pantalla visible (100dvh, con márgenes seguros del notch).
+ * - Deslizar a izquierda/derecha cambia de foto; ← → y Esc en teclado.
+ * - Botones de 44 px como mínimo; en móvil van abajo, al alcance del pulgar.
+ */
 function Lightbox({
   album,
   start,
@@ -120,11 +129,18 @@ function Lightbox({
   onClose: () => void;
 }) {
   const [i, setI] = useState(start);
+  const [mounted, setMounted] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const touchX = useRef<number | null>(null);
   const total = album.photos.length;
   const prev = useCallback(() => setI((n) => (n - 1 + total) % total), [total]);
   const next = useCallback(() => setI((n) => (n + 1) % total), [total]);
 
+  useEffect(() => setMounted(true), []);
+
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") prev();
@@ -136,45 +152,63 @@ function Lightbox({
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
+      opener?.focus();
     };
-  }, [onClose, prev, next]);
+  }, [mounted, onClose, prev, next]);
 
+  if (!mounted) return null;
   const photo = album.photos[i];
+  const navBtn =
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`Fotos de ${album.title}`}
-      className="fixed inset-0 z-[100] flex flex-col bg-navy/95"
-      onClick={onClose}
+      className="fixed inset-0 z-[100] flex h-[100dvh] flex-col bg-black pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-white"
     >
-      <div className="flex items-start justify-between gap-4 p-4 text-white sm:p-6">
-        <div>
-          <p className="font-display text-lg">{album.title}</p>
-          <p className="font-mono text-xs text-slate-300">
-            {formatAlbumDate(album.date, album.endDate)} · {album.place} ·{" "}
-            {i + 1}/{total}
+      {/* Barra superior: título, contador y cerrar */}
+      <div className="flex items-center gap-3 px-3 py-2 sm:px-6 sm:py-4">
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-display text-sm sm:text-lg">{album.title}</p>
+          <p className="font-mono text-[11px] text-slate-300 sm:text-xs">
+            {i + 1} / {total}
+            <span className="hidden sm:inline">
+              {" "}· {formatAlbumDate(album.date, album.endDate)} · {album.place}
+            </span>
           </p>
         </div>
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Cerrar"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 text-white hover:bg-white/10"
+          className={navBtn + " text-lg"}
         >
           ✕
         </button>
       </div>
 
-      <div className="relative flex-1" onClick={(e) => e.stopPropagation()}>
+      {/* Foto: ocupa el espacio libre y nunca se sale de la pantalla */}
+      <div
+        className="relative min-h-0 flex-1"
+        onClick={(e) => e.target === e.currentTarget && onClose()}
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+        }}
+      >
         <Image
           key={photo.src}
           src={photo.src}
           alt={photo.alt}
           fill
           sizes="100vw"
-          className="object-contain"
+          className="pointer-events-none select-none object-contain p-2 sm:p-6"
           priority
         />
         {total > 1 && (
@@ -183,7 +217,7 @@ function Lightbox({
               type="button"
               onClick={prev}
               aria-label="Foto anterior"
-              className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
+              className={navBtn + " absolute left-4 top-1/2 hidden -translate-y-1/2 sm:flex"}
             >
               ‹
             </button>
@@ -191,7 +225,7 @@ function Lightbox({
               type="button"
               onClick={next}
               aria-label="Foto siguiente"
-              className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
+              className={navBtn + " absolute right-4 top-1/2 hidden -translate-y-1/2 sm:flex"}
             >
               ›
             </button>
@@ -199,10 +233,24 @@ function Lightbox({
         )}
       </div>
 
-      <p className="p-4 text-center text-sm text-slate-300 sm:p-6">
-        {photo.alt}
-      </p>
-    </div>
+      {/* Pie: descripción y, en móvil, flechas al alcance del pulgar */}
+      <div className="flex items-center gap-3 px-3 py-3 sm:justify-center sm:px-6 sm:py-4">
+        {total > 1 && (
+          <button type="button" onClick={prev} aria-label="Foto anterior" className={navBtn + " sm:hidden"}>
+            ‹
+          </button>
+        )}
+        <p className="line-clamp-2 flex-1 text-center text-xs text-slate-300 sm:max-w-3xl sm:flex-none sm:text-sm">
+          {photo.alt}
+        </p>
+        {total > 1 && (
+          <button type="button" onClick={next} aria-label="Foto siguiente" className={navBtn + " sm:hidden"}>
+            ›
+          </button>
+        )}
+      </div>
+    </div>,
+    document.body,
   );
 }
 
