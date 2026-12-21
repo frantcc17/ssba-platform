@@ -7,6 +7,7 @@ import {
   galleryAlbums,
   galleryKindLabel,
   type GalleryAlbum,
+  type GalleryParty,
   type GalleryKind,
 } from "@/lib/gallery";
 import { INSTAGRAM_URL } from "@/lib/home-content";
@@ -23,11 +24,74 @@ function KindBadge({ kind }: { kind: GalleryKind }) {
   return (
     <span
       className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-        kind === "organizado" ? "bg-vermilion text-white" : "bg-white/90 text-navy"
+        kind === "organizado" ? "bg-vermilion text-white" : "bg-slate-100 text-navy"
       }`}
     >
       {galleryKindLabel[kind]}
     </span>
+  );
+}
+
+/** Nombre con enlace (externo en pestaña nueva) o solo el nombre si no hay web. */
+function PartyLink({ party }: { party: GalleryParty }) {
+  const label = (
+    <>
+      {party.name}
+      {party.role && <span className="text-slate-400"> · {party.role}</span>}
+    </>
+  );
+  if (!party.url) return <span className="text-slate-700">{label}</span>;
+  const external = /^https?:/.test(party.url);
+  return (
+    <a
+      href={party.url}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="text-blue underline-offset-4 hover:underline"
+    >
+      {label}
+    </a>
+  );
+}
+
+/** Web del evento, organizadores y colaboradores (solo lo que esté rellenado). */
+function AlbumCredits({ album }: { album: GalleryAlbum }) {
+  const rows = [
+    { label: "Organiza", parties: album.organizers },
+    { label: "Colaboran", parties: album.collaborators },
+  ].filter((r) => r.parties.length > 0);
+  if (!album.url && rows.length === 0) return null;
+  const external = album.url && /^https?:/.test(album.url);
+  return (
+    <dl className="mt-4 grid max-w-3xl gap-x-8 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+      {rows.map((r) => (
+        <div key={r.label} className="contents">
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400 sm:pt-0.5">{r.label}</dt>
+          <dd className="flex flex-wrap gap-x-3 gap-y-1">
+            {r.parties.map((p, i) => (
+              <span key={p.name}>
+                <PartyLink party={p} />
+                {i < r.parties.length - 1 && <span aria-hidden className="ml-3 text-slate-300">·</span>}
+              </span>
+            ))}
+          </dd>
+        </div>
+      ))}
+      {album.url && (
+        <div className="contents">
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400 sm:pt-0.5">Evento</dt>
+          <dd>
+            <a
+              href={album.url}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group inline-flex items-center gap-1 font-medium text-blue"
+            >
+              {external ? "Web oficial del evento" : "Ver el chapter"}
+              <span aria-hidden className="arrow-nudge">→</span>
+            </a>
+          </dd>
+        </div>
+      )}
+    </dl>
   );
 }
 
@@ -75,7 +139,7 @@ function Lightbox({
         <div>
           <p className="font-display text-lg">{album.title}</p>
           <p className="font-mono text-xs text-slate-300">
-            {formatAlbumDate(album.date)} · {album.place} · {i + 1}/{total}
+            {formatAlbumDate(album.date, album.endDate)} · {album.place} · {i + 1}/{total}
           </p>
         </div>
         <button
@@ -186,12 +250,11 @@ export function EventGallery() {
                 <KindBadge kind={album.kind} />
               </div>
               <p className="mt-1 font-mono text-xs uppercase tracking-wider text-slate-400">
-                {formatAlbumDate(album.date)} · {album.place} · {album.photos.length}{" "}
+                {formatAlbumDate(album.date, album.endDate)} · {album.place} · {album.photos.length}{" "}
                 {album.photos.length === 1 ? "foto" : "fotos"}
               </p>
-              {album.description && (
-                <p className="mt-3 max-w-2xl text-slate-600">{album.description}</p>
-              )}
+              <p className="mt-3 max-w-2xl text-slate-600">{album.description}</p>
+              <AlbumCredits album={album} />
 
               <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {album.photos.map((photo, i) => (

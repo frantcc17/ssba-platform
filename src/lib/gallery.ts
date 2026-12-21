@@ -2,77 +2,232 @@
  * Galería de SSBA: fotos de los eventos que organizamos y a los que asistimos.
  * Se muestra en /about/gallery (por álbumes) y una selección en la Home.
  *
- * Cómo añadir un evento:
- *   1. Crea la carpeta public/images/galeria/<slug-del-evento>/ y guarda ahí
- *      las fotos (JPG o WebP, ~1600 px de ancho, < 400 KB cada una).
- *   2. Añade una entrada a `galleryAlbums` (el orden da igual: se ordenan por
- *      fecha, el más reciente primero). La primera foto es la portada.
- *   3. Solo fotos con permiso de las personas que salen (RGPD: derecho a la
- *      propia imagen); si alguien pide quitarla, se borra de aquí y del disco.
+ * ── Cómo subir fotos (no hace falta tocar código) ──────────────────────────
+ *   1. Copia las fotos en public/images/galeria/<slug>/ — el slug de cada
+ *      evento está en la lista de abajo (p. ej. merge-madrid-2026).
+ *      JPG o WebP, idealmente ~1600 px de ancho y < 500 KB cada una.
+ *   2. Se ordenan por nombre (01.jpg, 02.jpg…): la primera es la portada.
+ *   3. Haz commit y push. Al compilar, la web detecta las fotos sola
+ *      (scripts/gallery-manifest.mjs) y el álbum aparece.
+ *   Un álbum sin fotos no se muestra.
  *
- * Mientras la lista esté vacía, la Home no muestra fotos y la galería enseña
- * un aviso de "próximamente".
+ * ── Cómo añadir otra actividad ─────────────────────────────────────────────
+ *   Añade una entrada a `albums` (copia una parecida) y crea su carpeta.
+ *
+ * Solo fotos con permiso de las personas que salen (RGPD: derecho a la propia
+ * imagen); si alguien pide quitarla, se borra la foto de su carpeta.
  */
+import photoManifest from "./gallery-photos.json";
 
 export type GalleryKind = "organizado" | "asistido";
 
+/** Organizador, empresa o ponente que aparece en la ficha del evento. */
+export type GalleryParty = {
+  name: string;
+  /** Web o perfil (LinkedIn, X…). Sin él, se muestra solo el nombre. */
+  url?: string;
+  /** Papel en el evento: "Ponente", "Patrocinador", "Universidad"… */
+  role?: string;
+};
+
 export type GalleryImage = {
-  /** Ruta desde public/, p. ej. /images/galeria/the-merge-2026/01.jpg */
+  /** Ruta desde public/, p. ej. /images/galeria/merge-madrid-2026/01.jpg */
   src: string;
-  /** Descripción para lectores de pantalla: qué se ve en la foto. */
+  /** Descripción para lectores de pantalla. */
   alt: string;
 };
 
-export type GalleryAlbum = {
+export type GalleryAlbumData = {
+  /** Nombre de la carpeta en public/images/galeria/. */
   slug: string;
   title: string;
-  /** "organizado" = evento de SSBA; "asistido" = fuimos como delegación. */
+  /** "organizado" = actividad de SSBA; "asistido" = fuimos como delegación. */
   kind: GalleryKind;
-  /** Fecha del evento (primer día), "YYYY-MM-DD". */
+  /** Primer día ("YYYY-MM-DD") o solo el mes ("YYYY-MM") si no se sabe el día. */
   date: string;
-  /** Ciudad o sede, p. ej. "Madrid" o "Universidad de Alcalá". */
+  /** Último día, si dura más de uno ("YYYY-MM-DD"). */
+  endDate?: string;
+  /** Ciudad y sede. */
   place: string;
-  description?: string;
-  photos: GalleryImage[];
+  description: string;
+  /** Web oficial del evento. */
+  url?: string;
+  organizers: GalleryParty[];
+  /** Empresas, patrocinadores o ponentes que colaboraron. */
+  collaborators: GalleryParty[];
+  /** Texto alternativo de fotos concretas (por nombre de archivo). Opcional. */
+  alts?: Record<string, string>;
 };
+
+export type GalleryAlbum = GalleryAlbumData & { photos: GalleryImage[] };
 
 export const galleryKindLabel: Record<GalleryKind, string> = {
   organizado: "Organizado por SSBA",
   asistido: "Asistimos",
 };
 
-const albums: GalleryAlbum[] = [
-  // {
-  //   slug: "university-tour-uah-2026",
-  //   title: "University Tour",
-  //   kind: "organizado",
-  //   date: "2026-03-12",
-  //   place: "Universidad de Alcalá",
-  //   description: "Charla de introducción a blockchain para estudiantes de la UAH.",
-  //   photos: [
-  //     { src: "/images/galeria/university-tour-uah-2026/01.jpg",
-  //       alt: "Estudiantes en la charla de SSBA en la Universidad de Alcalá" },
-  //   ],
-  // },
+const SSBA: GalleryParty = { name: "SSBA", url: "/" };
+
+const albums: GalleryAlbumData[] = [
+  // ── Actividades organizadas por SSBA ───────────────────────────────────
+  {
+    slug: "charla-uc3m-2026",
+    title: "Charla en la Universidad Carlos III",
+    kind: "organizado",
+    date: "2026-10",
+    place: "Universidad Carlos III de Madrid",
+    description:
+      "Charla de SSBA para estudiantes de la UC3M: qué es blockchain, cómo empezar sin experiencia previa y cómo participar en la asociación.",
+    url: "/chapters/uc3m",
+    organizers: [SSBA],
+    // Añade aquí ponentes y empresas: { name: "Nombre", url: "https://…", role: "Ponente" }
+    collaborators: [],
+  },
+  {
+    slug: "charla-uah-2026",
+    title: "Charla en la Universidad de Alcalá",
+    kind: "organizado",
+    date: "2026-04",
+    place: "Universidad de Alcalá",
+    description:
+      "Charla de SSBA en la Universidad de Alcalá para acercar blockchain a estudiantes de cualquier carrera y presentar la asociación.",
+    url: "/chapters/uah",
+    organizers: [SSBA],
+    collaborators: [],
+  },
+
+  // ── Eventos a los que fuimos como delegación ───────────────────────────
+  {
+    slug: "luxembourg-blockchain-week-2026",
+    title: "Luxembourg Blockchain Week 2026",
+    kind: "asistido",
+    date: "2026-12-08",
+    endDate: "2026-12-11",
+    place: "Luxemburgo",
+    description:
+      "La semana del blockchain institucional en Luxemburgo: tokenización de activos, fondos, infraestructura de mercados y marco regulatorio europeo, desde uno de los centros financieros de la UE.",
+    url: "https://www.blockchainweek.lu",
+    organizers: [],
+    collaborators: [],
+  },
+  {
+    slug: "merge-madrid-2026",
+    title: "MERGE Madrid 2026",
+    kind: "asistido",
+    date: "2026-10-27",
+    endDate: "2026-10-29",
+    place: "Madrid · Bolsa de Madrid y Palacio de Cibeles",
+    description:
+      "El gran evento de adopción institucional en España: banca, gestoras, corporates y Web3 en la misma sala. La cumbre institucional abrió en la Bolsa de Madrid y el congreso siguió en el Palacio de Cibeles.",
+    url: "https://www.mmerge.io",
+    organizers: [{ name: "MERGE", url: "https://www.mmerge.io" }],
+    collaborators: [],
+  },
+  {
+    slug: "mad-bitcoin-summit-2026",
+    title: "Mad Bitcoin Summit 2026",
+    kind: "asistido",
+    date: "2026-05",
+    place: "Madrid",
+    description:
+      "El gran encuentro dedicado a Bitcoin en Madrid: decenas de ponentes y cerca de mil asistentes entre desarrolladores, inversores, empresas y la comunidad bitcoiner.",
+    url: "https://madbitcoinsummit.com",
+    organizers: [],
+    collaborators: [],
+  },
+  {
+    slug: "paris-blockchain-week-2026",
+    title: "Paris Blockchain Week 2026",
+    kind: "asistido",
+    date: "2026-04-15",
+    endDate: "2026-04-16",
+    place: "París · Carrousel du Louvre",
+    description:
+      "La cumbre institucional de activos digitales de Europa: instituciones financieras, reguladores, fondos y builders en el Carrousel du Louvre.",
+    url: "https://www.parisblockchainweek.com",
+    organizers: [{ name: "Chain of Events", url: "https://parisblockchainweek.com/legal/chain-of-events" }],
+    collaborators: [],
+  },
+  {
+    slug: "luxembourg-blockchain-week-2025",
+    title: "Luxembourg Blockchain Week 2025",
+    kind: "asistido",
+    date: "2025-11-24",
+    endDate: "2025-11-28",
+    place: "Luxemburgo",
+    description:
+      "Edición 2025 de la semana del blockchain en Luxemburgo, centrada en el uso regulado de blockchain: tokenización, fondos y compliance.",
+    url: "https://www.blockchainweek.lu",
+    organizers: [{ name: "The Dots" }, { name: "Digital Minds" }],
+    collaborators: [],
+  },
+  {
+    slug: "european-blockchain-convention-2025",
+    title: "European Blockchain Convention 2025",
+    kind: "asistido",
+    date: "2025-10-16",
+    endDate: "2025-10-17",
+    place: "Barcelona · Fira Barcelona Montjuïc",
+    description:
+      "La 11.ª edición de una de las mayores conferencias de blockchain de Europa: infraestructura, DeFi, regulación y adopción empresarial.",
+    url: "https://eblockchainconvention.com",
+    organizers: [],
+    collaborators: [],
+  },
+  {
+    slug: "paris-blockchain-week-2025",
+    title: "Paris Blockchain Week 2025",
+    kind: "asistido",
+    date: "2025-04-08",
+    endDate: "2025-04-10",
+    place: "París · Carrousel du Louvre",
+    description:
+      "Tres días de ponencias, paneles y talleres con más de 9.500 asistentes en el Carrousel du Louvre.",
+    url: "https://www.parisblockchainweek.com",
+    organizers: [{ name: "Chain of Events", url: "https://parisblockchainweek.com/legal/chain-of-events" }],
+    collaborators: [],
+  },
 ];
 
-/** Álbumes con fotos, del más reciente al más antiguo. */
+const manifest = photoManifest as Record<string, string[]>;
+
+/** Álbumes con al menos una foto, del más reciente al más antiguo. */
 export const galleryAlbums: GalleryAlbum[] = albums
+  .map((a) => ({
+    ...a,
+    photos: (manifest[a.slug] ?? []).map((file, i) => ({
+      src: `/images/galeria/${a.slug}/${file}`,
+      alt: a.alts?.[file] ?? `${a.title}: foto ${i + 1}`,
+    })),
+  }))
   .filter((a) => a.photos.length > 0)
   .sort((a, b) => b.date.localeCompare(a.date));
 
 /** Selección para la Home: la portada de cada álbum, de los más recientes. */
 export const galleryPhotos = galleryAlbums.map((a) => ({
   ...a.photos[0],
-  caption: `${a.title} · ${a.place}`,
+  caption: `${a.title} · ${a.place.split(" · ")[0]}`,
 }));
 
-/** "2026-03-12" → "marzo 2026" */
-export function formatAlbumDate(date: string): string {
-  const [y, m] = date.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("es-ES", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+/** Todos los slugs definidos (para crear las carpetas y comprobar datos). */
+export const galleryAlbumSlugs = albums.map((a) => a.slug);
+
+const MONTHS = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."];
+const MONTHS_LONG = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+
+/**
+ * "2026-05" → "mayo 2026" · "2026-04-15" → "15 abr. 2026" ·
+ * "2025-11-24" a "2025-11-28" → "24–28 nov. 2025".
+ */
+export function formatAlbumDate(date: string, endDate?: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  if (!d) return `${MONTHS_LONG[m - 1]} ${y}`;
+  if (!endDate) return `${d} ${MONTHS[m - 1]} ${y}`;
+  const [y2, m2, d2] = endDate.split("-").map(Number);
+  if (y === y2 && m === m2) return `${d}–${d2} ${MONTHS[m - 1]} ${y}`;
+  if (y === y2) return `${d} ${MONTHS[m - 1]} – ${d2} ${MONTHS[m2 - 1]} ${y}`;
+  return `${d} ${MONTHS[m - 1]} ${y} – ${d2} ${MONTHS[m2 - 1]} ${y2}`;
 }
