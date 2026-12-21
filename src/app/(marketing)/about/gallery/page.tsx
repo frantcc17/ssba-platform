@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <PageHeader
-        eyebrow="ABOUT · GALERÍA"
+        eyebrow="SOBRE SSBA · GALERÍA"
         title="Galería"
         intro="Los eventos que organizamos y aquellos a los que vamos como delegación, contados en fotos."
       />

@@ -1,6 +1,7 @@
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { FeatureGrid } from "@/components/marketing/feature-grid";
+import { CheckList } from "@/components/marketing/blocks";
 import Link from "next/link";
 import { Button } from "@/components/ui";
 import { MemberDirectory } from "@/components/members/member-directory";
@@ -8,19 +9,19 @@ import { getPublicProfiles } from "@/lib/members";
 
 const steps = [
   {
-    title: "1 · Aprende",
+    title: "Aprende",
     text: "Blockchain Fundamentals e itinerarios de Academy, sin importar tu carrera de origen.",
   },
   {
-    title: "2 · Construye",
+    title: "Construye",
     text: "Labs, hackathons y Demo Day: pasas de la teoría a un producto real con mentores del ecosistema.",
   },
   {
-    title: "3 · Investiga",
+    title: "Investiga",
     text: "Únete a una división de Research y publica análisis junto a profesores y profesionales.",
   },
   {
-    title: "4 · Conecta",
+    title: "Conecta",
     text: "Eventos, chapters y Talent Network te ponen delante de las empresas que ya conocen SSBA.",
   },
 ];
@@ -33,10 +34,21 @@ export default async function Page() {
 
   return (
     <>
-      <PageHeader eyebrow="TALENTO · ESTUDIANTES" title="Para estudiantes"
-        intro="Tu recorrido en SSBA se convierte en un perfil que las empresas quieren ver." />
+      <PageHeader
+        eyebrow="TALENTO · ESTUDIANTES"
+        title="Para estudiantes"
+        intro="Tu recorrido en SSBA se convierte en un perfil que las empresas quieren ver."
+        actions={
+          <>
+            <Button href="/signup" variant="accent">
+              Hazte miembro <span aria-hidden className="arrow-nudge">→</span>
+            </Button>
+            <Button href="#talent-network" variant="ghost-dark">Ver Talent Network</Button>
+          </>
+        }
+      />
 
-      <ProseSection title="Cómo te ayudamos a entrar en el sector">
+      <ProseSection eyebrow="Tu recorrido" title="Cómo te ayudamos a entrar en el sector" wide>
         <p className="text-slate-600">
           Entrar en blockchain sin experiencia previa es difícil si vas solo:
           no sabes por dónde empezar y a las empresas les cuesta confiar en un
@@ -50,12 +62,15 @@ export default async function Page() {
         </div>
       </ProseSection>
 
-      <ProseSection title="Tu perfil incluye">
-        <ul className="space-y-2 text-slate-600">
-          <li>· Certificados de Academy y credenciales del Passport.</li>
-          <li>· Proyectos de Labs y hackathons con enlace a GitHub.</li>
-          <li>· Participación en research y eventos.</li>
-        </ul>
+      <ProseSection tone="muted" eyebrow="SSBA Passport" title="Tu perfil incluye">
+        <CheckList
+          items={[
+            "Certificados de Academy y credenciales del Passport.",
+            "Proyectos de Labs y hackathons con enlace a GitHub.",
+            "Participación en research y eventos.",
+            "Tu carrera y universidad, visibles para las empresas.",
+          ]}
+        />
         <p className="mt-4 text-slate-600">
           Todo eso queda recogido en tu SSBA Passport y visible en Talent
           Network, donde las empresas buscan directamente talento formado —
@@ -67,7 +82,8 @@ export default async function Page() {
         </div>
       </ProseSection>
 
-      <ProseSection title="Talent Network: nuestros estudiantes">
+      <div id="talent-network" className="scroll-mt-24" />
+      <ProseSection eyebrow="Talent Network" title="Nuestros estudiantes">
         <p className="mb-6 max-w-2xl text-slate-600">
           Miembros de SSBA que han decidido hacer público su perfil. Pulsa en
           cualquiera para ver su ficha completa: formación, intereses y enlaces

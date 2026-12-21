@@ -6,6 +6,8 @@ import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { Button } from "@/components/ui";
 import { PublicTalkCard } from "@/components/marketing/public-talk-card";
+import { JsonLd } from "@/components/seo/json-ld";
+import { talkEventsJsonLd } from "@/lib/structured-data";
 import {
   getChapter,
   getChapterStats,
@@ -81,6 +83,7 @@ export default async function Page({
 
   return (
     <>
+      <JsonLd data={talkEventsJsonLd(stats.talks.map((t) => ({ ...t, university: uni.name })))} />
       <PageHeader
         eyebrow={`CHAPTER · ${uni.province.toUpperCase()}`}
         title={uni.name}

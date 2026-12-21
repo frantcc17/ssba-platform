@@ -65,6 +65,15 @@ export function NavHeader({
 
   // Con el menú abierto, la página de fondo no hace scroll; Esc o un toque
   // fuera de la cabecera lo cierran.
+  // Al bajar, la barra gana sombra y fondo más opaco para separarse del contenido.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -84,7 +93,9 @@ export function NavHeader({
   }, [open]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header ref={headerRef} className={`sticky top-0 z-50 border-b backdrop-blur transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled ? "border-slate-200 bg-white/95 shadow-[0_8px_30px_-18px_rgba(13,27,54,0.35)]" : "border-transparent bg-white/80"
+      }`}>
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:gap-6 sm:px-6 sm:py-4">
         <Logo height={28} href={logoHref} priority className="h-7 w-auto sm:h-[30px]" />
 

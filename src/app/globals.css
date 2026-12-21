@@ -248,3 +248,113 @@ html {
   --color-cyan-700: #8ae6ec;
   --color-amber: #ffc04d;
 }
+
+/* ══ Movimiento de la web pública ═════════════════════════════════════════
+ * Todo respeta prefers-reduced-motion: sin animación si el sistema lo pide.
+ */
+
+/* Entrada de cada página al navegar (app/(marketing)/template.tsx). */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+/* Titulares de cabecera: suben y se enfocan, uno tras otro. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+/* Halos de color que flotan despacio detrás de las cabeceras. */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -6%, 0) scale(1.08); }
+}
+/* Línea de acento que se dibuja de izquierda a derecha. */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* Brillo que recorre un borde en degradado. */
+@keyframes sheen {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: page-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .rise-in { animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .rise-in-2 { animation: rise-in 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .rise-in-3 { animation: rise-in 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .rise-in-4 { animation: rise-in 0.7s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .drift { animation: drift 14s ease-in-out infinite; }
+  .drift-slow { animation: drift 22s ease-in-out infinite reverse; }
+  .bar-grow { transform-origin: left; animation: bar-grow 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .sheen { background-size: 200% 100%; animation: sheen 6s linear infinite; }
+}
+
+/* ══ Tarjeta con foco de luz que sigue al ratón ═══════════════════════════
+ * Añade data-spotlight a la tarjeta (debe tener position). InteractionLayer
+ * escribe --mx / --my con la posición del puntero; --spot es el color.
+ */
+[data-spotlight] {
+  --mx: 50%;
+  --my: 50%;
+  --spot: rgb(59 107 255 / 0.14);
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(420px circle at var(--mx) var(--my), var(--spot), transparent 45%);
+}
+[data-spotlight]:hover::after { opacity: 1; }
+
+/* Tarjeta que se eleva al pasar el ratón. */
+.lift {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgb(13 27 54 / 0.35);
+  }
+}
+
+/* Flecha que avanza al pasar el ratón por su enlace o botón (.group). */
+.arrow-nudge { display: inline-block; transition: transform 0.25s ease; }
+.group:hover .arrow-nudge { transform: translateX(4px); }
+
+/* Fondo de puntos para bandas oscuras. */
+.dots-dark {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ══ Dossier imprimible (/dossier → PDF A4) ═══════════════════════════════ */
+.dossier .sheet {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 8mm;
+  box-shadow: 0 10px 40px -12px rgb(13 27 54 / 0.35);
+  page: dossier;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Página con nombre: solo el dossier imprime a sangre; el resto de la web conserva sus márgenes. */
+@page dossier {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  .dossier .sheet {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+  .dossier .sheet:last-child { break-after: auto; }
+  .no-print,
+  nextjs-portal { display: none !important; }
+}

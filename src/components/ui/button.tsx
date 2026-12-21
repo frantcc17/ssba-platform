@@ -28,7 +28,7 @@ export function Button({
     <Link
       href={href}
       className={cn(
-        "inline-flex h-11 items-center rounded-lg px-5 text-sm font-medium transition",
+        "group inline-flex h-11 items-center gap-1.5 rounded-lg px-5 text-sm font-medium transition duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none",
         styles[variant],
         className,
       )}

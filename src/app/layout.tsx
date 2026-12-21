@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import { siteConfig } from "@/config/site";
@@ -35,6 +35,11 @@ export const metadata: Metadata = {
     siteName: siteConfig.title,
   },
   twitter: { card: "summary_large_image" },
+};
+
+/** Color de la barra del navegador en móvil (navy de marca). */
+export const viewport: Viewport = {
+  themeColor: "#0d1b36",
 };
 
 export default function RootLayout({

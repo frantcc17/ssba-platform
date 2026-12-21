@@ -1,8 +1,14 @@
 import { PageHeader } from "@/components/marketing/page-header";
 import { ProseSection } from "@/components/marketing/prose-section";
 import { FeatureGrid } from "@/components/marketing/feature-grid";
-import { Button } from "@/components/ui";
+import { CheckList, CtaPanel, StatBand } from "@/components/marketing/blocks";
 import { LeadForm } from "@/components/forms/lead-form";
+import { buildAchievements } from "@/lib/constants";
+import { getPresence, presenceCount } from "@/lib/presence";
+import { DOSSIER_PDF, collaborationFormats } from "@/lib/dossier";
+
+// Las cifras siguen la presencia real (como la portada).
+export const revalidate = 60;
 
 const knowledge = [
   {
@@ -23,46 +29,81 @@ const knowledge = [
   },
 ];
 
-export default function Page() {
+const valueProps = [
+  "Talento pre-formado y motivado, filtrado por participación real en la asociación.",
+  "Proyectos y research verificables antes de la primera entrevista.",
+  "Presencia en universidades de toda España a través de los chapters.",
+  "Acceso directo a finalistas de hackathons y equipos de Labs.",
+];
+
+export default async function Page() {
+  const achievements = buildAchievements(presenceCount(await getPresence()));
   return (
     <>
-      <PageHeader eyebrow="TALENTO · EMPRESAS" title="Para empresas"
-        intro="Accede a una cantera de estudiantes blockchain ya formados y con proyectos demostrables." />
+      <PageHeader
+        eyebrow="TALENTO · EMPRESAS"
+        title="Para empresas"
+        intro="Accede a una cantera de estudiantes blockchain ya formados y con proyectos demostrables."
+        actions={
+          <>
+            <a
+              href="#hablemos"
+              className="group inline-flex h-11 items-center gap-1.5 rounded-lg bg-white px-5 text-sm font-medium text-navy shadow-lg shadow-black/20 transition hover:-translate-y-px hover:bg-slate-100"
+            >
+              Hablemos <span aria-hidden className="arrow-nudge">→</span>
+            </a>
+            <a
+              href={DOSSIER_PDF}
+              download=""
+              className="inline-flex h-11 items-center rounded-lg border border-white/25 px-5 text-sm font-medium text-white transition hover:bg-white/10"
+            >
+              Descargar dossier (PDF)
+            </a>
+          </>
+        }
+      />
 
-      <ProseSection title="Nuestra propuesta de valor">
-        <p className="text-slate-600">
-          SSBA filtra y forma antes de que el talento llegue a vosotros. Cada
-          miembro pasa por un itinerario común —Academy, Labs, Research o
-          hackathons— antes de aparecer en Talent Network, así que no accedéis
-          a un CV más: accedéis a alguien con conocimiento verificado y
-          proyectos reales que podéis revisar de antemano.
-        </p>
-        <ul className="mt-4 space-y-2 text-slate-600">
-          <li>· Talento pre-formado y motivado, filtrado por participación real en la asociación.</li>
-          <li>· Proyectos y research verificables antes de la primera entrevista.</li>
-          <li>· Presencia en universidades de toda España a través de los chapters.</li>
-          <li>· Acceso directo a finalistas de hackathons y equipos de Labs.</li>
-        </ul>
+      <ProseSection
+        eyebrow="Propuesta de valor"
+        title="No accedéis a un CV más"
+        intro="SSBA filtra y forma antes de que el talento llegue a vosotros. Cada miembro pasa por Academy, Labs, Research o hackathons antes de aparecer en Talent Network: conocimiento verificado y proyectos que podéis revisar de antemano."
+      >
+        <CheckList items={valueProps} />
       </ProseSection>
 
-      <ProseSection title="Qué dominan nuestros estudiantes">
+      <ProseSection wide>
+        <StatBand stats={achievements} />
+      </ProseSection>
+
+      <ProseSection eyebrow="Formación" title="Qué dominan nuestros estudiantes" wide>
         <FeatureGrid columns={4} features={knowledge} />
       </ProseSection>
 
-      <ProseSection title="Cómo colaborar">
-        <p className="text-slate-600">
-          Publicad prácticas y ofertas, patrocinad un reto de Labs o un
-          hackathon, o venid como mentores/jurado al Demo Day. Es la forma más
-          directa de conocer a los finalistas antes que nadie.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button href="/build/labs" variant="ghost">Ver SSBA Labs →</Button>
-        </div>
+      <ProseSection
+        tone="muted"
+        eyebrow="Colabora"
+        title="Cómo colaborar"
+        intro="La forma más directa de conocer a los mejores perfiles antes que nadie."
+        wide
+      >
+        <FeatureGrid columns={3} features={collaborationFormats} />
       </ProseSection>
 
-      <ProseSection title="Hablemos">
-        <LeadForm kind="company" />
+      <ProseSection wide>
+        <CtaPanel
+          eyebrow="Dossier de patrocinio"
+          title="Preséntanos a tu equipo en cinco páginas"
+          text="Quiénes somos, cifras, formatos de colaboración, partners actuales y contacto."
+          primary={{ label: "Descargar dossier (PDF)", href: DOSSIER_PDF, download: true }}
+          secondary={{ label: "Ver SSBA Labs", href: "/build/labs" }}
+        />
       </ProseSection>
+
+      <div id="hablemos" className="scroll-mt-24">
+        <ProseSection eyebrow="Contacto" title="Hablemos">
+          <LeadForm kind="company" />
+        </ProseSection>
+      </div>
     </>
   );
 }

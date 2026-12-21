@@ -29,7 +29,7 @@ export default async function Page({
 
   return (
     <>
-      <PageHeader eyebrow={`LEGAL · ACTUALIZADO ${d.updated}`} title={d.title} intro={d.intro} />
+      <PageHeader eyebrow={`LEGAL · ${d.title.toUpperCase()}`} title={d.title} intro={`${d.intro} Actualizado: ${d.updated}.`} />
       <ProseSection>
         <p className="mb-8 rounded-lg border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-navy">
           Documento en borrador. Pendiente de revisión por asesoría jurídica antes de su publicación definitiva.

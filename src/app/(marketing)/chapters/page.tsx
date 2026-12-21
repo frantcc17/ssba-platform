@@ -6,6 +6,8 @@ import { Button } from "@/components/ui";
 import { getPresence } from "@/lib/presence";
 import { getPublicTalks, type PublicTalk } from "@/lib/chapter-talks";
 import { PublicTalkCard } from "@/components/marketing/public-talk-card";
+import { JsonLd } from "@/components/seo/json-ld";
+import { talkEventsJsonLd } from "@/lib/structured-data";
 
 // Igual que PRESENCE_REVALIDATE: el mapa se actualiza solo con los miembros nuevos.
 export const revalidate = 60;
@@ -16,6 +18,7 @@ export default async function ChaptersPage() {
   const talks: PublicTalk[] = await getPublicTalks().catch(() => []);
   return (
     <>
+      <JsonLd data={talkEventsJsonLd(talks)} />
       <PageHeader
         eyebrow="CONECTA"
         title="Chapters"
