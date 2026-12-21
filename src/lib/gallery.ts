@@ -200,11 +200,10 @@ export const galleryAlbums: GalleryAlbum[] = albums
       alt: a.alts?.[file] ?? `${a.title}: foto ${i + 1}`,
     })),
   }))
-  .filter((a) => a.photos.length > 0)
   .sort((a, b) => b.date.localeCompare(a.date));
 
-/** Selección para la Home: la portada de cada álbum, de los más recientes. */
-export const galleryPhotos = galleryAlbums.map((a) => ({
+/** Selección para la Home: la portada de cada álbum con fotos, de los más recientes. */
+export const galleryPhotos = galleryAlbums.filter((a) => a.photos.length > 0).map((a) => ({
   ...a.photos[0],
   caption: `${a.title} · ${a.place.split(" · ")[0]}`,
 }));

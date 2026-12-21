@@ -24,7 +24,9 @@ function KindBadge({ kind }: { kind: GalleryKind }) {
   return (
     <span
       className={`rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-        kind === "organizado" ? "bg-vermilion text-white" : "bg-slate-100 text-navy"
+        kind === "organizado"
+          ? "bg-vermilion text-white"
+          : "bg-slate-100 text-navy"
       }`}
     >
       {galleryKindLabel[kind]}
@@ -65,12 +67,18 @@ function AlbumCredits({ album }: { album: GalleryAlbum }) {
     <dl className="mt-4 grid max-w-3xl gap-x-8 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
       {rows.map((r) => (
         <div key={r.label} className="contents">
-          <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400 sm:pt-0.5">{r.label}</dt>
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400 sm:pt-0.5">
+            {r.label}
+          </dt>
           <dd className="flex flex-wrap gap-x-3 gap-y-1">
             {r.parties.map((p, i) => (
               <span key={p.name}>
                 <PartyLink party={p} />
-                {i < r.parties.length - 1 && <span aria-hidden className="ml-3 text-slate-300">·</span>}
+                {i < r.parties.length - 1 && (
+                  <span aria-hidden className="ml-3 text-slate-300">
+                    ·
+                  </span>
+                )}
               </span>
             ))}
           </dd>
@@ -78,15 +86,21 @@ function AlbumCredits({ album }: { album: GalleryAlbum }) {
       ))}
       {album.url && (
         <div className="contents">
-          <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400 sm:pt-0.5">Evento</dt>
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400 sm:pt-0.5">
+            Evento
+          </dt>
           <dd>
             <a
               href={album.url}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              {...(external
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className="group inline-flex items-center gap-1 font-medium text-blue"
             >
               {external ? "Web oficial del evento" : "Ver el chapter"}
-              <span aria-hidden className="arrow-nudge">→</span>
+              <span aria-hidden className="arrow-nudge">
+                →
+              </span>
             </a>
           </dd>
         </div>
@@ -139,7 +153,8 @@ function Lightbox({
         <div>
           <p className="font-display text-lg">{album.title}</p>
           <p className="font-mono text-xs text-slate-300">
-            {formatAlbumDate(album.date, album.endDate)} · {album.place} · {i + 1}/{total}
+            {formatAlbumDate(album.date, album.endDate)} · {album.place} ·{" "}
+            {i + 1}/{total}
           </p>
         </div>
         <button
@@ -184,42 +199,32 @@ function Lightbox({
         )}
       </div>
 
-      <p className="p-4 text-center text-sm text-slate-300 sm:p-6">{photo.alt}</p>
+      <p className="p-4 text-center text-sm text-slate-300 sm:p-6">
+        {photo.alt}
+      </p>
     </div>
   );
 }
 
 export function EventGallery() {
   const [filter, setFilter] = useState<Filter>("todos");
-  const [open, setOpen] = useState<{ album: GalleryAlbum; start: number } | null>(null);
-
-  if (galleryAlbums.length === 0) {
-    return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-        <p className="font-display text-lg text-navy">Muy pronto, las primeras fotos</p>
-        <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
-          Aquí iremos subiendo las fotos de los eventos que organizamos y de
-          aquellos a los que vamos como delegación. Mientras tanto, síguenos en
-          Instagram.
-        </p>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-block text-sm font-medium text-blue"
-        >
-          @ssba.blockchain en Instagram →
-        </a>
-      </div>
-    );
-  }
+  const [open, setOpen] = useState<{
+    album: GalleryAlbum;
+    start: number;
+  } | null>(null);
 
   const shown =
-    filter === "todos" ? galleryAlbums : galleryAlbums.filter((a) => a.kind === filter);
+    filter === "todos"
+      ? galleryAlbums
+      : galleryAlbums.filter((a) => a.kind === filter);
 
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar eventos">
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filtrar eventos"
+      >
         {filters.map((f) => (
           <button
             key={f.value}
@@ -238,50 +243,76 @@ export function EventGallery() {
       </div>
 
       {shown.length === 0 ? (
-        <p className="mt-10 text-sm text-slate-500">Todavía no hay fotos en esta categoría.</p>
+        <p className="mt-10 text-sm text-slate-500">
+          Todavía no hay eventos en esta categoría.
+        </p>
       ) : (
         <div className="mt-8 space-y-14">
           {shown.map((album) => (
             <section key={album.slug} aria-labelledby={`album-${album.slug}`}>
               <div className="flex flex-wrap items-center gap-3">
-                <h2 id={`album-${album.slug}`} className="font-display text-2xl font-semibold text-navy">
+                <h2
+                  id={`album-${album.slug}`}
+                  className="font-display text-2xl font-semibold text-navy"
+                >
                   {album.title}
                 </h2>
                 <KindBadge kind={album.kind} />
               </div>
               <p className="mt-1 font-mono text-xs uppercase tracking-wider text-slate-400">
-                {formatAlbumDate(album.date, album.endDate)} · {album.place} · {album.photos.length}{" "}
-                {album.photos.length === 1 ? "foto" : "fotos"}
+                {formatAlbumDate(album.date, album.endDate)} · {album.place}{" "}
+                {album.photos.length > 0 &&
+                  ` · ${album.photos.length} ${album.photos.length === 1 ? "foto" : "fotos"}`}
               </p>
-              <p className="mt-3 max-w-2xl text-slate-600">{album.description}</p>
+              <p className="mt-3 max-w-2xl text-slate-600">
+                {album.description}
+              </p>
               <AlbumCredits album={album} />
 
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {album.photos.map((photo, i) => (
-                  <button
-                    key={photo.src}
-                    type="button"
-                    onClick={() => setOpen({ album, start: i })}
-                    aria-label={`Ampliar: ${photo.alt}`}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100"
+              {album.photos.length === 0 ? (
+                <div className="mt-5 flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center">
+                  <p className="font-display text-navy">Fotos próximamente</p>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-blue underline-offset-4 hover:underline"
                   >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </button>
-                ))}
-              </div>
+                    Mientras tanto, en @ssba.blockchain →
+                  </a>
+                </div>
+              ) : (
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                  {album.photos.map((photo, i) => (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      onClick={() => setOpen({ album, start: i })}
+                      aria-label={`Ampliar: ${photo.alt}`}
+                      className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </section>
           ))}
         </div>
       )}
 
       {open && (
-        <Lightbox album={open.album} start={open.start} onClose={() => setOpen(null)} />
+        <Lightbox
+          album={open.album}
+          start={open.start}
+          onClose={() => setOpen(null)}
+        />
       )}
     </>
   );
