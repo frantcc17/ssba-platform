@@ -96,15 +96,29 @@ const albums: GalleryAlbumData[] = [
   },
   {
     slug: "charla-uah-2026",
-    title: "Charla en la Universidad de Alcalá",
+    title: "Bitvavo Talks en la Universidad de Alcalá",
     kind: "organizado",
-    date: "2026-04",
-    place: "Universidad de Alcalá",
+    date: "2026-04-09",
+    place: "Alcalá de Henares · Aula Magna de la FCEET, Universidad de Alcalá",
     description:
-      "Charla de SSBA en la Universidad de Alcalá para acercar blockchain a estudiantes de cualquier carrera y presentar la asociación.",
+      "¿Puede influir la blockchain en el futuro del dinero y las finanzas? Charla para estudiantes sobre cómo cambian los mercados, los tokens y activos digitales (EMT, utility y security tokens), DeFi y tokenización, y el papel de los exchanges entre el dinero tradicional y los mercados on-chain. Hubo stand de Bitvavo, sorteo y un drink final para los asistentes.",
     url: "/chapters/uah",
-    organizers: [SSBA],
-    collaborators: [],
+    organizers: [
+      SSBA,
+      { name: "Delegación de Economía UAH", url: "https://www.instagram.com/deleg.ecouah", role: "Delegación de estudiantes" },
+    ],
+    collaborators: [
+      { name: "Bitvavo", url: "https://bitvavo.com", role: "Patrocinador" },
+      { name: "Santander", url: "https://www.santander.com", role: "Colaborador" },
+      { name: "Solana", url: "https://solana.com", role: "Colaborador" },
+    ],
+    alts: {
+      "01.jpg": "Foto de grupo de los asistentes en el aula de la Universidad de Alcalá, bajo la pantalla de Bitvavo Talks",
+      "02.jpg": "Ponentes y organizadores ante la pantalla de Bitvavo Talks en la Universidad de Alcalá, 9 de abril de 2026",
+      "03.jpg": "El stand de Bitvavo en la facultad, con su roll-up y el logo luminoso",
+      "04.jpg": "Los asistentes en el drink posterior, a la puerta de un bar de Alcalá de Henares, con músicos de una tuna",
+      "05.jpg": "Cartel de la charla «¿Puede influir la blockchain en el futuro del dinero y las finanzas?», jueves 9 de abril en el Aula Magna de la FCEET",
+    },
   },
 
   // ── Eventos a los que fuimos como delegación ───────────────────────────
@@ -195,13 +209,24 @@ const albums: GalleryAlbumData[] = [
     slug: "mad-bitcoin-summit-2026",
     title: "Mad Bitcoin Summit 2026",
     kind: "asistido",
-    date: "2026-05",
-    place: "Madrid",
+    date: "2026-05-11",
+    endDate: "2026-05-12",
+    place: "Madrid · Círculo de Bellas Artes",
     description:
-      "El gran encuentro dedicado a Bitcoin en Madrid: decenas de ponentes y cerca de mil asistentes entre desarrolladores, inversores, empresas y la comunidad bitcoiner.",
+      "El gran encuentro dedicado a Bitcoin en Madrid, con unos 80 ponentes y cerca de mil asistentes: macroeconomía y dinero, tesorerías corporativas en bitcoin, fondos cripto y adopción institucional.",
     url: "https://madbitcoinsummit.com",
-    organizers: [],
-    collaborators: [],
+    organizers: [{ name: "MadBitcoin", url: "https://madbitcoinsummit.com" }],
+    collaborators: [
+      { name: "Bitcoin Treasuries Media", role: "Coproductor" },
+      { name: "+invity", url: "https://invity.io", role: "Patrocinador del Metrópolis Stage" },
+      { name: "Juan Ramón Rallo", role: "Ponente" },
+    ],
+    alts: {
+      "01.jpg": "Foto de grupo ante el photocall del Mad Bitcoin Summit",
+      "02.jpg": "Juan Ramón Rallo en el escenario con su ponencia «Toda moneda fiat es deuda»",
+      "03.jpg": "Mesa redonda sobre fondos de inversión en bitcoin, con gestores de A&G y Renta 4 y moderación de eToro",
+      "04.jpg": "Ponencia en el Metrópolis Stage, patrocinado por +invity",
+    },
   },
   {
     slug: "paris-blockchain-week-2026",
