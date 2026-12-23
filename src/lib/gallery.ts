@@ -204,6 +204,31 @@ const albums: GalleryAlbumData[] = [
     url: "https://www.mmerge.io",
     organizers: [{ name: "MERGE", url: "https://www.mmerge.io" }],
     collaborators: [],
+    alts: {
+      "01.jpg": "Tres miembros de la delegación SSBA bajo el banderín de MERGE Madrid en la galería del Palacio de Cibeles",
+      "02.jpg": "La galería acristalada del Palacio de Cibeles llena de asistentes a MERGE Madrid",
+      "03.jpg": "Entrevista para Negocios TV en el set de MERGE Madrid",
+      "04.jpg": "Dos miembros de SSBA ante el panel de patrocinadores de MERGE Madrid",
+      "05.jpg": "Asistentes conversando entre los stands de MERGE Madrid, bajo la cúpula de cristal",
+      "06.jpg": "Parte de la delegación en una terraza de Madrid durante los días de MERGE",
+    },
+  },
+  {
+    slug: "el-encuentro-la-familia-2026",
+    title: "El Encuentro 2026 · La Familia",
+    kind: "asistido",
+    date: "2026-10-26",
+    place: "Madrid · Malasaña",
+    description:
+      "El evento insignia de La Familia, la comunidad de Solana en España: un día entero en Madrid con charlas, paneles y networking entre builders, founders y proyectos del ecosistema Solana hispanohablante.",
+    url: "https://lafamilia.so/el-encuentro/",
+    organizers: [{ name: "La Familia", url: "https://lafamilia.so" }],
+    collaborators: [],
+    alts: {
+      "01.jpg": "Fotos del fotomatón de El Encuentro con miembros de SSBA, enmarcadas con el cartel del evento",
+      "02.jpg": "El panel de firmas de El Encuentro, lleno de mensajes de la comunidad Solana, con la firma de SSBA",
+      "03.jpg": "El patio ajardinado de la sede de El Encuentro al caer la noche",
+    },
   },
   {
     slug: "mad-bitcoin-summit-2026",
@@ -240,6 +265,13 @@ const albums: GalleryAlbumData[] = [
     url: "https://www.parisblockchainweek.com",
     organizers: [{ name: "Chain of Events", url: "https://parisblockchainweek.com/legal/chain-of-events" }],
     collaborators: [],
+    alts: {
+      "01.jpg": "La delegación SSBA ante el Arco del Triunfo de París",
+      "02.jpg": "Selfie de la delegación con las acreditaciones de Paris Blockchain Week, frente a Notre-Dame",
+      "03.jpg": "Mesa redonda en el escenario principal de Paris Blockchain Week",
+      "04.jpg": "Panel «EU vs. US: the regulatory gap» en el escenario de Paris Blockchain Week",
+      "05.jpg": "Noche en un pub de París con estudiantes de otras asociaciones de blockchain europeas",
+    },
   },
   {
     slug: "luxembourg-blockchain-week-2025",
